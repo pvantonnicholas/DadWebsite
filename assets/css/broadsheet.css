@@ -371,6 +371,12 @@ footer a { color: var(--gilt); }
   html { font-size: 19px; }
   .nameplate { font-size: 1.7rem; }
   article.reading h1 { font-size: 1.65rem; }
+  /* A few readings set a figure to a fixed width (Day 51 is 400px). */
+  article.reading figure {
+    float: none !important;
+    width: auto !important;
+    max-width: 100%;
+  }
 }
 @media print {
   .skip, .section-nav, .video-play { display: none; }
