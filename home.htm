@@ -529,6 +529,8 @@
       background: #000;
     }
 
+    a.video-facade { text-decoration: none; color: inherit; }
+
     .video-facade img {
       display: block;
       width: 100%;
@@ -705,21 +707,19 @@
       <div class="video-grid">
         <div>
           <div class="video-frame">
-            <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/JndXIOwZSy8" data-video-title="Prayer Breakthrough, Video 2: Was Charlie Kirk martyred?" aria-label="Play: Prayer Breakthrough, Video 2: Was Charlie Kirk martyred?">
+            <a class="video-facade" href="https://www.youtube.com/watch?v=JndXIOwZSy8" data-embed-src="https://www.youtube.com/embed/JndXIOwZSy8" data-title="Prayer Breakthrough, Video 2: Was Charlie Kirk martyred?" aria-label="Play: Prayer Breakthrough, Video 2: Was Charlie Kirk martyred?">
               <img src="https://i.ytimg.com/vi/JndXIOwZSy8/hqdefault.jpg" alt="" loading="lazy">
               <span class="video-play" aria-hidden="true"></span>
-              <noscript><a href="https://www.youtube.com/watch?v=JndXIOwZSy8">Watch on YouTube</a></noscript>
-            </button>
+            </a>
           </div>
           <div class="video-caption">Prayer Breakthrough, Video 2: Was Charlie Kirk martyred? How Our Lord prepared me for his departure.</div>
         </div>
         <div>
           <div class="video-frame">
-            <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/ldv_5BB01Ko" data-video-title="One powerful weapon left to save the United Kingdom" aria-label="Play: One powerful weapon left to save the United Kingdom">
+            <a class="video-facade" href="https://www.youtube.com/watch?v=ldv_5BB01Ko" data-embed-src="https://www.youtube.com/embed/ldv_5BB01Ko" data-title="One powerful weapon left to save the United Kingdom" aria-label="Play: One powerful weapon left to save the United Kingdom">
               <img src="https://i.ytimg.com/vi/ldv_5BB01Ko/hqdefault.jpg" alt="" loading="lazy">
               <span class="video-play" aria-hidden="true"></span>
-              <noscript><a href="https://www.youtube.com/watch?v=ldv_5BB01Ko">Watch on YouTube</a></noscript>
-            </button>
+            </a>
           </div>
           <div class="video-caption">One powerful weapon left to save the United Kingdom from total destruction. Anointed prayer protects the UK. We will get the Victory.</div>
         </div>
@@ -747,22 +747,20 @@
           <h3>The 2020 Marriage Prophetic video</h3>
           <p>On this 2020 Marriage Prophetic video, a father is directly speaking to his son on some essential truths on how to pray, which will effectively produce fruitful results. The results will manifest themselves. Paul Anton Imbaraj Nicholas is the first great grandson of B P Nicholas. Paul Nicholas has emulated the mantle of his great grandfather.</p>
           <div class="video-frame">
-            <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/qXFgl9FzJPs" data-video-title="The 2020 Marriage Prophetic video" aria-label="Play: The 2020 Marriage Prophetic video">
+            <a class="video-facade" href="https://www.youtube.com/watch?v=qXFgl9FzJPs" data-embed-src="https://www.youtube.com/embed/qXFgl9FzJPs" data-title="The 2020 Marriage Prophetic video" aria-label="Play: The 2020 Marriage Prophetic video">
               <img src="https://i.ytimg.com/vi/qXFgl9FzJPs/hqdefault.jpg" alt="" loading="lazy">
               <span class="video-play" aria-hidden="true"></span>
-              <noscript><a href="https://www.youtube.com/watch?v=qXFgl9FzJPs">Watch on YouTube</a></noscript>
-            </button>
+            </a>
           </div>
         </div>
 
         <div class="prophecy-block breaking">
           <h3>Breaking News</h3>
           <div class="video-frame">
-            <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/JyxWqLmmh8A?start=63" data-video-title="Anton Nicholas mentions the late Charlie Kirk — prophetic word" aria-label="Play: Anton Nicholas mentions the late Charlie Kirk — prophetic word">
+            <a class="video-facade" href="https://www.youtube.com/watch?v=JyxWqLmmh8A&amp;t=63s" data-embed-src="https://www.youtube.com/embed/JyxWqLmmh8A?start=63" data-title="Anton Nicholas mentions the late Charlie Kirk — prophetic word" aria-label="Play: Anton Nicholas mentions the late Charlie Kirk — prophetic word">
               <img src="https://i.ytimg.com/vi/JyxWqLmmh8A/hqdefault.jpg" alt="" loading="lazy">
               <span class="video-play" aria-hidden="true"></span>
-              <noscript><a href="https://www.youtube.com/watch?v=JyxWqLmmh8A">Watch on YouTube</a></noscript>
-            </button>
+            </a>
           </div>
           <p>Anton Nicholas mentions the late Charlie Kirk in this video, someone Anton followed closely. His passing away precipitated a prophetic word in this video. Charlie Kirk's memorial service was held at State Farm Stadium in Arizona, a venue with a 63,000-person capacity.</p>
           <p>Arizona is also the location of Turning Point USA headquarters, as well as where Kirk lived with his wife, Erika, and their two children.</p>
@@ -1090,17 +1088,17 @@
       });
     });
 
-    document.querySelectorAll('.video-facade').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var src = btn.getAttribute('data-video-src');
-        var title = btn.getAttribute('data-video-title');
+    document.querySelectorAll('a.video-facade').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var src = link.getAttribute('data-embed-src');
         var sep = src.indexOf('?') >= 0 ? '&' : '?';
         var iframe = document.createElement('iframe');
         iframe.src = src + sep + 'autoplay=1';
-        iframe.title = title;
-        iframe.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.title = link.getAttribute('data-title') || '';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
         iframe.setAttribute('allowfullscreen', '');
-        btn.parentElement.replaceChildren(iframe);
+        link.replaceWith(iframe);
       });
     });
   </script>
