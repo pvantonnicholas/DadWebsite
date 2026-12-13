@@ -385,6 +385,19 @@ footer a { color: var(--gilt); }
     max-width: 100%;
   }
 }
+/* Range index pages: the range banner is a short strip within the column,
+   so the readings start near the top of the page. */
+.banner.range-banner {
+  width: auto;
+  margin: 0.2rem 0 1.2rem;
+  transform: none;
+}
+.range-banner img {
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  max-height: none;
+}
+
 /* Range index: a compact grid of readings, wider than the reading column */
 .range-grid {
   display: grid;
