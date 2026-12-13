@@ -378,6 +378,42 @@ footer a { color: var(--gilt); }
     max-width: 100%;
   }
 }
+/* Range index: a compact grid of readings, wider than the reading column */
+.range-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.2rem 1.1rem;
+  width: min(100vw - 2.2rem, 64rem);
+  margin: 0.4rem 0 2rem 50%;
+  transform: translateX(-50%);
+}
+.range-card {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 0;
+}
+.range-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 3px solid var(--accent);
+}
+.range-card .days {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.range-card .title { display: block; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.4; }
+.range-card:hover .days { color: var(--accent); }
+@media (max-width: 560px) {
+  .range-grid { grid-template-columns: 1fr 1fr; gap: 1rem 0.8rem; }
+  .range-card .title { font-size: 0.85rem; }
+}
+
 /* Legacy <font> tags inside older readings: keep Anton's emphasis, but bring the
    old sizes and colours into the broadsheet scale and the reading's accent. */
 article.reading font { font-family: inherit; font-size: inherit !important; }
