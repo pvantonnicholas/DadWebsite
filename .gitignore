@@ -13,3 +13,10 @@ Thumbs.db
 # …except the handover docs, which must travel with the repo
 !RUNBOOK.md
 !instructions.md
+
+# Claude working files — never tracked or published
+Claude outputs/
+
+# Local design previews — not for publication
+*-preview.htm
+broadsheet-preview.css

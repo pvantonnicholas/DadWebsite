@@ -32,3 +32,6 @@ filelist.xml
 *.cgi
 
 # archive/ stays served for now: alfred.htm and ITINERARY.htm redirect into it
+
+# Claude working files
+Claude outputs/
