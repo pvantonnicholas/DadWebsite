@@ -43,3 +43,14 @@ The **Daily Readings** and reflective writing are the heart of the site's value.
 - The site is plain static HTML (.htm files). No build step, no framework.
 - `.gitignore` excludes `*.md` working notes, with exceptions for `RUNBOOK.md` and `instructions.md`.
 - `RUNBOOK.md` in the repo root is Anton's plain-English guide — keep it accurate if workflows change, and refer him to it when useful.
+
+## Adding a Daily Reading
+
+When Anton asks for a new Daily Reading, do not assume the next number. Check which day is the latest published one, then do all six of these. Copy `daily/master-modern-template.htm` (it already has the marked header, archive band and footer, and a `range-sX` placeholder). After the new file is in `daily/sN/`, fix its relative paths and run `python3 tasks/sync-chrome.py` so the shared chrome matches that directory. Phrase the following day as whichever number is actually next. Do not hard-code a day number into visitor copy.
+
+1. Create `daily/sX/dayN.htm` from `daily/master-modern-template.htm`. Set `body` to `range-s1` … `range-s8` for that decade. Keep the `<!-- SITE-HEADER -->`, `<!-- ARCHIVE-HOOK -->` and `<!-- SITE-FOOTER -->` markers intact. Add the banner at `images/daily/sX/dayN-banner.jpg` (about 300–500 KB, about 1400 pixels wide). Paste Anton's words verbatim.
+2. On the previous reading, add `Day N →` as the last link in its reading navigation. Leave that slot empty on the newest reading.
+3. Add Day N to `daily/sX/index.htm`. If this starts a new decade (Day 81, and so on), add the new range tile on `daily/index.htm` as well.
+4. Update the latest-reading link and the list on `daily/index.htm`.
+5. Update the featured latest-reading link on `home.htm`. If the reading is also a seasonal letter, update `update.htm`.
+6. When `sitemap.xml` exists, add the new URL. It does not exist yet.

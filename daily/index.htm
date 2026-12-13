@@ -5,103 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daily Readings — Anton Nicholas</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/broadsheet.css">
   <style>
-    :root {
-      --paper: #f7f3ea;
-      --paper-raised: #efe8db;
-      --paper-inset: #e8e0d2;
-      --ink: #2a241c;
-      --ink-soft: #4d4539;
-      --muted: #7a7164;
-      --rule: #d5cbb8;
-      --rule-strong: #bfb39e;
-      --terracotta: #9a4e3c;
-      --gold: #8a7342;
-      --sage: #5f6f56;
-      --slate: #516878;
-      --plum: #6f5a62;
-    }
-
-    html { font-size: 22px; }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
     .container { max-width: 1140px; margin: 0 auto; padding: 0 1rem; }
 
-    /* Masthead — interior variant */
-    .masthead {
-      text-align: center;
-      padding: 1rem 0 0;
-      border-bottom: 4px solid var(--terracotta);
-      background: var(--paper);
-    }
-
-    .dateline {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-variant: small-caps;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-      padding: 0 0.25rem;
-    }
-
-    .nameplate-rules {
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      padding: 0.3rem 0;
-    }
-
-    .nameplate-link { color: inherit; text-decoration: none; display: block; }
-    .nameplate-link:hover .nameplate { color: var(--terracotta); }
-
-    .nameplate {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3.8rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      line-height: 1;
-      color: var(--ink);
-    }
-
-    .nameplate .amp { color: var(--terracotta); }
-
-    .motto {
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--gold);
-      font-weight: 500;
-      margin: 0.35rem 0 0.1rem;
-    }
-
-    .section-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      font-size: 0.95rem;
-      background: var(--paper);
-      font-variant: small-caps;
-      letter-spacing: 0.06em;
-      margin-top: 0.45rem;
-      padding: 0.4rem 0 0.55rem;
-      border-top: 1px solid var(--rule);
-    }
-
-    .section-nav a { color: var(--ink-soft); text-decoration: none; padding: 0 0.7rem; font-weight: 600; }
-    .section-nav a:hover { color: var(--terracotta); }
-    .section-nav a[aria-current="page"] { color: var(--terracotta); }
-    .section-nav span { color: var(--rule); user-select: none; }
-
-    /* Page heading */
     .section-kicker {
       font-size: 0.88rem;
       font-variant: small-caps;
@@ -149,10 +56,11 @@
       padding: 1.4rem 0 0.6rem;
     }
 
-    .reading {
+    a.reading {
       text-decoration: none;
       color: var(--ink);
       display: block;
+      border-bottom: 0;
     }
 
     .reading figure { margin: 0; }
@@ -212,29 +120,12 @@
       color: var(--muted);
     }
 
-    footer {
-      border-top: 4px solid var(--terracotta);
-      margin-top: 1.6rem;
-      padding: 1rem 0 1.6rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-      text-align: center;
-      background: var(--paper);
-    }
-
-    footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(154, 78, 60, 0.22); }
-    footer a:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
-    .footer-links { margin-top: 0.3rem; }
-
     @media (max-width: 900px) {
       .readings { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 820px) {
-      html { font-size: 19px; }
-      .nameplate { font-size: 2.5rem; }
       .page-intro h1 { font-size: 1.65rem; }
-      .dateline { flex-direction: column; gap: 0.15rem; text-align: center; }
     }
 
     @media (max-width: 560px) {
@@ -245,34 +136,28 @@
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
 </head>
 <body>
-
-  <!-- MASTHEAD -->
-  <div class="masthead">
-    <div class="container">
-      <div class="dateline">
-        <div>Est. 1 August 2002 · Malaya · London · Malaysia</div>
-        <div>1,893,704 hits by 31st December 2020</div>
-      </div>
-      <div class="nameplate-rules">
-        <a href="../home.htm" class="nameplate-link" aria-label="Return to home page">
-          <div class="nameplate">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</div>
-        </a>
-      </div>
-      <div class="motto">“The Lord is My Shepherd; I shall not want.” — Psalm 23:1</div>
+  <!-- SITE-HEADER:START -->
+  <a class="skip" href="#reading">Skip to the reading</a>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="dateline">Est. 1 August 2002 · Kuala Lumpur · London · Malaysia</p>
+      <a class="nameplate" href="../home.htm">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</a>
+      <p class="motto">“The Lord is My Shepherd; I shall not want.” — Psalm 23:1</p>
       <nav class="section-nav" aria-label="Sections">
-        <a href="index.htm" aria-current="page">Daily Readings</a><span>·</span>
-        <a href="../thefruitofprayer.htm">Prophecy</a><span>·</span>
-        <a href="../profiles/oriental.htm">Family Legacy</a><span>·</span>
-        <a href="../book/chapter1.htm">Saida's Journey</a><span>·</span>
+        <a href="../home.htm">Home</a><span>·</span>
+        <a href="../daily/index.htm" aria-current="page">Daily Readings</a><span>·</span>
+        <a href="../thefruitofprayer.htm">The Fruit of Prayer</a><span>·</span>
+        <a href="../profiles/oriental.htm">B. P. Nicholas</a><span>·</span>
+        <a href="../book/chapter1.htm">The Book · Chapter 1</a><span>·</span>
         <a href="../malaysia.htm">Malaysia</a><span>·</span>
         <a href="../testimonies/index.htm">Testimonies</a><span>·</span>
-        <a href="../testimonies/prophecies/index.htm">Prophecies</a><span>·</span>
         <a href="../update.htm">Updates</a>
       </nav>
     </div>
-  </div>
+  </header>
+<!-- SITE-HEADER:END -->
 
-  <div class="container">
+  <div class="container" id="reading">
 
     <header class="page-intro">
       <div class="section-kicker">The Heart of this Site</div>
@@ -362,8 +247,9 @@
 
   </div>
 
+  <!-- SITE-FOOTER:START -->
   <footer>
-    <div class="container">
+    <div class="wrap">
       © Anton Nicholas · Blessed and inaugurated 1 August 2002
       <div class="footer-links">
         <a href="../home.htm">Home</a> ·
@@ -373,6 +259,7 @@
       </div>
     </div>
   </footer>
+<!-- SITE-FOOTER:END -->
 
 </body>
 </html>
