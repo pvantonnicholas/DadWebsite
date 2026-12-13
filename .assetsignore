@@ -2,3 +2,33 @@
 .github/
 node_modules/
 .DS_Store
+
+# Handover and working notes: kept in Git, never served
+*.md
+
+# Maintenance scripts, data and templates
+tasks/
+_includes/
+content/
+*.py
+*.sh
+*.csv
+*.original
+*-preview.htm
+broadsheet-preview.css
+daily/master-modern-template.htm
+
+# Old hosting and build leftovers
+_config.yml
+.cpanel.yml
+.gitignore
+.gitattributes
+php.ini
+filelist.xml
+
+# Retired Java applets and CGI counter
+*.class
+*.jar
+*.cgi
+
+# archive/ stays served for now: alfred.htm and ITINERARY.htm redirect into it
