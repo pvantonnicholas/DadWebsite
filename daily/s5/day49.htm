@@ -64,6 +64,12 @@
 
             <h3>Youtube extract</h3>
             <p><b>Do watch a snippet of this You Tube production filmed in Malaysia of a very moving story proclaimed by Anton. It's about a lady who only a few months later faced unexpected death.</b></p>
+            <div class="video">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=fK6RHeq4zpo" data-embed-src="https://www.youtube.com/embed/fK6RHeq4zpo?ecver=1" data-title="YouTube video" aria-label="YouTube video">
+          <img src="https://i.ytimg.com/vi/fK6RHeq4zpo/hqdefault.jpg" alt="" loading="lazy">
+          <span class="video-play" aria-hidden="true"></span>
+        </a>
+      </div>
 
             <h3>Good Friday 2014</h3>
             <p><b>Thank God for what happened on that very special Good Friday, 2000 years ago :for this makes all the other days on the face of this earth worth living for. Oh, thank you so much Precious Saviour!</b></p>
@@ -173,6 +179,21 @@
     </div>
   </footer>
 <!-- SITE-FOOTER:END -->
+  <script>
+    document.querySelectorAll('a.video-facade').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var src = link.getAttribute('data-embed-src');
+        var sep = src.indexOf('?') >= 0 ? '&' : '?';
+        var frame = document.createElement('iframe');
+        frame.src = src + sep + 'autoplay=1';
+        frame.title = link.getAttribute('data-title') || '';
+        frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        frame.setAttribute('allowfullscreen', '');
+        link.replaceWith(frame);
+      });
+    });
+  </script>
     <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
     <noscript><a href="https://statcounter.com/" target="_blank"><img src="https://c.statcounter.com/223118/0/1" alt="Web Analytics" loading="lazy"></a></noscript>
 </body>

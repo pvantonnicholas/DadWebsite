@@ -81,7 +81,12 @@
 
             <p>Our families need to be preserved and protected.<br>Video pasted below.<br>It will help you on how to prepare for the year 2015: It will encourage you on how to be ready. It is compelling viewing. Only 3 Minutes.<br>Luke Chapter 18 verse 8b: "But when the Son of Man (Jesus) returns, how many will He find on the earth who have faith?" We pray that we will remain steadfast and faithful to the end. Pray that we will be a sweet fragrance to Jesus.</p>
 
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/kh5nvbzwX4g" frameborder="0" allowfullscreen></iframe>
+            <div class="video">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=kh5nvbzwX4g" data-embed-src="https://www.youtube.com/embed/kh5nvbzwX4g" data-title="YouTube video" aria-label="YouTube video">
+          <img src="https://i.ytimg.com/vi/kh5nvbzwX4g/hqdefault.jpg" alt="" loading="lazy">
+          <span class="video-play" aria-hidden="true"></span>
+        </a>
+      </div>
 
             <img src="../../images/daily/tayo.jpg" width="300" height="241" alt="Tayo Adeyemi" loading="lazy">
 
@@ -151,8 +156,12 @@
 
             <p>The first segment of the video is shown below. <a href="../../video/antonvideomal.htm"><b>View the remaining three segments here.</b></a></p>
 
-            <object height="340" width="560"><param name="movie" value="https://www.youtube.com/v/fK6RHeq4zpo&hl=en_GB&fs=1&"><param name="allowFullScreen" value="true"><param name="allowscriptaccess" value="always">
-            <embed src="https://www.youtube.com/v/fK6RHeq4zpo&hl=en_GB&fs=1&" type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="true" height="340" width="560"></object>
+            <div class="video">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=fK6RHeq4zpo" data-embed-src="https://www.youtube.com/embed/fK6RHeq4zpo" data-title="YouTube video" aria-label="YouTube video">
+          <img src="https://i.ytimg.com/vi/fK6RHeq4zpo/hqdefault.jpg" alt="" loading="lazy">
+          <span class="video-play" aria-hidden="true"></span>
+        </a>
+      </div>
 
             <p>For over 13 years Dad (Anton) faithfully prayed and spoke the Word of our Lord aloud (the verses of the bible) every day, together with Jannine. Dad coached her on how to articulate the biblical verses, oozing and speaking them, percolated with the sweet fragrance of the Holy Spirit. To discern whether Dad has done a successful job, do hear a short rendition of her public reading at All Saints Church, Peckham on 19 July 2009 at the 10 am service:</p>
 
@@ -205,8 +214,12 @@
 
             <p><span style="background-color: #FEF1B5"><b>It surely will, for moments of this nature are very rare.</b></span></p>
 
-            <object width="560" height="390"><param name="movie" value="https://www.youtube.com/v/3j2hBSgZMrw&hl=en_GB&feature=player_embedded&version=3"></param><param name="allowFullScreen" value="true"></param><param name="allowScriptAccess" value="always"></param>
-            <embed src="https://www.youtube.com/v/3j2hBSgZMrw&hl=en_GB&feature=player_embedded&version=3" type="application/x-shockwave-flash" allowfullscreen="true" allowScriptAccess="always" width="560" height="390"></embed></object>
+            <div class="video">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=3j2hBSgZMrw" data-embed-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-title="YouTube video" aria-label="YouTube video">
+          <img src="https://i.ytimg.com/vi/3j2hBSgZMrw/hqdefault.jpg" alt="" loading="lazy">
+          <span class="video-play" aria-hidden="true"></span>
+        </a>
+      </div>
 
             <div style="background-color: #FFFFCC; padding: 15px; margin: 15px 0;">
                 <p><b>James 5:16 (Amplified Bible)</b><br>The earnest (heartfelt, continued) prayer of a righteous man makes tremendous power available [dynamic in its working].</p>
@@ -271,6 +284,21 @@
     </div>
   </footer>
 <!-- SITE-FOOTER:END -->
+  <script>
+    document.querySelectorAll('a.video-facade').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var src = link.getAttribute('data-embed-src');
+        var sep = src.indexOf('?') >= 0 ? '&' : '?';
+        var frame = document.createElement('iframe');
+        frame.src = src + sep + 'autoplay=1';
+        frame.title = link.getAttribute('data-title') || '';
+        frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        frame.setAttribute('allowfullscreen', '');
+        link.replaceWith(frame);
+      });
+    });
+  </script>
 <script type="text/javascript">var sc_project=223118;</script>
     <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
     <noscript><a href="https://statcounter.com/" target="_blank"><img src="https://c.statcounter.com/223118/0/1" alt="Web Analytics" loading="lazy"></a></noscript>
