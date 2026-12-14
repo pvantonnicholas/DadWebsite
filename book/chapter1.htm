@@ -1,294 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapter 1 — An excerpt from my forthcoming book | Anton Nicholas</title>
-    <link rel="stylesheet" href="../assets/css/main.css">
-    <style>
-        :root {
-            --primary: #1B3A4B;      /* Deep slate teal */
-            --accent: #065A60;       /* Rich forest */
-            --highlight: #9B2335;    /* Deep rose */
-            --bg: #F8F6F1;           /* Warm off-white */
-            --card-bg: #FFFFFF;      /* Crisp white */
-            --link-color: #9B2335;   /* Deep rose for links */
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 380px;
-            gap: 40px;
-            padding: 40px;
-        }
-
-        header {
-            grid-column: 1 / 3;
-            text-align: center;
-            padding: 30px 20px 20px;
-            margin-bottom: 10px;
-        }
-
-        header h1 {
-            font-size: 2.4rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        header .subtitle {
-            font-size: 1.15rem;
-            color: #4A5568;
-            font-weight: 400;
-        }
-
-        nav { grid-column: 1 / 3; }
-
-        .main-content {
-            grid-column: 1 / 2;
-        }
-
-        .sidebar {
-            grid-column: 2 / 3;
-            background: var(--card-bg);
-            border-radius: 15px;
-            padding: 24px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            align-self: start;
-        }
-
-        .sidebar h3 {
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--primary);
-            margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #E2E8F0;
-        }
-
-        .feedback-item {
-            margin-bottom: 22px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid #F1F5F9;
-        }
-
-        .feedback-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .feedback-item .from {
-            font-weight: 600;
-            color: #334155;
-            font-size: 0.95rem;
-        }
-
-        .feedback-item .date {
-            font-size: 0.8rem;
-            color: #64748B;
-            display: block;
-            margin-top: 2px;
-        }
-
-        .feedback-item p {
-            font-size: 0.95rem;
-            line-height: 1.65;
-            margin-top: 10px;
-            color: #475569;
-        }
-
-        .section {
-            margin-bottom: 22px;
-            background: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-            border: 1px solid #E2E8F0;
-        }
-
-        .section-preview {
-            display: flex;
-            align-items: center;
-            padding: 16px 22px;
-            cursor: pointer;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            color: #fff;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .section-preview:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-        }
-
-        .section-preview img {
-            width: 68px;
-            height: 68px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-right: 16px;
-            border: 2px solid rgba(255,255,255,0.25);
-            flex-shrink: 0;
-        }
-
-        .section-preview h2 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin: 0;
-            line-height: 1.3;
-        }
-
-        .section-preview p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-            margin: 4px 0 0;
-            line-height: 1.4;
-        }
-
-        .section-content {
-            display: none;
-            padding: 28px 32px;
-            background: #fff;
-            font-size: 1.02rem;
-            line-height: 1.82;
-            color: #2D3748;
-        }
-
-        .section-content.active {
-            display: block;
-        }
-
-        .section-content p {
-            margin-bottom: 1.15em;
-        }
-
-        .section-content p:last-child {
-            margin-bottom: 0;
-        }
-
-        .callout {
-            background: #F8FAFC;
-            border-left: 4px solid var(--accent);
-            padding: 16px 20px;
-            margin: 20px 0;
-            border-radius: 0 8px 8px 0;
-            font-size: 0.98rem;
-        }
-
-        .video-container {
-            margin: 24px 0;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .bucket-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 28px;
-        }
-
-        .bucket-nav a {
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            background: #fff;
-            border: 1px solid #CBD5E1;
-            border-radius: 9999px;
-            font-size: 0.9rem;
-            color: #334155;
-            text-decoration: none;
-            transition: all 0.15s ease;
-        }
-
-        .bucket-nav a:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: #F0FDFA;
-        }
-
-        .page-intro {
-            max-width: 780px;
-            margin: 0 auto 32px;
-            text-align: center;
-            color: #475569;
-            font-size: 1.05rem;
-            line-height: 1.7;
-        }
-
-        .stat-line {
-            font-size: 0.9rem;
-            color: #64748B;
-            text-align: center;
-            margin-top: 8px;
-        }
-
-        @media (max-width: 900px) {
-            .container {
-                grid-template-columns: 1fr;
-                padding: 20px;
-            }
-            header {
-                padding: 20px 10px 10px;
-            }
-            header h1 {
-                font-size: 1.9rem;
-            }
-            .sidebar {
-                margin-top: 30px;
-            }
-        }
-    </style>
-<script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1 — An excerpt from my forthcoming book | Anton Nicholas</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/broadsheet.css">
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
-    <div class="container">
-        <!-- Restrained header -->
-        <header>
-            <div style="display: inline-flex; align-items: center; gap: 10px; background: #F1F5F9; padding: 4px 16px; border-radius: 9999px; margin-bottom: 12px;">
-                <span style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; color: #475569;">BOOK EXCERPT</span>
-            </div>
+<body class="book-chapter">
+  <!-- SITE-HEADER:START -->
+  <a class="skip" href="#reading">Skip to the reading</a>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="dateline">Est. 1 August 2002 · Kuala Lumpur · London · Malaysia</p>
+      <a class="nameplate" href="../home.htm">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</a>
+      <p class="motto">“The Lord is My Shepherd; I shall not want.” — Psalm 23:1</p>
+      <nav class="section-nav" aria-label="Sections">
+        <a href="../home.htm">Home</a><span>·</span>
+        <a href="../daily/index.htm">Daily Readings</a><span>·</span>
+        <a href="../thefruitofprayer.htm">The Fruit of Prayer</a><span>·</span>
+        <a href="../profiles/oriental.htm">B. P. Nicholas</a><span>·</span>
+        <a href="../book/chapter1.htm" aria-current="page">The Book · Chapter 1</a><span>·</span>
+        <a href="../malaysia.htm">Malaysia</a><span>·</span>
+        <a href="../testimonies/index.htm">Testimonies</a><span>·</span>
+        <a href="../update.htm">Updates</a>
+      </nav>
+    </div>
+  </header>
+<!-- SITE-HEADER:END -->
+  <main class="wrap" id="reading">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../home.htm">Home</a> ›
+      <span aria-current="page">Chapter 1</span>
+    </nav>
+
+            <p class="book-badge">BOOK EXCERPT</p>
             <h1>Chapter 1</h1>
             <p class="subtitle">An excerpt from my forthcoming book</p>
             <div class="stat-line">This page has been viewed over 5976 times. December 2020.</div>
-        </header>
-
-        <!-- Navigation (exact pattern from home.htm) -->
-        <nav>
-            <ul>
-                <li class="main-pages">
-                    <a href="../home.htm">Main Pages</a>
-                    <div class="sub-nav">
-                        <a href="../home.htm">Home</a>
-                        <a href="../thefruitofprayer.htm">The Fruit of Prayer</a>
-                        <a href="../malaysia.htm">Malaysia</a>
-                        <a href="../update.htm">Updates</a>
-                    </div>
-                </li>
-                <li><a href="../daily/index.htm">Resources</a></li>
-                <li class="main-pages">
-                    <a href="../thefruitofprayer.htm">Profiles</a>
-                    <div class="sub-nav">
-                        <a href="../profiles/oriental.htm">BP Nicholas</a>
-                        <a href="../profiles/benedict.htm">Benedict Ponniah</a>
-                        <a href="https://nicholaslondon.org">Paul Nicholas</a>
-                        <a href="../profiles/jannine.htm">Jannine Nicholas</a>
-                        <a href="../profiles/dietitian.htm">Valerie Meilton</a>
-                    </div>
-                </li>
-                <li><a href="../events/malaysia.htm">Events &amp; Testimonies</a></li>
-            </ul>
-        </nav>
-
-        <!-- In-page quick navigation -->
-        <div style="grid-column: 1 / 3; max-width: 780px; margin: 0 auto 10px;">
-            <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: #64748B; margin-bottom: 8px; padding-left: 4px;">Key moments in this chapter</div>
-            <div class="bucket-nav">
+        
+    <p class="moments-label">Key moments in this chapter</p>
+    <div class="bucket-nav">
                 <a href="#section-prayer">1. Prayer &amp; Heavenly Language</a>
                 <a href="#section-banker">2. Banker’s Son &amp; the Tycoon</a>
                 <a href="#section-sacrifices">3. Sacrifices &amp; God’s Provision</a>
@@ -298,20 +52,17 @@
                 <a href="#section-legacy">7. Website &amp; Legacy</a>
                 <a href="#section-flag">8. Flag Counter</a>
             </div>
-        </div>
-
-        <!-- Main content -->
-        <div class="main-content">
+    <div class="main-content">
 
             <!-- Section 1 -->
             <div id="section-prayer" class="section">
-                <div class="section-preview">
+                <button type="button" class="section-preview">
                     <img src="../images/book/prayer-heavenly-language.jpg" alt="Prayer and the Heavenly Language">
                     <div>
                         <h2>🙏 Prayer, the Acts of the Apostles &amp; the Heavenly Language</h2>
                         <p>How a desperate family prayerfully took the words of the Bible seriously and specialised in praying in the Heavenly Language.</p>
                     </div>
-                </div>
+                </button>
                 <div class="section-content">
                     <p>Can one believe that we are still living in the days of the Acts of the Apostles, which can be found in the New Testament of the Bible.</p>
                     <p>These miraculous stories happened after Jesus ascended to Heaven. When there was a prevalence of the activity of God the Holy Spirit followed by signs and wonders.</p>
@@ -324,13 +75,13 @@
 
             <!-- Section 2 -->
             <div id="section-banker" class="section">
-                <div class="section-preview">
+                <button type="button" class="section-preview">
                     <img src="../images/book/bankers-son-tycoon.jpg" alt="The Banker’s Son">
                     <div>
                         <h2>📖 The Closeted Thoughts of a Son of a Banker</h2>
                         <p>The story of a South African tycoon who wanted to adopt Paul, and the desperate measures a young family had to take.</p>
                     </div>
-                </div>
+                </button>
                 <div class="section-content">
                     <p>Saida went through a long and difficult labour to deliver Paul at St Thomas Hospital, London. We realized very swiftly that we had to nurture and build up a new individual to love our Lord and for him to become a blessing to society. The problem was that both Saida and I decided then that job hunting was not the criteria. We just fellowshipped around the Word of our Lord, the Bible and listened to various Christian testimonies. In those days these were Biblical preaching / teaching tapes spoken by anointed men and women of God from various parts of the world. Some of our friends must have thought that we were either a bunch of ardent and zealous Christian fanatics or a couple that were mentally challenged. As Paul was growing up he would not have grasped that working to raise finances and generating surplus income was not a priority in our household. We protected and surrounded him with so much love, he would not have picked up at times how distressing the financial situation was. For we had built up no savings. We had to purchase food, the bills had to be paid and we also had to make sure that Paul’s needs were met. We refused to borrow (actually during this time we had no credit cards and given our dismal credit rating no banks would have given us a loan!!!), and at times it became extremely desperate.</p>
 
@@ -359,13 +110,13 @@
 
             <!-- Section 3 -->
             <div id="section-sacrifices" class="section">
-                <div class="section-preview">
+                <button type="button" class="section-preview">
                     <img src="../images/book/sacrifices-provision.jpg" alt="Sacrifices and Provision">
                     <div>
                         <h2>🏫 Sacrifices for the Children’s Education &amp; God’s Provision</h2>
                         <p>The extraordinary ways God provided while both children attended top private schools and became scholars.</p>
                     </div>
-                </div>
+                </button>
                 <div class="section-content">
                     <p>As I am writing this the memories are coming back of all the sacrifices we had to undertake to make sure both our children went to top league private schools and became scholars. Although we knew it was going to be a tough challenge financially we were adamant that both our children would be enrolled in some of the best private schools in England. Certainly the question might be asked how on earth we managed to pay the steep school fees for both our children. This is where the reality of God begins to play a major part in both our lives. I just hope that through the pages of this book you might pick up glimpses of how real and active a part God the Father played in our circumstances. Some of the ways of how the finances came into our lives are certainly out of the ordinary. Just allow me to give a few examples. During the first year of our marriage we stayed at the basement flat of the house that belonged to the Church in which we got married near the Oval, London. One day I observed that the lady who was living in the top floor was throwing away some of her furniture because she was going to live in the south of England to be part of a ministry interceding for Israel. There was an old chest of drawers that caught my attention. I approached the lady and I asked her whether she was actually throwing away all this furniture and she said, “Yes.” I then asked her if she would mind if I helped myself to this throw away. She said, “Anton, help yourself.” So I asked Saida to help me and we got the furniture inside. Months later a man who specialized in antique furniture came to visit us and his eyes fixated on this particular piece. He said he would buy it from us - and he paid us £500-00. Oh, there are so many stories we could relate. Just one more and then I will close on this theme. One summer day I had to go to a local Spar shop to buy some food provisions for Saida. My attention was distracted by an English gentleman who had too much to drink and found it very difficult to walk straight and he dropped a £10-00 note. I quickly picked it up and ran after him and said, “Excuse me sir, you have dropped this money.” He looked at me and said, “Son, that is for you, I have plenty more where that came from.” I was speechless and just stood there with the money in my hand. I could not believe what I had just heard. This was a miracle. This £10-00 helped us to buy food for a few days. There were also occasions that some of our friends took pity on us and came quietly without wanting to draw anyone’s attention and would drop some food packages, like for example frozen peas into our letter box and run away. Now and then we would hazard a guess who these kind people could be! The scenario has changed now, for the tide of blessing has turned and we are the current present day philanthropists on occasions assisting these same people financially and in other ways.</p>
 
@@ -377,13 +128,13 @@
 
             <!-- Section 4 -->
             <div id="section-valerie" class="section">
-                <div class="section-preview">
+                <button type="button" class="section-preview">
                     <img src="../images/book/valerie-healing.jpg" alt="Valerie’s Healing">
                     <div>
                         <h2>💚 Valerie’s Miraculous Healing from Cancer</h2>
                         <p>The word I received for Valerie when the doctors gave no hope, and the responsibility I carried from her mother’s dying request.</p>
                     </div>
-                </div>
+                </button>
                 <div class="section-content">
                     <p>What I did not know nor account for was that years later that all this studying of the Word of God and praying was going to bear tremendous fruit. In fact saving people very close to myself and my family from literally dying. Take the case of our adopted family member, Valerie, who joined us as part of the family when both her parents passed away. The genesis to her joining us originated on Friday, 16th January 1999. We were in Valerie’s mother’s house in Claygate, Surrey. At 11-15 pm we were about to leave for London and we said goodnight to her Mum, Vera Meilton. It was during this momentous moment that she looked directly at us and told us in a rather sweet indirect fashion, “Please take care of my only daughter”. She was clearly unwell and the memorable words she uttered to us were “All you need is Jesus.” We than prayed and anointed Vera with Holy oil and dedicated her to the sweet Presence of Jesus. Six days later she died peacefully at Kingston General Hospital, with Valerie holding her hand.</p>
 
@@ -399,13 +150,13 @@
 
             <!-- Section 5 -->
             <div id="section-saida" class="section">
-                <div class="section-preview">
+                <button type="button" class="section-preview">
                     <img src="../images/book/saida-deliverance.jpg" alt="Saida’s Healing">
                     <div>
                         <h2>🕊️ Saida’s Long Road to Healing &amp; Deliverance</h2>
                         <p>The years of pain, the racial wounds from childhood, and the slow journey into full trust of the healing words.</p>
                     </div>
-                </div>
+                </button>
                 <div class="section-content">
                     <p>All these healing words I was receiving seemed to be within the circumference of our family and for our very close friends. On 1st July 1997 Saida made an urgent call from her work place asking me to come and pick her up. Even now I am wondering and curious, given the fact that she was having such acute pain and had fainted, why on earth did she not go immediately to the Accident and Emergency Department? It was just a few yards away from the paediatric ward she was working in! It just so happened that Valerie had the use of our one and only car for her community work. So I had to hire a mini-cab to make a return journey from Kings College Hospital back to our home. When I brought her back she told me that the pain was unbearable. I knew that I had no choice but to take her to our local General Practitioner, (Doctor). This male Doctor, who actually was born in Malaysia gave her some pain killers and some oral antibiotics as part of the prescription. He also made an urgent appointment for an ultra sound scan at Kings College Hospital and for an intravenous pyelogram. It actually took a couple of weeks to get these appointments organised. I escorted Saida to the hospital. When she was called in for the scan I had to wait in the visitor’s room. I became slightly concerned when after an hour she still did not make an appearance. Half an hour later it was such a comfort when a nurse called my name loudly and came and told me that Saida would join me soon. I must say that the Consultants and the Doctors were very good to Saida. It also helped when they realized that Saida was a nurse working in one of the Departments. When she joined me I observed that there was no joy on her face. Although the doctors could not find anything seriously wrong with her she still had a chronic pain. For some reason and I do not know why I did this, I decided to take her to McDonald’s for a hamburger sandwich. Although I am sure she did not have any appetite to eat this meal given the pain she was experiencing, I just felt that this was the right thing to do. It was whilst she was eating her hamburger that I received a word from the Lord for her healing. I shared it with her there and then in McDonald’s. She received the word but I could see in her eyes that she had reservations. This was the beginning of a long journey.</p>
 
@@ -429,13 +180,13 @@
 
             <!-- Section 6 -->
             <div id="section-vision" class="section">
-                <div class="section-preview">
+                <button type="button" class="section-preview">
                     <img src="../images/book/1979-vision-wilderness.jpg" alt="The 1979 Vision">
                     <div>
                         <h2>✝️ The 1979 Vision of Jesus &amp; the Wilderness Calling</h2>
                         <p>The three-dimensional appearance of Jesus that changed everything, and the day I threw my banking career into the rubbish.</p>
                     </div>
-                </div>
+                </button>
                 <div class="section-content">
                     <p>After all these years I would never have forethought that I would have a gracious appearance of Jesus Christ in a three dimensional open vision in July 1979. This visitation further drastically changed the course and pattern of our lives. It is fascinating how one’s life can twist and change. After Jesus appeared to me I went into my own wilderness experience, moving into deep solitude and meditated constantly on Biblical verses until they metamorphosed into my being.</p>
 
@@ -457,13 +208,13 @@
 
             <!-- Section 7 -->
             <div id="section-legacy" class="section">
-                <div class="section-preview">
+                <button type="button" class="section-preview">
                     <img src="../images/book/website-legacy.jpg" alt="The Website Legacy">
                     <div>
                         <h2>🌐 The Website Legacy &amp; the Book</h2>
                         <p>The wilderness experience that triggered this website, the millionth hit, and the ongoing battle between Kingdoms.</p>
                     </div>
-                </div>
+                </button>
                 <div class="section-content">
                     <h2 style="margin-top: 0; font-size: 1.35rem;">The Website and Introducing my mother, the unpaid Bank staff member</h2>
 
@@ -504,13 +255,13 @@
 
             <!-- New dedicated Flag Counter accordion (promoted from legacy text per plan) -->
             <div id="section-flag" class="section">
-                <div class="section-preview">
+                <button type="button" class="section-preview">
                     <img src="../images/book/flag-counter.jpg" alt="Flag Counter">
                     <div>
                         <h2>🌍 Flag Counter</h2>
                         <p>The counter introduced in January 2014. It is so exciting to see visitors coming from the far corners of the earth!</p>
                     </div>
-                </div>
+                </button>
                 <div class="section-content">
                     <p>The counter below was introduced for the first time on <span class="highlight"><b>8th January 2014.</b></span> Sadly the firm who installed my previous beautiful counter many years ago, and filled it with exciting statistics, suddenly went out of business. As a result we lost all our treasured statistics.</p>
                     <p>We like national flags portraying on our website so we are re-introducing the flag counter freshly again, <span class="highlight"><b>(January 2014)</b></span> through another firm. It is so exciting to see visitors coming from the far corners of the earth!</p>
@@ -519,9 +270,7 @@
             </div>
 
         </div>
-
-        <!-- Sidebar: Historical Feedback Only -->
-        <div class="sidebar">
+    <div class="book-reviews">
             <h3>Some very early reviews to this excerpt</h3>
 
             <div class="feedback-item">
@@ -550,12 +299,31 @@
                 These responses were received shortly after the first excerpts were shared in early 2009.
             </p>
         </div>
-
+  </main>
+  <!-- SITE-FOOTER:START -->
+  <footer>
+    <div class="wrap">
+      © Anton Nicholas · Blessed and inaugurated 1 August 2002
+      <div class="footer-links">
+        <a href="../home.htm">Home</a> ·
+        <a href="../thefruitofprayer.htm">The Fruit of Prayer</a> ·
+        <a href="https://nicholaslondon.org">Paul Nicholas</a> ·
+        <a href="https://twitter.com/AntonNicholas1">@AntonNicholas1</a>
+      </div>
     </div>
-
-    <!-- Scripts -->
-    <script src="../assets/js/sections.js"></script>
-    <script type="text/javascript">
+  </footer>
+<!-- SITE-FOOTER:END -->
+  <script src="../assets/js/sections.js"></script>
+  <script>
+    document.querySelectorAll('.section-preview').forEach(function (preview) {
+      preview.setAttribute('aria-expanded', 'false');
+      preview.addEventListener('click', function () {
+        var open = preview.nextElementSibling.classList.contains('active');
+        preview.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  </script>
+<script type="text/javascript">
         var sc_project=223118;
     </script>
     <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
