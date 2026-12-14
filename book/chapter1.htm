@@ -92,7 +92,12 @@
                     <p>On this 2020 Marriage Prophetic video below, where a father is directly speaking to his son, the essential truth on how to pray effectively with definite fruitful results will manifest themselves. Paul Anton Imbaraj Nicholas is the first great grandson of B P Nicholas. Paul Nicholas has emulated the mantle of his great grandfather.</p>
 
                     <div class="video-container">
-                        <iframe width="100%" height="340" src="https://www.youtube.com/embed/qXFgl9FzJPs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <div class="video">
+                        <a class="video-facade" href="https://www.youtube.com/watch?v=qXFgl9FzJPs" data-embed-src="https://www.youtube.com/embed/qXFgl9FzJPs" data-title="YouTube video" aria-label="YouTube video">
+                          <img src="https://i.ytimg.com/vi/qXFgl9FzJPs/hqdefault.jpg" alt="" loading="lazy">
+                          <span class="video-play" aria-hidden="true"></span>
+                        </a>
+                      </div>
                     </div>
 
                     <h4 style="margin: 24px 0 10px; color: var(--primary);">Breaking News</h4>
@@ -241,7 +246,12 @@
                     <p>Watch the video below and prayerfully observe on how strong the impartation of the Holy Ghost is. Do check it out and see whether the sweet Presence of the Holy Ghost touches you! You can only know through viewing the video. It surely will, for moments of this nature are very rare.</p>
 
                     <div style="margin: 24px 0;">
-                        <iframe width="100%" height="340" src="https://www.youtube.com/embed/3j2hBSgZMrw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <div class="video">
+                        <a class="video-facade" href="https://www.youtube.com/watch?v=3j2hBSgZMrw" data-embed-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-title="YouTube video" aria-label="YouTube video">
+                          <img src="https://i.ytimg.com/vi/3j2hBSgZMrw/hqdefault.jpg" alt="" loading="lazy">
+                          <span class="video-play" aria-hidden="true"></span>
+                        </a>
+                      </div>
                     </div>
 
                     <div class="callout">
@@ -320,6 +330,21 @@
       preview.addEventListener('click', function () {
         var open = preview.nextElementSibling.classList.contains('active');
         preview.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('a.video-facade').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var src = link.getAttribute('data-embed-src');
+        var sep = src.indexOf('?') >= 0 ? '&' : '?';
+        var frame = document.createElement('iframe');
+        frame.src = src + sep + 'autoplay=1';
+        frame.title = link.getAttribute('data-title') || '';
+        frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        frame.setAttribute('allowfullscreen', '');
+        link.replaceWith(frame);
       });
     });
   </script>
