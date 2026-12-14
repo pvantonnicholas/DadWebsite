@@ -456,4 +456,59 @@ article.reading font[color="#0000ff" i], article.reading font[color="blue" i] { 
   .kicker, .reading-nav a:first-child, .archive-hook h2 { background: none; color: var(--ink); }
   .scripture { background: none; }
   .salutation + p::first-letter { color: var(--ink); }
+/* Daily Readings index: latest / Day 1, then every reading by range. */
+.reading-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.7rem;
+  margin-top: 0.9rem;
+}
+.reading-jumps a {
+  display: inline-block;
+  background: var(--depth);
+  color: #f7f3ea;
+  text-decoration: none;
+  border-bottom: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  padding: 0.45rem 0.85rem;
+}
+.reading-jumps a:hover { color: var(--gilt); }
+.day-catalogue {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem 1.6rem;
+  margin: 1.5rem 0 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-strong);
+}
+.day-group h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+.day-group ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.day-group li { margin: 0.12rem 0; }
+.day-group a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.day-group a:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+@media (max-width: 900px) {
+  .day-catalogue { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .day-catalogue { grid-template-columns: 1fr; }
+}
+
 }
