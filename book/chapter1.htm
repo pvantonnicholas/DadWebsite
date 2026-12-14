@@ -36,7 +36,7 @@
       <span aria-current="page">Chapter 1</span>
     </nav>
 
-            <p class="book-badge">BOOK EXCERPT</p>
+            <p class="kicker">BOOK EXCERPT</p>
             <h1>Chapter 1</h1>
             <p class="subtitle">An excerpt from my forthcoming book</p>
             <div class="stat-line">This page has been viewed over 5976 times. December 2020.</div>
@@ -325,6 +325,16 @@
 <!-- SITE-FOOTER:END -->
   <script src="../assets/js/sections.js"></script>
   <script>
+    function openSection(id) {
+      var section = document.getElementById(id);
+      if (!section) return;
+      var preview = section.querySelector('.section-preview');
+      if (preview && !preview.nextElementSibling.classList.contains('active')) preview.click();
+    }
+    document.querySelectorAll('.bucket-nav a').forEach(function (link) {
+      link.addEventListener('click', function () { openSection(link.getAttribute('href').slice(1)); });
+    });
+    window.addEventListener('load', function () { if (location.hash) openSection(location.hash.slice(1)); });
     document.querySelectorAll('.section-preview').forEach(function (preview) {
       preview.setAttribute('aria-expanded', 'false');
       preview.addEventListener('click', function () {
