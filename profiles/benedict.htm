@@ -62,7 +62,7 @@
       padding: 0.3rem 0;
     }
 
-    
+
     .nameplate-link { color: inherit; text-decoration: none; display: block; }
     .nameplate-link:hover .nameplate { color: var(--terracotta); }
     .nameplate {
@@ -405,6 +405,80 @@
     details.more[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: 0.5rem; }
     @media (max-width: 820px) { .page-index ol { column-count: 1; } }
 
+    /* Benedict’s profile */
+    :root { --oxblood: #6b1921; --bronze: #815018; --brass: #d5ad59; }
+    .nameplate { color: var(--oxblood); font-size: clamp(1.45rem, 6vw, 3.6rem); }
+    .nameplate .amp, .section-nav a:hover { color: var(--bronze); }
+    .masthead { border-color: var(--brass); }
+    .page-title-band {
+      background: radial-gradient(ellipse at top left, #892e32, #410f1b 70%);
+      padding: 1.4rem 0; text-align: left;
+    }
+    .page-title-band .container {
+      display: flex; align-items: center; justify-content: center; gap: clamp(1rem,5vw,3rem);
+    }
+    .portrait { flex: 0 0 clamp(140px,18vw,215px); margin: 0; }
+    .portrait img { border: 1px solid var(--brass); background: #fff9ed; box-shadow: 6px 6px 0 #2e0910; }
+    .page-title-band h1 { color: #fffaf0; font-size: clamp(1.65rem,5vw,3rem); letter-spacing: 0; }
+    .page-title-band h1 span { display: block; color: #ffdf99; font-size: .53em; margin-top: .3em; font-weight: 700; }
+    .page-title-band p { color: white; max-width: 26em; line-height: 1.35; }
+    .page-index ol { counter-reset: entry; }
+    .page-index li::before { counter-increment: entry; content: counter(entry, decimal-leading-zero); color: var(--bronze); font-weight: bold; margin-right: .55em; }
+    .page-index a { color: var(--oxblood); }
+    .body-section { --accent: var(--oxblood); border-top: 3px solid var(--accent); padding: clamp(.75rem,3vw,1.7rem); }
+
+    .body-section h2 { color: var(--accent); margin: 0 0 .8rem; }
+    .body-section h3 { color: var(--bronze); }
+    .body-section a { color: #803615; text-underline-offset: .15em; }
+    .body-section > figure img { width: auto; max-width: 100%; margin: 0 auto; }
+    .body-section > figure { margin-block: 1.1rem; }
+    .body-section blockquote { background: #f6e9d6; color: #410f1b; margin: 1.1rem 0; padding: 1rem 8%; text-align: center; font-size: 1.2rem; font-style: italic; line-height: 1.45; }
+    blockquote cite { display: block; font-size: .85rem; font-style: normal; font-weight: bold; color: var(--bronze); margin-top: .4rem; }
+
+    :root { --paper: #faf6eb; --paper-raised: #fffdf6; --ink: #292920; --gold: #78541d; --muted: #655d4d; }
+    .portrait img, figure img { height: auto; }
+    .body-section h2 { background: var(--accent); color: #fff9e9; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 1rem; padding: .65rem var(--pad); border-bottom: 4px solid #c49a49; }
+    .body-section { --pad: clamp(.75rem,3vw,1.7rem); }
+    #cambridge-and-sports { --accent: #334f67; background: #f3f7f8; }
+    #post-cambridge-career { --accent: #884024; }
+    #legacy-and-loss { --accent: #403a42; background: #faf6f4; }
+    #tributes-and-reflections { --accent: #594228; }
+    #visitors { --accent: #503038; background: #f7ece6; }
+    .body-section h3 { margin-top: 1.3rem; }
+    .portrait a, .body-section figure a { display: block; }
+    .body-section figcaption { font-style: italic; text-align: center; font-size: .91rem; margin-top: .5rem; }
+    .records { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+    .records figcaption { color: #334f67; }
+    .body-section .memorial { text-align:center; color:#403a42; font-size:1.2rem; font-style:italic; }
+    .body-section .letter { background:#fff3d8; color:#50371c; text-align:left; border-left:4px solid #bc8539; padding:1rem 1.3rem; }
+    .body-section .letter p:last-child { margin:0; }
+    .legacy-card { min-width:0; background:#fff9e8; }
+    .legacy-card h3 { background:var(--oxblood); color:#fff9e9; margin: -.75rem -.75rem .75rem; padding:.45rem; text-align:center; font-size:1.05rem; }
+    .legacy-card:nth-child(2) h3, .legacy-card:nth-child(3) h3 { background:var(--bronze); }
+    .legacy-card img { width:auto; max-width:100%; max-height:17rem; margin:0 auto; }
+    .footer-counters img { max-width:100%; height:auto; }
+    @media (max-width: 620px) {
+      .page-title-band .container { flex-direction: column; text-align: center; gap: .65rem; }
+      .portrait { flex:none; width:130px; }
+      .dateline { flex-direction:column; font-size:.7rem; }
+      .body-section h2 { font-size:1.28rem; }
+      .records { grid-template-columns:1fr; }
+    }
+    .reading > summary, .reading-all {
+      cursor: pointer; list-style: none; line-height: 1.4;
+      font-family: inherit; font-size: 1.05rem; font-weight: 600;
+      background: none; color: var(--bronze); border: none;
+      padding: .35rem 0; text-align: left;
+    }
+    .reading > summary::-webkit-details-marker { display: none; }
+    .reading > summary span:first-child, .reading .collapse, .reading-all {
+      border-bottom: 1px dotted currentColor;
+    }
+    .reading > summary:hover, .reading-all:hover { color: var(--oxblood); }
+    .reading .subject { display: block; color: var(--ink-soft); font-size: .88rem; font-weight: 400; }
+    .reading[open] > summary .expand, .reading:not([open]) > summary .collapse { display: none; }
+    .reading[open] > summary { margin-bottom: .55rem; }
+    @media print { .reading-all, .reading > summary { display: none; } }
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
 </head>
@@ -434,10 +508,13 @@
     </div>
   </div>
 
-  <div class="page-title-band">
+  <div class="page-title-band" id="introduction">
     <div class="container">
-      <h1 class="upper">MALAYSIA BOLEH</h1>
-      <p>Did our beloved Malaysia miss out on Benedict Ponniah becoming Secretary General of the United Nations?</p>
+      <figure class="portrait"><a href="../images/profiles/benedict.gif" title="Open full-size image"><img src="../images/profiles/benedict.gif" width="275" height="445" alt="Benedict Ponniah"></a></figure>
+      <div>
+        <h1>Benedict Ponniah <span>Malaysia Boleh</span></h1>
+      <p>Did our beloved Malaysia miss out on an elite Malaysian, Mr Benedict Ponniah, becoming Secretary General of the United Nations?</p>
+      </div>
     </div>
   </div>
 
@@ -445,75 +522,69 @@
         <nav class="page-index" aria-label="On this page">
       <div class="idx-kicker">On this page</div>
       <ol>
-        <li><a href="#introduction">Introduction</a></li>
         <li><a href="#queens-scholar">A Queen's Scholar</a></li>
         <li><a href="#cambridge-and-sports">Cambridge and Sports</a></li>
         <li><a href="#post-cambridge-career">Post-Cambridge Career</a></li>
         <li><a href="#legacy-and-loss">Legacy and Loss</a></li>
         <li><a href="#tributes-and-reflections">Tributes and Reflections</a></li>
+        <li><a href="#visitors">Visitor Statistics</a></li>
         <li><a href="#family-legacy">Family Legacy</a></li>
       </ol>
+      <button class="reading-all" type="button" hidden>Read the full profile ↓</button>
     </nav>
 
-<section class="body-section" id="introduction">
-      <div class="section-kicker k-slate">INTRODUCTION</div>
-      MALAYSIA BOLEH
-      <figure><img src="../images/profiles/benedict.gif" alt="Benedict Ponniah" loading="lazy"></figure>
-    </section>
-
     <section class="body-section" id="queens-scholar">
-      <div class="section-kicker k-slate">A QUEEN&#x27;S SCHOLAR</div>
       <h2>A Queen&#x27;s Scholar</h2>
-      <figure><img src="../images/profiles/benedict.gif" alt="Benedict Ponniah" loading="lazy"></figure>
-      <p>Did our beloved Malaysia miss out on an elite Malaysian, Mr Benedict Ponniah, becoming Secretary General of the United Nations?</p>
       <p>The Rt Hon Sir Cecil Clementi Smith G.C.M.G. established the prestigious Queen Scholarship in 1889 in order to support the very brightest students to further their education in the United Kingdom. The scholarship was awarded purely on merit, regardless of background. Initially, the majority of the scholars were Eurasians from Singapore, but as time progressed other races started to be awarded the scholarship.</p>
       <p>From 1931 to 1939 only two scholarships were awarded annually for the entire Federated Malay States. One award was reserved for a Malay and the other for a non-Malay. To become a Queen&#x27;s Scholar one really had to excel academically. In 1934, Benedict Ponniah was the only one to obtain the Queen&#x27;s Scholarship among all the candidates in Malaya and Straits Settlement. A grand achievement.</p>
+      <details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Schooldays in Malaya</span></summary>
       <p>The qualifying examination was offered to all citizens of the Commonwealth who satisfied a pre-qualification requirement. Benedict Ponniah sat for the examination at St. John&#x27;s Institution, Kuala Lumpur, Selangor, West Malaya. Apparently a total of 2 scholarships were offered for Malaya and Straits Settlement, provided the candidates qualify.</p>
-      <details class="more"><summary>Primary and secondary schools, sports and grandfather's prestige</summary>
-<p>His Primary education was at Anglo-Chinese School, Klang, Selangor, West Malaysia, (1921-1927), incidentally this school is located behind my parents&#x27; home in Malaysia, he then furthered his Secondary education both at St Paul&#x27;s Institution, Seremban, (1927-1933), and then at St John&#x27;s Institution, Kuala Lumpur, (1933-1935).</p>
+      <h3>Schooldays in Malaya</h3>
+      <p>His Primary education was at Anglo-Chinese School, Klang, Selangor, West Malaysia, (1921-1927), incidentally this school is located behind my parents&#x27; home in Malaysia, he then furthered his Secondary education both at St Paul&#x27;s Institution, Seremban, (1927-1933), and then at St John&#x27;s Institution, Kuala Lumpur, (1933-1935).</p>
       <p>Before winning the Federated Malay States Queen&#x27;s Scholarship, Mr. Ponniah passed his Senior Cambridge with honours from St Paul&#x27;s Institution, Seremban and obtained first place in the Religious Knowledge examination among Catholic Schools in Malaya.</p>
       <p>Whilst at St. John&#x27;s Institution Kuala Lumpur, West Malaysia, he had already distinguished himself in the local sports world. He captained both the St John&#x27;s Institution and St Paul&#x27;s Institution, Seremban, Negri Sembilan, West Malaysia, cricket teams, played hockey for the Negri Sembilan Tamils and soccer for St. John&#x27;s Institution. As a bowler of average standard he took 100 wickets in one season and was selected to play for the Combined Schools of Selangor Club.</p>
       <p>My visionary Grandfather Mr. B. P. Nicholas, [<a href="oriental.htm">Please read: An all consuming, passionate entrepreneur driven by a strategic vision, who single - handed brought an idea to pass, overcoming obdurate hurdles and colonial prepotency</a>] during this time was already a prominent member of the Asian Community in Malaya and for his nephew to be one of the first Malayans to obtain the Queen&#x27;s Scholarship was no doubt an added prestige to my Grandfather&#x27;s standing.</p>
-      <figure><img src="../images/profiles/benedict.jpg" alt="Benedict Ponniah full length" loading="lazy"></figure>
-    
-</details>
+      </details>
+
 </section>
 
     <section class="body-section" id="cambridge-and-sports">
-      <div class="section-kicker k-slate">CAMBRIDGE AND SPORTS</div>
       <h2>Cambridge and Sports</h2>
-      <figure><img src="../images/profiles/msia_soc.gif" alt="Malayan Society" loading="lazy"></figure>
+      <h3>The Malayan Society</h3>
       <p>Mr. Ponniah was responsible for the organisation and pioneered the flourishing Malayan Society at Cambridge.</p>
       <p>Extracted from the &quot;St John&#x27;s College Biographical Archive&quot;.</p>
-      <figure><img src="../images/profiles/msia_soc.gif" alt="Malayan Society" loading="lazy"></figure>
+      <figure><a href="../images/profiles/msia_soc.gif" title="Open full-size image"><img src="../images/profiles/msia_soc.gif" width="600" height="360" alt="Malayan Society" loading="lazy"></a></figure>
       <p>A Malayan Society was formed at the University of Cambridge last year [1937] and is reported to be doing useful work. Its patron is Sir Shenton Thomas, Governor and High Commissioner. Its first president was Mr. B. Ponniah, who has now been succeeded by Mr. L&#x27;Angellier. This the first photograph to be taken of the members of the society.</p>
+      <details class="more"><summary>Who’s in the Malayan Society photograph?</summary>
       <p>Seated (left to right): Lau Fook Khean (Downing), Tengku Putra (Corpus), S. E. Teh (St. Catherine&#x27;s), B Ponniah (St John&#x27;s), C. N. L&#x27;Angellier (Christ&#x27;s), Ahmad bin Ibrahim (St John&#x27;s), V. G. C. Ciernan (Trinity).</p>
-      <details class="more"><summary>Malayan Society members — seated, second and top rows</summary>
 <p>Second row: G. S. Chua (Queen&#x27;s), W. II. Ng (Christ&#x27;s), A. W. Winslow (Sidney Sussex), R. O. D. Nuano (Corpus), Raja Zahar (St. Catherine&#x27;s), Tengku Nong (Trinity), R. A. Tan (Queen&#x27;s).</p>
       <p>Top row: Y. B. Ng (Trinity), J. P. S. Long (Queen&#x27;s), Che Suffain (Caius), J. B. Lin (Pembroke).</p>
       <p>*Via Datuk Dr. Lau Fook Khean&#x27;s son, we learnt that he was probably the first Malaysian to obtain the qualification --Member of the Royal College of Physicians (M.R.C.P) in London. Datuk Fook was trained at Guy&#x27;s Hospital Medical School, London. He chose to do General Practice in Malaya. His Kedah Dispensary was once one of the largest post-war practices. In 1988 he was awarded Penang&#x27;s highest award the Darjah Yang Mulia Pangkuan Negeri in recognition of his services to the State.</p>
       <p>His son, Dr. Richard Lau (Kok Wah) is a Consultant at St. George&#x27;s Hospital, London. We are grateful to him providing this updated information.</p>
-      <figure><img src="../images/profiles/law.jpg" alt="Law Examination" loading="lazy"></figure>
-      <figure><img src="../images/profiles/law_2.jpg" alt="Law Examination 2" loading="lazy"></figure>
-      
-</details>
-<details class="more"><summary>Law Tripos honours, cricket, hockey and Cambridge Law Journal</summary>
+      </details>
+      <h3>The Law Tripos</h3>
+      <div class="records">
+      <figure><a href="../images/profiles/law.jpg" title="Open full-size image"><img src="../images/profiles/law.jpg" width="550" height="428" alt="Law Examination" loading="lazy"></a><figcaption>Law Tripos, Part I</figcaption></figure>
+      <figure><a href="../images/profiles/law_2.jpg" title="Open full-size image"><img src="../images/profiles/law_2.jpg" width="550" height="402" alt="Law Examination 2" loading="lazy"></a><figcaption>Law Tripos, Part II</figcaption></figure>
+      </div>
+
 <p>In his Law Qualifying Examination he passed his B.A. with honours. He then passed Part I of the Law Tripos with First Class honours and was awarded a scholarship of £60 and a college prize and books. He was also elected a Scholar of St. John&#x27;s College.</p>
       <p>He passed his Law Tripos Part II again obtaining a First Class. He was the Honorary Secretary of the long vacation Cricket Team of St John&#x27;s College, Cambridge and played together with Yardley. He also represented St John&#x27;s College at badminton and his College were the badminton champions of the Varsity. The other two representatives from St. John&#x27;s College were badminton blues. Namely C.J.Wee of Penang and K.R.France. Mr. Ponniah played hockey for the Asiatic students of the University who toured Belgium. He then hurriedly sat for his final bar examination at the Inner Temple and left for Malaya to visit his parents.</p>
+      <details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Graduation and Cambridge memories</span></summary>
       <p>To the best of our knowledge nobody from Malaya attended his graduation. In those days, by ship it would have taken some 6 months and as he entered Cambridge in 1935 his graduation would be in 1939/40, the eve of World War 2. His academic qualification entitled him to the top administrative post in Malaya and Straits Settlement. Unfortunately, Colonial regulations prohibited an Asian from occupying the position. The position was a reserve of the White British. However, similar positions in Ceylon and India could be occupied by Asians.</p>
       <p>It&#x27;s a very rare achievement for a Malaysian to distinguish himself at a prestigious world renowned University within such a short time as three years as Mr. Ponniah did.</p>
       <p>Remarkable tributes have been paid to him by his professors and tutors at Cambridge. Mr. Glanville Williams, Fellow of St. John&#x27;s College, said of him, &quot;his written opinion on points of law were not only sound in themselves, but were invariably based upon an exhaustive examination of the authorities.&quot; Mr. Ponniah was elected to serve on the editorial board of the Cambridge Law Journal-- one of the leading law journals in the world. His contributions have been accepted and published in the journal. Mr. Ponniah was entitled to the Mc Mahon Studentship of £200-00 a year for 4 years but had to forego this award on joining the Civil Service.</p>
-      <figure><img src="../images/profiles/benedict.jpg" alt="Benedict Ponniah" loading="lazy"></figure>
-    
-</details>
+      <figure><a href="../images/profiles/benedict.jpg" title="Open full-size image"><img src="../images/profiles/benedict.jpg" width="487" height="753" alt="Benedict Ponniah in a cricket jumper" loading="lazy"></a></figure>
+      </details>
+
 </section>
 
     <section class="body-section" id="post-cambridge-career">
-      <div class="section-kicker k-slate">POST-CAMBRIDGE CAREER</div>
       <h2>Post-Cambridge Career</h2>
-      <figure><img src="../images/profiles/benedict.jpg" alt="Benedict Ponniah" loading="lazy"></figure>
       <p>He then sat for the Ceylon Civil Service examination and topped the list of passers leaving his nearest rival 100 marks behind and scoring more marks then the candidates who came out first in the Indian Civil Service Examination.</p>
       <p>This means he topped the list of the Indian Civil Service examination. The Commonwealth Civil Service exams were open to all candidates of the Commonwealth who had attained high academic qualification from Universities. Today&#x27;s equivalent would be an exam open to academics from around the world to a limited number of top government administrative positions.</p>
+      <details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Ceylon, Singapore and Lee Kuan Yew</span></summary>
+      <h3>From Cambridge to Ceylon</h3>
       <p>Mr. B. Ponniah also sat for his Bar examinations in England and passed these as well. After his graduation from Cambridge with a Triple First, he was invited for dinner to 10, Downing Street by Mr. Stanley Baldwin, then Prime Minister of England.</p>
       <p>Please allow me this freedom to insert a statement here about Mr. Baldwin&#x27;s Christian conviction that will bless many; he once said, &quot;I prefer to sink with Faith intact rather than swim without it.&quot;</p>
       <p>At that time the 3rd World Colonies were beginning to demand more self-rule with Gandhi leading the charge in India. As such, the British Government of the day had a policy of nurturing good relationships with future leaders from the 3rd world. Hence Mr. Benedict Ponniah&#x27;s invitation to dinner.</p>
@@ -521,32 +592,29 @@
       <p>He married the sister of his Cambridge classmate. She was an Indian from Gujarat whose father was serving as a judge in Ceylon. We do not have particulars of her qualification.</p>
       <p>He was from the inception a Government Servant. In 1939 he was appointed Chairman of the 1st International Labour Conference to be held in Singapore. At that time he was in the offing for the position as 1st Under Secretary to the Secretary General of the United Nations. The appointee for the post of 2nd Under Secretary was the delegate from Burma, Mr. U.Than. En-route to Singapore, he stopped in India and had tea with Jawaharlal Nehru, the then Prime Minister of India.</p>
       <p>Sometime during his travels he confirmed his acceptance of the UN post. Whilst in Singapore, Mr. B Ponniah stayed at Government House and was permitted use of the facilities at Tanglin Club (Whites only club). Special permission was granted to his younger brother Wilfred Ponniah to have tea with Mr. B. Ponniah at Tanglin Club.</p>
-      <details class="more"><summary>Lee Kuan Yew, UN succession and the fatal Kajang road accident</summary>
+      <h3>Lee Kuan Yew and the Cambridge connection</h3>
 <p>Another world renowned individual who studied Law at Cambridge, a few years after Benedict was Lee Kuan Yew - the first Prime Minister of modern Singapore. He attended Fitzwilliam College. Mr Lee graduated with the rare Double Starred First Class Honours in the year 1949.</p>
       <p>(Mr Lee Kuan Yew is presently in an Intensive Care Unit. Some Government Minsters have written a note on their Facebook to pray for him. We understand that he is not a believer but we will continue to trust that our Dear Lord will give him a personal visitation.)</p>
       <p>We convey our deepest condolences to the family of Lee Kuan Yew in Singapore who sadly passed away today. At 3-18 am, 22nd March 2015. May he Rest in Peace.The legacy is he brought tremendous prosperity, security and peace to Singapore.</p>
-      <figure><img src="../images/profiles/leekuanyew.jpeg" alt="Lee Kuan Yew" loading="lazy"></figure>
+      <figure><a href="../images/profiles/leekuanyew.jpeg" title="Open full-size image"><img src="../images/profiles/leekuanyew.jpeg" width="277" height="182" alt="Lee Kuan Yew" loading="lazy"></a></figure>
       <p>I must record it here that Mr. Lee originally worked as a lawyer in a firm called Laycock and Ong. It was Christopher John Laycock, A. P. Rajah and C. C. Tan ( the famous geneticist) who broke through and founded Singapore&#x27;s first multiracial club, The Island Club to which all Asians were welcome to join. This was in total contrast to the Tanglin Club. It was the Japanese occupation that fashioned the political gene in Mr Lee. Something tells me that Benedict Ponniah and Lee Kuan Yew would have shared many things in common. Mention must also be made of Kwa Geok Choo, more popularly known as Mrs Lee Kuan Yew. She shone like Benedict Ponniah and was also a brilliant Queens Scholar. Mrs Lee studied Law at Girton College, Cambridge.</p>
       <p>It so happens that as I am writing these lines I am also reading his book, &quot;The Singapore Story-- Memoirs of Lee Kuan Yew&quot;, it&#x27;s a fascinating read especially how he firstly acquainted himself with his soon to be wife, Kwa Geok Choo. Very sadly at 5-40 pm on 2nd October 2010, she passed away in her home. Aged 89 years. She has indeed left some lasting memories.</p>
       <p>(Just suffice to say that it was in July/ August 1995 that we last visited Singapore. Our family were blessed to stay in the Singapore Hilton for a week- a very comfortable stay. Anton had the privilege to present a talk in a Church there. He remembers that the majority of the congregation were from the Sindhi community.</p>
       <p>In Memory of my dear Mother, Theresa Jeyamani Nicholas</p>
-      <p>Mr &amp; Mrs Lee Kuan Yew and Benedict Ponniah were all awarded fist-class honours degrees. The world will know that the eldest son of Mr. Lee, Brigadier-General Lee Hsien Loong since 12th August 2004 is the current Prime Minister of Singapore. He also graduated from Cambridge, (Trinity College), gaining First Class Honours in Mathematics. Pedigrees are fashioned from formidable family backgrounds. May our children Paul and Jannine Nicholas follow this trail.</p>
-      <p>{A picture of Paul &amp; Jannine with the family is at the bottom of this page which includes a very brief report of their exciting résumé.}</p>
+      <p>Mr &amp; Mrs Lee Kuan Yew and Benedict Ponniah were all awarded first-class honours degrees. The world will know that the eldest son of Mr. Lee, Brigadier-General Lee Hsien Loong since 12th August 2004 is the current Prime Minister of Singapore. He also graduated from Cambridge, (Trinity College), gaining First Class Honours in Mathematics. Pedigrees are fashioned from formidable family backgrounds. May our children Paul and Jannine Nicholas follow this trail.</p>
+      <p><a href="#family-legacy">A picture of Paul &amp; Jannine with the family</a> is at the bottom of this page which includes a very brief report of their exciting résumé.</p>
+      </details>
+      <h3>Returning to Malaya</h3>
       <p>Mr. B. Ponniah visited Malaya after having chaired the 1st International Labour Conference at the Victoria Memorial Building in Singapore. This Conference was a great success. He attended a dinner in his honour hosted by my visionary Grandfather, Mr. B.P.Nicholas amongst others. The prestigious gathering assembled at this dinner knew that Mr. Benedict Ponniah was planning to return to Ceylon to make arrangements to take his family with him to Geneva, Switzerland. After dinner en route to Seremban, Negri Sembilan he was involved in an accident. This very sad event took place on October 6, about 6-30 pm, at the 5½ mile Kajang-Kuala Lumpur Road.The car was being driven by Mr. Stanley Ponniah. As a result of injuries sustained he died at Kuala Lumpur General Hospital at the young age of 34. The funeral was held in Seremban, Malaya against the insistence of Mr. Edwin Nicholas, (the son of B.P. Nicholas) who wanted to have same held at his residence in Kuala Lumpur because top British dignitaries were expected to attend the funeral. The British Government provided an RAF plane for Mr. B. Ponniah&#x27;s brother Father Robert Ponniah to fly from India, where he was stationed to Malaya to attend the funeral.</p>
       <p>From the International point of view, Mr. B Ponniah was the 2nd most important figure after the Secretary General of the United Nations. Shortly after Mr. B Ponniah&#x27;s death, the Secretary General of the United Nations, Mr. Dag Hammarskjold met with a fatal air crash, September 1961. Mr U. Thant, a Burmese who was appointed 2nd under Secretary after Mr. B Ponniah was eventually appointed Secretary General of the United Nations. But for his untimely death, Mr. B Ponniah, had he survived the accident, may have been Secretary General of the United Nations.</p>
-      <figure><img src="../images/profiles/ben.jpg" alt="Benedict Ponniah" loading="lazy"></figure>
-    
-</details>
+      <figure><a href="../images/profiles/ben.jpg" title="Open full-size image"><img src="../images/profiles/ben.jpg" width="164" height="365" alt="Benedict Ponniah" loading="lazy"></a></figure>
+
 </section>
 
     <section class="body-section" id="legacy-and-loss">
-      <div class="section-kicker k-slate">LEGACY AND LOSS</div>
       <h2>Legacy and Loss</h2>
-      <figure><img src="../images/profiles/funeral.gif" alt="Funeral" loading="lazy"></figure>
-      <p>Benedict Ponniah died on October 6th, 1949 at the age of 34.</p>
-      <figure><img src="../images/profiles/funeral.gif" alt="Funeral" loading="lazy"></figure>
-      <p>Dr. C. P. Rawson (Federation Welfare Officer), Inche Mohamed Salleh (State Secretary, Negri Sembilan) and Mr. H. P. Bryson (representing the High Commissioner) at the funeral of Mr. Benedict Ponniah in Seremban.</p>
-      <p>Benedict Ponniah died on October 6th , 1949 at the age of 34.</p>
+      <p class="memorial">Benedict Ponniah died on October 6th, 1949 at the age of 34.</p>
+      <figure><a href="../images/profiles/funeral.gif" title="Open full-size image"><img src="../images/profiles/funeral.gif" width="400" height="421" alt="Mourners at Benedict Ponniah’s funeral in Seremban" loading="lazy"></a><figcaption>Dr. C. P. Rawson (Federation Welfare Officer), Inche Mohamed Salleh (State Secretary, Negri Sembilan) and Mr. H. P. Bryson (representing the High Commissioner) at the funeral of Mr. Benedict Ponniah in Seremban.</figcaption></figure>
       <p>To those who are grieving and forlorn this anointed hymn below will comfort, bring solace and refresh your inner being. It&#x27;s a promise. Go for it, put us to the test and view it!</p>
             <div class="video-frame">
         <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-video-title="Anointed Hymn" aria-label="Play: Anointed Hymn">
@@ -556,7 +624,7 @@
       </div>
       <p class="video-caption"><a href="https://www.youtube.com/watch?v=3j2hBSgZMrw">Watch on YouTube</a></p>
       <p>&quot;It needs to be mentioned that this special hymn, (sung above) was played by the bandsman decoratively dressed in black turbans at the funeral of the Harrow and Cambridge ( Trinity College) educated, first Prime Minister of independent India, Jawaharlal Nehru. This happened before his body was placed on a gun carriage. Lead Kindly Light and Abide with Me were amongst his favourite hymns. Do listen to the song pasted above. You will decipher why the hymn brought delightsome joy to Mr Nehru!&quot;</p>
-      <details class="more"><summary>Prophetic videos, hymn comfort and Malaysia testimony</summary>
+      <details class="more"><summary>Anton’s reflections on faith, prayer and Malaysia</summary>
 <p>Prophetic Word 2021: A precursor to the events that are definitely unfolding and how to prepare spiritually. Psalm 91 is a protective covering so read the verses passionately. The powerful verses are found near the end of the video below.</p>
       <p>Repentance is mandatory. Place your name within the Lamb&#x27;s Book of Life.</p>
       <p>Revelation Chapter 21:27b ----but only those [will be admitted] whose names have been written in the Lamb&#x27;s Book of Life.</p>
@@ -605,24 +673,24 @@
         </button>
       </div>
       <p class="video-caption"><a href="https://www.youtube.com/watch?v=Vij9m71RS6Q">Watch on YouTube</a></p>
-    
+
 </details>
 </section>
 
     <section class="body-section" id="tributes-and-reflections">
-      <div class="section-kicker k-slate">TRIBUTES AND REFLECTIONS</div>
       <h2>Tributes and Reflections</h2>
-      <figure><img src="../images/profiles/johns1.jpg" alt="St John&#x27;s College" loading="lazy"></figure>
       <p>Below is where Benedict lived as a student in St. John&#x27;s (top floor right):</p>
-      <figure><img src="../images/profiles/johns1.jpg" alt="St John&#x27;s College" loading="lazy"></figure>
-      <p>Sir Franklin Gimson&#x27;s tribute to his work:</p>
+      <figure><a href="../images/profiles/johns1.jpg" title="Open full-size image"><img src="../images/profiles/johns1.jpg" width="881" height="586" alt="St John&#x27;s College" loading="lazy"></a></figure>
+      <h3>Sir Franklin Gimson’s tribute</h3>
       <p>Sir Franklin Gimson, Governor of Singapore, has sent the following letter to Mr. A B Ponniah, FMS Government pensioner, Seremban, father of Mr. Benedict Ponniah, who was killed in a road accident near Kuala Lumpur last week:</p>
+      <blockquote class="letter">
       <p>&quot;It was with deep regret that I received the tragic news conveyed in your telegram and in the newspaper this morning of the motor accident which resulted in the death of your son and my former colleague in Ceylon, Mr. Benedict Ponniah.</p>
       <p>It is indeed a sad fate which should take Mr. Ponniah from us at a time when he was visiting his homeland after so many years spent in such a successful career in Ceylon, and his loss will be deeply regretted both in Ceylon and in Malaya. Please accept my deepest sympathy.&quot;</p>
-      <p>MALAYSIA&#x27;S LOSS. A Brilliant Queen&#x27;s Scholar. REFLECTIONS ON MR. PONNIAH</p>
+      </blockquote>
+      <h3>Malaysia’s Loss · A Brilliant Queen’s Scholar</h3>
       <p>To the Editor of the Straits Times.</p>
       <p>Sir - Your short editorial reference to Mr. Benedict Ponniah was splendid, especially the touch of sincere admiration contained in the phrase &quot;intellectual equal of the cadets,&quot; So few Europeans in Malaya have the grace to acknowledge Asiatic merit that when we see it in print, and from such a newspaper as yours, we are pleasantly surprised. Thank you.</p>
-      <details class="more"><summary>Straits Times letter on Malaysia's brain drain and acknowledgements</summary>
+      <details class="more"><summary>Continue reading the letter to the Straits Times</summary>
 <p>Perhaps you would like to know why I write in this strain. Well, I remember reading a report issued by a committee of schoolmasters on the subject of Queen&#x27;s Scholarships. They suggested a change in the award of these famous scholarships, viz. they should be given to graduates of Raffles College and the Medical College, mainly on the ground that Queen&#x27;s Scholars are &quot;immature&quot; and &quot;mere schoolboys&quot; when they proceed either to Oxford or Cambridge.</p>
       <p>Therefore, our educationists who were unwittingly condemning their own products, advised government to delay the award by at least three years. After this period of study in Singapore the recipient, they pointed out, would be able to get the most from his studies abroad (undergraduate work for the most part still).</p>
       <p>Now, everyone knows that our Queen&#x27;s Scholars have done excellently. Your paper some time ago gave a full account of their work in Cambridge, and, with one or two exceptions they all achieved First Classes.</p>
@@ -630,22 +698,23 @@
       <p>Think what our educational, administrative and medical services would be if we had not lost Dr. Wu Llen-Teh, Dr. Lim Boon Keng, Dr. Chan Cheng Lock, and younger men who are making their names in the civil services of India and Ceylon-K. Kanagasundram and Sucha Singh, to mention two who know me.</p>
       <p>One more point. The Asiatic is not money only. What galls him is the enforced subordinate position he holds in a country which boasts of justice and freedom. Outside of the sordid business of amassing dollars and cents, the Asiatic is not allowed to rise above a certain level and it is time that this bar was lifted.</p>
       <p>If this takes place than our Ponniahs and Boon Kengs have helped to point out the glaring omissions of a Government to which I subscribe still etc. etc.</p>
+      </details>
+      <details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Acknowledgements and family links</span></summary>
+      <h3>Acknowledgements</h3>
       <p>We are grateful to the St. John&#x27;s College (Cambridge University) Biographical Archive for permission to use the photographs and the items in blue. Our other main source was the Straits Times of Malaya.</p>
       <p>A special word of thanks goes to Mrs. Fiona Colbert, Biographical Assistant, St. John&#x27;s College Cambridge for all her help. Very much appreciated. We also want to give a word of thanks to Mrs. Philomena Stanislaus of Petaling Jaya, West Malaysia; the sister of Benedict Ponniah and also Mr. James Leslie Ponniah a Barrister in Singapore.</p>
-      <figure><img src="../images/profiles/jamesponniah.png" alt="James Ponniah" loading="lazy"></figure>
+      <figure><a href="../images/profiles/jamesponniah.png" title="Open full-size image"><img src="../images/profiles/jamesponniah.png" width="724" height="1024" alt="James Ponniah" loading="lazy"></a></figure>
       <p>(Please do read the latest entry of Paul Nicholas, the great grandson of B.P. Nicholas, who has now graduated in Mathematics from Christ College, Cambridge. It will also interest you to read what a prominent Malaysian journalist, Wan Ahmad Hulaimi, the former Manager of The Straits Times of Malaysia, office in London, England. wrote as a &quot;Bernama&quot;- news Agency, despatch from London)</p>
       <p>Please click these links: <a href="../malaysianews.htm">News story</a></p>
       <p><a href="https://nicholaslondon.org">Paul&#x27;s website</a></p>
-      <figure><img src="../images/profiles/ben.jpg" alt="Benedict Ponniah" loading="lazy"></figure>
 
-</details>
-      <p>Visitor Statistics</p>
-      <p>Tracking our global reach with the flag counter.</p>
-      <p>Flag Counter</p>
+      </details>
+    </section>
+    <section class="body-section" id="visitors">
+      <h2>Visitor Statistics</h2>
       <p>The counter below was introduced for the first time on 8th January 2014.</p>
       <p>Sadly the firm who installed my previous beautiful counter many years ago, and filled it with exciting statistics, suddenly went out of business. As a result we lost all our treasured statistics.</p>
       <p>We like national flags portraying on our website so we are re-introducing the flag counter freshly again through another firm. It is so exciting to see visitors coming from the far corners of the earth!!</p>
-      <p>Commencing 8th January 2014</p>
       <p>We want to acknowledge our Lord&#x27;s blessings on this website. It was blessed and inaugurated officially on 1 August 2002.</p>
     </section>
 
@@ -653,39 +722,47 @@
       <h2>Family Legacy</h2>
       <div class="legacy-grid">
         <div class="legacy-card">
-          <figure><img src="../images/profiles/bp.jpg" alt="B.P. Nicholas" loading="lazy"></figure>
+          <h3>B. P. Nicholas</h3>
+          <figure><a href="../images/profiles/bp.jpg" title="Open full-size image"><img src="../images/profiles/bp.jpg" width="187" height="286" alt="B.P. Nicholas" loading="lazy"></a></figure>
           <p>The visionary also purchased this prestigious property: Jaffna House, Temple Road, Brickfields, Kuala Lumpur, Selangor, Malaysia. This photo was taken in September 1934.</p>
         </div>
         <div class="legacy-card">
-          <figure><img src="../images/profiles/Nicholas_Family.jpg" alt="Nicholas Family" loading="lazy"></figure>
+          <h3>The Nicholas family</h3>
+          <figure><a href="../images/profiles/Nicholas_Family.jpg" title="Open full-size image"><img src="../images/profiles/Nicholas_Family.jpg" width="674" height="447" alt="Nicholas Family" loading="lazy"></a></figure>
+      <details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Names in the family photograph</span></summary>
           <p>Seated from left to right: Mr. P M Thamboo, Mr. Cyril Nicholas, Mr. Albert Nicholas, Mr. Edwin Thiruchelvan Nicholas, Mr. Bastianpillai Paul Nicholas, Mrs. Alice Pillai, Mrs. Esther Chellammah Nicholas, Mrs. Elsie Mittamah Nicholas, Mrs. Eleanor Rasamah Nicholas, Mrs. Grace Nicholas, Ms. Emily Nicholas. Background: Appu (cook) &amp; Andy (gardener).</p>
           <p>Seated on the ground: Mr. Alfred Nicholas, Mrs. Beatrice Rajaratnum, Mr. Victor Nicholas, Ms. Anna Joseph. Centre: Mr. Benedict Anthony Bastianpillai Ponniah (Queens Scholar at Cambridge University).</p>
+      </details>
         </div>
         <div class="legacy-card">
-          <figure><img src="../images/profiles/grad_val.jpg" alt="Paul&#x27;s Graduation" loading="lazy"></figure>
-          <details class="more"><summary>Graduation portraits and extended family captions</summary>
+          <h3>Paul Nicholas</h3>
+          <figure><a href="../images/profiles/grad_val.jpg" title="Open full-size image"><img src="../images/profiles/grad_val.jpg" width="538" height="763" alt="Paul&#x27;s Graduation" loading="lazy"></a></figure>
 <p>Our son Paul graduated with an Honours Degree in his Mathematics tripos from Christ&#x27;s College, University of Cambridge, 1st July 2005. Paul is pictured with his parents, his sister Jannine, and our adopted family member Valerie who is positioned on the extreme left.</p>
+      <details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Paul’s story</span></summary>
           <p>In 2003 he became a Scholar when he secured a first in his part 1 A of his tripos. <a href="../scholar.htm">It&#x27;s an impressive photo!</a></p>
           <p>In March 2009 Paul received his MA from Cambridge. He also graduated with a Msc, from Imperial College London, for which he was awarded a distinction (a first). His graduation ceremony for his MSc, took place at the Royal Albert Hall, May 2009. On 17th July 2009 Paul conveyed the thrilling news to us that he had passed his final Actuarial Paper. On 24th July 2009 his name was published in the London Times, page 68, stating he is now a Fellow of the Institute of Actuaries. Well done Paul! You can relax now and enjoy your profession as a fully qualified Actuary.</p>
-        
-</details>
+      </details>
+
         </div>
         <div class="legacy-card">
-          <figure><img src="../images/profiles/grad_jvn.jpg" alt="Jannine&#x27;s Graduation" loading="lazy"></figure>
+          <h3>Jannine Nicholas</h3>
+          <figure><a href="../images/profiles/grad_jvn.jpg" title="Open full-size image"><img src="../images/profiles/grad_jvn.jpg" width="560" height="446" alt="Jannine&#x27;s Graduation" loading="lazy"></a></figure>
           <p>Presenting Jannine Nicholas, the President to The Winfield Society (2011-2012, Equivalent to the St. John&#x27;s College Law Society). She commenced her undergraduate studies at St. John&#x27;s College reading Law in October 2009.</p>
+      <details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Jannine’s story</span></summary>
           <p>Results published, 20th August 2009: Jannine received 96% for Economics, 91% for Chemistry, Mathematics 89% and Latin 87%. <a href="jannine.htm">Read why praying was mandatory.</a></p>
           <p>From the above it is evidently very clear that St John&#x27;s College, insisted on Jannine receiving a minimum of 3 A stars for her A level subjects. Just being awarded an A grade was not sufficient for Cambridge. Jannine received 96% for Economics, 91% for Chemistry, Mathematics 89% and Latin 87%. At 7-30 pm we received this news: Congratulations! Your place at University of Cambridge to study Law has been confirmed.</p>
           <p>Below portrays final accomplishment:</p>
           <p>Jannine Nicholas being admitted to her BA (Hons) degree in Law in her graduation ceremony at the Senate House on the 28 June 2012. This photo shows Jannine kneeling before the Master of St John&#x27;s College, Professor C.M. Dobson, whilst he says these words:</p>
           <p>&quot;Auctoritate mihi commissa admitto te ad gradum Baccalaurei in Artibus, in nomine Patris et Filii et Spiritus Sancti.&quot;</p>
           <p>&quot;By the authority committed to me, I admit you to the degree of Bachelor of Arts in the name of the Father and of the Son and of the Holy Spirit.&quot;</p>
-          <figure><img src="../images/profiles/grad_jvn3.jpg" alt="Jannine Graduation 2" loading="lazy"></figure>
+          <figure><a href="../images/profiles/grad_jvn3.jpg" title="Open full-size image"><img src="../images/profiles/grad_jvn3.jpg" width="1608" height="1994" alt="Jannine Graduation 2" loading="lazy"></a></figure>
           <p>Our daughter Jannine is now studying law at St. John&#x27;s College, Cambridge. One of the reasons she opted for this College was to follow in the footsteps of her grand Uncle Benedict Ponniah, (Did Malaya miss out on an elite Malaysian becoming Secretary General of the United Nations?) A Queens Scholar, in the same prime league as the renowned Seniors Mr &amp; Mrs Lee Kuan Yew. (The first Prime Minister of modern Singapore).</p>
           <p>A marginal difference was that Mr Lee graduated with the rare Double Starred First Class Honours in the year 1949. Very few have achieved this!!</p>
           <p>The conditions were steep for Jannine, she had to obtain a minimum mark of 90% for her A level subjects.</p>
+      </details>
         </div>
       </div>
-      <p>Solely for the the hits coming in from Africa, if you want to glimpse at a picture of a school that Saida attended at Kampala, Uganda, then please press this <a href="../thefruitofprayer.htm">link: Saida had some happy times in Kampala, Uganda</a></p>
+      <p>Solely for the hits coming in from Africa, if you want to glimpse at a picture of a school that Saida attended at Kampala, Uganda, then please press this <a href="../thefruitofprayer.htm">link: Saida had some happy times in Kampala, Uganda</a></p>
 </section>
   </div>
 
@@ -728,6 +805,31 @@
         btn.parentElement.replaceChildren(iframe);
       });
     });
+  </script>
+  <script>
+    (() => {
+      const button = document.querySelector('.reading-all');
+      const sections = [...document.querySelectorAll('.body-section details')];
+      const allOpen = () => sections.every(section => section.open);
+      function update() {
+        button.textContent = allOpen() ? 'Collapse all ↑' : 'Read the full profile ↓';
+      }
+      button.hidden = false;
+      sections.forEach(section => section.addEventListener('toggle', update));
+      button.addEventListener('click', () => {
+        const expand = !allOpen();
+        sections.forEach(section => { section.open = expand; });
+        update();
+      });
+      let closed = [];
+      window.addEventListener('beforeprint', () => {
+        closed = sections.filter(section => !section.open);
+        closed.forEach(section => { section.open = true; });
+      });
+      window.addEventListener('afterprint', () => {
+        closed.forEach(section => { section.open = false; });
+      });
+    })();
   </script>
 </body>
 </html>
