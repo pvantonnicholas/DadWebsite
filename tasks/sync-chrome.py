@@ -25,6 +25,7 @@ MARKERS = ("SITE-HEADER", "ARCHIVE-HOOK", "SITE-FOOTER")
 NAMED = [
     "home.htm",
     "about.htm",
+    "family.htm",
     "thefruitofprayer.htm",
     "malaysia.htm",
     "update.htm",
@@ -51,7 +52,7 @@ NAV = [
     ("about.htm", "About Us"),
     ("daily/index.htm", "Daily Readings"),
     ("thefruitofprayer.htm", "The Fruit of Prayer"),
-    ("profiles/oriental.htm", "B. P. Nicholas"),
+    ("family.htm", "Family &amp; Heritage"),
     ("book/chapter1.htm", "The Book · Chapter 1"),
     ("malaysia.htm", "Malaysia"),
     ("testimonies/index.htm", "Testimonies"),

@@ -434,6 +434,25 @@ footer a { color: var(--gilt); }
   .range-card .title { font-size: 0.85rem; }
 }
 
+/* Family & Heritage page */
+.fh-feature { display: flex; gap: 1.2rem; align-items: flex-start; margin: 0.4rem 0 1rem; }
+.fh-feature img { width: 13rem; height: auto; border: 4px solid #fff; outline: 1px solid var(--rule-strong); box-shadow: 2px 3px 0 rgba(0,0,0,0.12); }
+.fh-feature figcaption p { margin: 0 0 0.6rem; }
+.fh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.4rem 1.1rem; width: min(100vw - 2.2rem, 64rem); margin: 0.6rem 0 1rem 50%; transform: translateX(-50%); }
+.fh-card { display: block; color: var(--ink); text-decoration: none; border: 0; }
+.fh-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border: 5px solid #fff; outline: 1px solid var(--rule-strong); box-shadow: 2px 3px 0 rgba(0,0,0,0.12); background: var(--paper-inset); }
+.fh-name { display: block; margin-top: 0.55rem; font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.1rem; }
+.fh-card:hover .fh-name { color: var(--accent); }
+.fh-rel { display: block; font-variant: small-caps; letter-spacing: 0.05em; color: var(--accent); font-size: 0.9rem; }
+.fh-line { display: block; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.4; font-style: italic; }
+.fh-links { padding-left: 1.2rem; }
+@media (max-width: 560px) {
+  .fh-feature { flex-direction: column; }
+  .fh-feature img { width: 100%; max-width: 18rem; }
+  .fh-grid { grid-template-columns: 1fr 1fr; gap: 1rem 0.8rem; }
+}
+  
+
 /* Legacy <font> tags inside older readings: keep Anton's emphasis, but bring the
    old sizes and colours into the broadsheet scale and the reading's accent. */
 article.reading font { font-family: inherit; font-size: inherit !important; }
