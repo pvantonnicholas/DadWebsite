@@ -24,6 +24,7 @@ MARKERS = ("SITE-HEADER", "ARCHIVE-HOOK", "SITE-FOOTER")
 # A file is edited only when it already contains well-formed markers.
 NAMED = [
     "home.htm",
+    "about.htm",
     "thefruitofprayer.htm",
     "malaysia.htm",
     "update.htm",
@@ -47,6 +48,7 @@ NAMED = [
 
 NAV = [
     ("home.htm", "Home"),
+    ("about.htm", "About Us"),
     ("daily/index.htm", "Daily Readings"),
     ("thefruitofprayer.htm", "The Fruit of Prayer"),
     ("profiles/oriental.htm", "B. P. Nicholas"),
