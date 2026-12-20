@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merdeka — Malaysia's Independence Day · Anton Nicholas</title>
+  <title>Merdeka in Britain · Anton &amp; Saida Nicholas</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
   <style>
     :root {
@@ -361,9 +361,105 @@
       .video-frame { width: 100%; }
     }
   </style>
+  <style>
+/* Malaysia palette and reading layout */
+:root {
+  --emerald:#00674d; --sapphire:#103c70; --saffron:#efb336;
+  --paper:#fbf7ed; --ink:#252d30; --gold:#805211; --muted:#685c4a;
+  --terracotta:#954113; --rule:#d9cfb5; --accent:var(--emerald);
+}
+body { overflow-wrap:anywhere; }
+.nameplate { font-size:clamp(1.45rem,6vw,3.6rem); color:var(--accent); }
+.masthead { border-bottom:4px solid var(--saffron); }
+.hero { background:linear-gradient(120deg,#004c39,#00805d); color:white; }
+.britain { --accent:var(--sapphire); }
+.britain .hero { background:linear-gradient(120deg,#08274d,#144b80); }
+.hero .container { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; padding-block:1.5rem; }
+.hero h1 { font:900 clamp(1.8rem,4.5vw,2.8rem)/1.12 'Playfair Display',Georgia,serif; color:#fffdf3; margin:.3rem 0 .75rem; }
+.hero .eyebrow, .place { font:700 .68rem/1.45 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; }
+.hero .eyebrow { color:#ffdb84; }
+.hero p { line-height:1.38; }
+.hero figure { margin:0; }
+.hero figure img { width:100%; max-height:17rem; object-fit:contain; border:0; background:none; padding:0; filter:drop-shadow(0 5px 8px #0003); }
+.hero figcaption { color:#fff2ce; text-align:center; }
+.routes { display:flex; flex-wrap:wrap; justify-content:center; background:var(--saffron); }
+.routes a { color:#103656; padding:.45rem 1rem; font-weight:bold; text-decoration:none; }
+.routes a[aria-current], .routes a:hover { background:var(--accent); color:white; }
+.contents { padding:1rem 0; text-align:center; }
+.contents ol { display:flex; justify-content:center; flex-wrap:wrap; list-style:none; gap:.15rem 1.15rem; }
+.contents a { font-size:.91rem; text-decoration:none; color:var(--sapphire); }
+main a:hover,.contents a:hover { text-decoration:underline; }
+main a { color:var(--sapphire); text-underline-offset:.13em; }
+main section { background:#fffefa; padding:clamp(.8rem,3vw,1.6rem); margin-bottom:1.35rem; border-top:0; scroll-margin-top:.5rem; }
+main section:nth-of-type(even) { --accent:var(--sapphire); background:#f1f6fa; }
+.britain main section:nth-of-type(even) { --accent:var(--emerald); background:#edf6ef; }
+.place { color:#815210; margin-bottom:.25rem; }
+main h2 { font:700 clamp(1.32rem,3.2vw,1.75rem)/1.22 'Playfair Display',Georgia,serif; color:var(--accent); margin:0 0 .8rem; }
+main h3 { color:var(--accent); margin:.85rem 0 .4rem; }
+main p, main details { margin-bottom:.65rem; }
+main p { max-width:43rem; }
+main .highlight-panel, main blockquote { margin:1rem 0; background:#fff0ce; color:#613b13; padding:.7rem 1rem; border-left:4px solid #dc8e10; font-style:italic; }
+main blockquote p:last-child { margin:0; }
+main figure, .hero figure { text-align:center; }
+main figure { margin:1rem auto; max-width:720px; }
+main figure a:first-child,.hero figure a { display:block; }
+main figure img,main .photo-mount img { width:auto; max-width:100%; height:auto; max-height:26rem; margin:auto; background:white; border:1px solid #c9b991; padding:5px; display:block; }
+main figcaption, .hero figcaption { font-style:italic; line-height:1.35; margin-top:.35rem; font-size:.9rem; }
+main figcaption { color:#594d3b; }
+.pair,.spread { display:grid; gap:1rem; align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.spread { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
+.pair figure,.spread figure { margin:.5rem auto; min-width:0; }
+main summary,.expand-all { color:var(--accent); font:700 1rem/1.35 Georgia,serif; padding:.55rem 0; cursor:pointer; }
+main summary { border-top:1px solid #c8c5b3; }
+main summary::marker { color:#985407; }
+main summary:hover,.expand-all:hover { text-decoration:underline; }
+.expand-all { background:none; border:0; color:#854615; font-size:.86rem; }
+main .video-frame { margin:.8rem auto .35rem; max-width:620px; width:100%; padding:0; aspect-ratio:16/9; height:auto; }
+main .video-frame iframe { width:100%; height:100%; border:0; }
+main .video-caption { text-align:center; }
+main audio { width:100%; max-width:100%; }
+.footer-counters img { max-width:100%; height:auto; }
+@media(max-width:720px) {
+  .dateline { flex-direction:column; font-size:.72rem; }
+  .hero .container,.pair,.spread { grid-template-columns:1fr; gap:.65rem; }
+  .hero .container { text-align:center; padding-block:1rem; }
+  .hero figure img { max-height:12rem; }
+  .routes a { flex:1; padding:.45rem; text-align:center; line-height:1.3; }
+  .contents ol { gap:.15rem .8rem; }
+}
+@media print { .contents,.routes,main summary { display:none; } }
+.tour { display:grid; grid-template-columns:auto 1fr; margin-block:.6rem; }
+.tour dt,.tour dd { padding:.35rem .45rem; border-top:1px solid var(--rule); }
+.tour dt { color:var(--accent); font-weight:bold; }
+@media(max-width:540px) {
+  .tour { grid-template-columns:1fr; }
+  .tour dd { border:0; padding-top:0; }
+}
+
+main section { --inset:clamp(.8rem,3vw,1.6rem); }
+main section > .place, main section > h2 {
+  margin-inline:calc(-1 * var(--inset));
+  padding-inline:var(--inset);
+  background:var(--accent);
+}
+main section > .place {
+  margin-top:calc(-1 * var(--inset));
+  margin-bottom:0;
+  padding-top:.72rem;
+  color:#ffda86;
+}
+main section > h2 {
+  margin-top:0;
+  padding-block:.16rem .7rem;
+  border-bottom:5px solid var(--saffron);
+  color:#fffdf3;
+}
+body:not(.britain) main section:nth-of-type(even) { --accent:#005245; background:#eef8f2; }
+main summary::marker { color:#a55b00; }
+  </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
 </head>
-<body>
+<body class="britain">
 
   <!-- MASTHEAD -->
   <div class="masthead">
@@ -391,205 +487,177 @@
     </div>
   </div>
 
-  <div class="container">
-
-    <header class="page-intro">
-      <div class="section-kicker k-red">EVENTS &middot; MERDEKA &amp; MALAYSIA IN BRITAIN &middot; 2004&ndash;2017</div>
-      <h1>Merdeka, Malaysia&apos;s Independence Day &mdash; 31st August</h1>
-      <p class="standfirst">Gatherings celebrating Malaysia in the United Kingdom, recorded here as they were written at the time. These announcements and reflections span Merdeka celebrations between 2004 and 2017.</p>
-    </header>
-
-    <section class="record-section" aria-label="Merdeka celebrations record">
-
-      <article class="record-article" id="caveat">
-        <p><b>(Just introducing a caveat: Do confirm with another Malaysian source whether the event below is definitely going ahead. On one occasion a planned event was cancelled.)</b></p>
-        <p>The whole programme definitely exudes an authentic Malaysian atmosphere. For that one day it feels like we are at &apos;home&apos;.&quot;Home, sweet Home&quot;.This includes both the fragrance and the style.</p>
-        <p lang="ms">Bak kata pepatah Inggeris &ldquo;Home will always be home&rdquo;, tiada tempat setanding kampung halaman saya. Saya masih ingat dengan jelas, mengayuh basikal saya untuk melawat beberapa rakan-rakan sekelas saya. Berbasikal melalui lorong,secara bersela tanpa gagal saya biasanya akan bersinggah di gerai cendol kegemaran saya. Hentian terakhir saya selepas ini adalah di gerai bersebelahan untuk memesan rojak khas dan semestinya dengan tidak mengabaikan popiah. Kadang-kadang terdapat tarikan luar biasa yang akan menarik saya ke gerai-gerai nasi ayam, roti canai dan tidak dilupakan juga gerai nasi lemak.</p>
-        <p lang="ms">Inilah kenangan manis yang saya tidak akan lupakan. Tak tahu pula apa agaknya reaksi doktor saya di United Kingdom berkenaan minat saya terhadap makanan tempatan!!</p>
-      </article>
-
-      <article class="record-article" id="visitors">
-        <p>From January 2012 till August 2015, this page has been visited and read by over 2400 visitors from all over the world.</p>
-      </article>
-
-      <article class="record-article" id="hertford-2017">
-        <div class="dated-label">HERTFORD &middot; <time datetime="2017-09-23">23RD SEPTEMBER 2017</time></div>
-        <p><b> Recent announcement: Malaysian Carnival in Hertford.&apos;Celebrating Malaysia in the United Kingdom&apos;.</b></p>
-        <p><b>This will be held on Saturday 23rd September 2017, 10am-5pm at TARRC, Brickendonbury. Once again TARRC will host The Malaysian Merdeka Carnival Day 2017.</b></p>
-        <p><b>Apparently plenty of free parking available which one knows is rare in the United Kingdom. This will be in conjunction with Malaysian National Day. </b></p>
-        <p>Every time we attend this Carnival it brings me back many memories of the second Prime Minister of Malaysia, Tun Abdul Razak Hussein.</p>
-        <p>I once had the priviledge of seeing the late Prime Minister, Tun Abdul Razak at a function organised by my late Uncle, Mr Edwin Nicholas, who was then the Managing Director of Oriental Bank of Malaya Ltd. <a href="../profiles/oriental.htm"><b> :Press Link-</b></a></p>
-        <p>To see what the event entails scroll below:</p>
-      </article>
-
-      <article class="record-article" id="trafalgar-2016">
-        <div class="dated-label">TRAFALGAR SQUARE &middot; <time datetime="2016-09-24">24TH SEPTEMBER 2016</time></div>
-        <h2>Malaysia Night-2016.( Pasar Malam)</h2>
-        <p>The world famous centrepiece,Trafalgar Square will be hosting another exciting Malaysia Night.This event is mainly sponsored by the Malaysian Government.</p>
-        <p><b>All are welcome to attend Malaysia Night.Trafalgar Square, Saturday 24th September 2016. </b></p>
-        <p>Please take note that over 20 of the UK&rsquo;s best Malaysian restaurants will be represented there in their colourful stalls.</p>
-        <p>You will be able to taste laksa, beef rendang and you must purchase roti canai. I am told that one of my favourite deserts Ice Kachang, which is a delicious red bean iced desert, will be available.Our adopted English family member loves her Chicken Rice.When she visits her favourite country Malaysia her first port of call is the Roti Canai stall.She is a Registered Dietitian and is careful what she consumes!!</p>
-        <p>There will also be an opportunity to witness live entertainment. Malaysian performers/ artists will be there on the stage.</p>
-        <div class="event-panel" aria-label="Event date and time">
-          <p>Date:<b>Saturday 24th September 2016.</b></p>
-          <p><b>Time between 12 noon and 10 pm.Stage entertainment from 5pm. Free (No Tickets)</b></p>
-        </div>
-        <p>Apparently free food to sample will be available.</p>
-        <p><b>Malaysian delicacies are delicious. Check it out!!</b></p>
-        <p>For one night only, Malaysia will take over the capital, London, England.</p>
-        <p class="letter-blessing" lang="ms">Kami mengucapkan <b>&apos;Selamat Hari Kebangsaan&apos;</b> kepada semua warga <b>MALAYSIA.</b></p>
-        <p class="letter-blessing" lang="ms"><b>Semoga ketenangan Tuhan sentiasa merahmati negara Malaysia.</b></p>
-      </article>
-
-      <article class="record-article" id="merdeka-2004">
-        <div class="dated-label">HERTFORDSHIRE &middot; <time datetime="2004-08-28">28TH AUGUST 2004</time></div>
-        <h2>Malaysia Day / Merdeka - the gathering came from all over the United Kingdom</h2>
-        <p>On 28th August 2004 we attended a festival in Hertfordshire, England, being held to celebrate Merdeka (Independence Day) for Malaysia. We had a great time there and especially enjoyed the food! The venue was the Tun Abdul Razak Research Centre (TARRC), Brickendonbury, Hertford, Hertfordshire SG13 8NL.</p>
-        <p>We enjoyed ourselves eating chapatti rotis, but very sadly missed out on durians! This is the first time we celebrated Merdeka Day in the UK. Our thanks go to Mr Azam Ashari for informing us of this event.</p>
-        <figure class="photo-mount">
-          <img src="../images/events/fam_malday.JPG" width="640" height="480" alt="Merdeka celebration at TARRC, Hertfordshire, 2004" loading="lazy">
-          <figcaption>This photograph was taken by our son Paul Nicholas. <a href="../malaysianews.htm">Read an interesting piece of news regarding Paul here. </a></figcaption>
-        </figure>
-        <p>This was despatched as a Bernama article. It was written by Wan Ahmad Hulaimi, a prominent Malaysian journalist. (Datuk Ahmad Zahid Hamidi in response to a question informed Parliament in Kuala Lumpur, that the Bernama Agency receives more than 16 million &ldquo;hits&rdquo; every month.)</p>
-        <figure class="photo-mount">
-          <img src="../images/events/mal_day2.jpg" width="600" height="450" alt="Late-comers at the Merdeka gathering, 2004" loading="lazy">
-          <figcaption>As one can observe this is a party of late-comers. Delicious food was beginning to get scarce. The lesson behind this is come early. (Yours truly needed to learn this lesson too!)</figcaption>
-        </figure>
-        <figure class="photo-mount">
-          <img src="../images/events/mal_day3.jpg" width="600" height="450" alt="The gathering await in anticipation" loading="lazy">
-          <figcaption>The gathering await in anticipation, for their numbers to be picked out of the bucket by a Malaysian Minister &ldquo;have we won the free gift of a Proton car or a fully paid up return flight Malaysian Airlines ticket--- to fly free to Malaysia.</figcaption>
-        </figure>
-        <figure class="photo-mount">
-          <img src="../images/main/Malday2011_1.jpg" width="588" height="513" alt="Malaysia Day celebration photograph" loading="lazy">
-        </figure>
-        <figure class="photo-mount">
-          <img src="../images/main/Malday2011_2.jpg" width="440" height="330" alt="Malaysia Day celebration photograph" loading="lazy">
-        </figure>
-      </article>
-
-    </section>
-
-    <section class="notes-section" id="notes" aria-label="Notes and milestones">
-      <div class="section-kicker k-gold">NOTES &amp; MILESTONES</div>
-
-      <div class="notes-entry" id="twitter">
-        <p>I have joined the Twitter Club and will now be tweeting <a href="https://twitter.com/AntonNicholas1"><b> @AntonNicholas1</b></a> Do joyfully follow and track my tweets and may you be blessed!</p>
-      </div>
-
-      <div class="notes-entry" id="prophetic-2016">
-        <details class="more">
-          <summary>Continue reading&hellip; A Prophetic Word for 2016</summary>
-          <h2>A Prophetic Word for 2016.<br><br> Anton delivered a eulogy at his Dad&apos;s farewell service, 18th April 2015,in Klang, Selangor,West Malaysia.<br> Meditate on these scriptures for 2016 <br> Posted 10 July 2015.</h2>
-          <p>Under a strict Vatican ruling the eulogy should not have lasted longer than five minutes under the Pastoral guidance of the local Parish Priest. Thank God the former Bishop of Penang was kind to him. Anton spoke for more than thirteen minutes. He broke all conventions! Hear the eulogy on this video and find out why he spoke under such a burden. Within the talk he sensed and spoke a prophetic word for the year 2016: Please surrender your life totally to Christ Jesus.</p>
-          <p><b> The solemn words of our Lord Jesus to you:</b></p>
-          <div class="scripture-attribution">Revelations Chapter 3 verse 20:</div>
-          <blockquote class="scripture"><p>&lsquo;I am now standing at the door and am knocking. If any one listens to My voice and opens the door, I will go in to be with him and will feast with him, and he shall feast with Me.</p></blockquote>
-          <div class="scripture-attribution">Luke Chapter 10 verse 41-42:</div>
-          <blockquote class="scripture"><p>&ldquo;Martha, Martha,&rdquo; the Lord answered, &ldquo;you are worried and upset about many things, but few things are needed&mdash;or indeed only one.</p>
-          <p>Mary has chosen what is better, and it will not be taken away from her.&rdquo;</p></blockquote>
-          <p><b>You can view Anton&apos;s eulogy to his dad below.View the tribute on the video.See why Anton spoke with such intense passion. You will catch the sincerity of how much our Mum and Dad meant for the Nicholas family. Tears were shed. How could they not be!</b></p>
-          <p><b> The Nicholas family placed the obituaries for our Dad Albert Arasaratnam Nicholas in the following newspapers: </b></p>
-          <p>A full page colour obituary in The Star (Malaysia).</p>
-          <p>A full black and white obituary in The New Straits Times (Malaysia).</p>
-          <p>A full black and white obituary in The Malaysian Harian Tamil Malaysia Nanban.</p>
-          <p>A half page obituary in The Straits Times (Singapore).</p>
-          <p>A full page colour obituary in The Sunday Observer (Sri Lanka), the highest English circulation newspaper in Sri Lanka.</p>
-          <p>In Canada, the obituary was placed on the Karampon website.</p>
-          <div class="video-frame"><iframe src="https://www.youtube.com/embed/Owdsnk52YZ8" title="Anton Nicholas eulogy" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-        </details>
-      </div>
-
-      <div class="notes-entry" id="video-2015">
-        <h2>Seriously engage with my 3 Minute short video clip.In 2015 the forces of hell will want to vent and manifest their fury.This has already commenced.</h2>
-        <p> It is not a battle between nations, people, religion or ethnicity. It is actually a vicious battle between Kingdoms. It is Kingdom against Kingdom.</p>
-        <p> Our families need to be preserved and protected. Video pasted below.</p>
-        <p>This particular 3 Minute video will encourage you on how to be ready. It is compelling viewing.</p>
-        <div class="video-frame"><iframe src="https://www.youtube.com/embed/kh5nvbzwX4g" title="Three minute video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-      </div>
-
-      <div class="notes-entry" id="hyde-park">
-        <details class="more">
-          <summary>Continue reading&hellip; Hyde Park Prayer Vigil</summary>
-          <h2>A Reverential, deeply moving Prayer Vigil. Watch the You Tube video below.</h2>
-          <p>On Saturday 18th September 2010, we attended the much needed Prayer Vigil at Hyde Park, London.</p>
-          <p>Between 8 pm and 8-30 pm, darkness had fallen and most of the 80,000 congregants assembled were on their knees, heads bowed in solemn prayer on the grass in Hyde Park.</p>
-          <p>In devotion and reverence this Hymn was sung, &ldquo;Lead Kindly Light&rdquo;.</p>
-          <p><b> Watch the video below </b> and prayerfully observe on how strong the impartation of the Holy Ghost is. Do check it out and see whether the sweet Presence of the Holy Ghost touches you!  You can only know through viewing the video.</p>
-          <p><b> It surely will, for moments of this nature are very rare. </b></p>
-          <div class="section-kicker k-sage">BAHASA MALAYSIA / INDONESIAN TRANSLATION</div>
-          <p lang="ms"><b> <u>Bahasa Malaysia/ Indonesian Translation.</u></b></p>
-          <p lang="ms"><b>&apos;Ia adalah sesuatu perkara yang menggembirakan untuk mendapat tahu lebih daripada 47,000 individu dari seluruh pelusuk dunia menonton video yang menenangkan ini.</b></p>
-          <p lang="ms"><b>Terutamanya golongan yang berkabung dan bersedih atas kehilangan seseorang yang tersayang.&apos;</b></p>
-          <p lang="ms">*Pada hari Sabtu 18 September 2010, kami menghadiri Doa Malam yang amat megharukan di Hyde Park, London, United Kingdom.</p>
-          <p lang="ms">Antara 8 pm dan 8-30 malam, senja berlabuh dan sebahagian besar dari 80.000 jemaah berkumpul berada di lutut mereka, kepala tertunduk dalam doa khusyuk di rumput di Hyde Park.</p>
-          <p lang="ms">Dalam pengabdian dan penghormatan ini Himne dinyanyikan: &ldquo;Lead Kindly Light&rdquo;.</p>
-          <p lang="ms">Tekan butang di bawah ini untuk video YouTube dan rasa sendiri sambil mendoa betapa kuat impartasi dari Roh Kudus.</p>
-          <p lang="ms">Sila cuba dan lihat samada Kehadiran manis Roh Kudus menyentuh anda! Anda hanya boleh tahu bila melihat video ini.</p>
-          <p lang="ms">Kami amat gembira mendapat peluang menghadiri acara ini, dari jam 3 petanghingga 8-30 WIB.</p>
-          <p lang="ms">a) Ini himne Kristian, Lead Kindly Light juga kegemaran Mahatma (Mohandas Karamchand) Gandhi dan secara rutin dinyanyikan di pertemuan doa nya. Mr Gandhi mendesak dan menggalakkan ketidak kerasan dan pembangkangan awam sebagai sarana untuk mencapai kemerdekaan India.</p>
-          <p lang="ms">b) ahli orkes, dekoratif memakai turban hitam, memainkan lagu ini di pemakaman Perdana Menteri pertama Bebas India, Jawaharlal Nehru, sebelum tubuh ditempatkan di kereta yang menempatkan meriam.*</p>
-          <div class="video-frame"><iframe src="https://www.youtube.com/embed/3j2hBSgZMrw" title="Hyde Park Prayer Vigil" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <div class="scripture-attribution">James 5:16 (Amplified Bible)</div>
-          <blockquote class="scripture"><p>The earnest (heartfelt, continued) prayer of a righteous man makes tremendous power available [dynamic in its working].</p></blockquote>
-          <div class="scripture-attribution">James 5:16 (New Century Version)</div>
-          <blockquote class="scripture"><p>16) When a believing person prays, great things happen.</p></blockquote>
-        </details>
-      </div>
-
-      <div class="notes-entry" id="website-ack">
-        <p><i> <b> We want to acknowledge our Lord&apos;s blessings on this website. It was blessed and inaugurated officially on 1 August 2002.</b> </i></p>
-      </div>
-
-      <div class="notes-entry" id="flag-counter">
-        <h2>Flag Counter</h2>
-        <p>The counter below was introduced for the first time on <i> <b>8th January 2014.</b> </i> Sadly the firm who installed my previous beautiful counter many years ago,and filled it with exciting statistics,suddenly went out of business.As a result we lost all our treasured statistics.</p>
-        <p>We like national flags portraying on our website so we are re-introducing the flag counter freshly again through another firm.It is so exciting to see visitors coming from the far corners of the earth!<i> <b> Commencing 8th January 2014</b> </i>.</p>
-      </div>
-
-      <div class="notes-entry" id="family">
-        <details class="more">
-          <summary>Continue reading&hellip; Family &amp; Legacy</summary>
-          <p>View our pictures on the <b> <a href="../home.htm">home page</a></b></p>
-          <p>We need to plant here without any optional caveats the challenging words of A. W. Tozer, &ldquo;It is doubtful that God can use anyone greatly until He has hurt him deeply&rdquo;.</p>
-          <p>So <a href="../book/chapter1.htm"><b>read</b></a> what the Nicholas family had to persevere through. It will make a fascinating read.</p>
-          <figure class="photo-mount">
-            <img src="../images/profiles/grad_val.jpg" width="240" height="345" alt="Paul&apos;s graduation ceremony" loading="lazy">
-            <figcaption>Paul graduated with an Honours Degree in his Mathematics tripos from Christ&apos;s College, University of Cambridge, 1st July 2005. Paul is pictured with his parents, his sister Jannine and our adopted family member Valerie who is positioned on the extreme left.</figcaption>
-          </figure>
-          <p>Paul attained  his MSc from Imperial College, London. He was also awarded a distinction (a first) for his MSc.</p>
-          <p>The further exciting news is that our daughter Jannine has been given a conditional offer at St. John&apos;s College, Cambridge, to read for a BA Honours degree in Law commencing October 2009.</p>
-          <p>One of the reasons she opted for this College was to follow in the footsteps of her grand Uncle <a href="../profiles/benedict.htm"><b> Benedict Ponniah: A truly Malaysia Boleh Story.</b></a>, who was rightly positioned to become the Secretary General of the United Nations.</p>
-          <p>A Queens Scholar, in the same prime league as the renowned Seniors Mr &amp; Mrs Lee Kuan Yew (the first Prime Minister of modern Singapore).</p>
-          <p><a href="../profiles/jannine.htm"><b> The conditions are steep for Jannine </b></a> she needs to get a minimum mark of 90% for her A level subjects.</p>
-          <figure class="photo-mount">
-            <img src="../images/profiles/grad_jvn.jpg" width="240" height="190" alt="Jannine being admitted to her BA on 28 June 2012" loading="lazy">
-            <figcaption>Photo of Jannine Nicholas being admitted to her BA (Hons) degree in Law in her graduation ceremony at the Senate House, University of Cambridge on 28th June 2012.<br>This photo shows Jannine kneeling before the Master of St John&rsquo;s College, Professor C.M. Dobson, whilst he says these words:</figcaption>
-          </figure>
-          <p>&ldquo;Auctoritate mihi commissa admitto te ad gradum Baccalaurei in Artibus, in nomine Patris et Filii et Spiritus Sancti.&rdquo;</p>
-          <p>&ldquo;By the authority committed to me, I admit you to the degree of Bachelor of Arts in the name of the Father and of the Son and of the Holy Spirit.&rdquo;</p>
-          <figure class="photo-mount">
-            <img src="../images/daily/grandpa.jpg" width="240" height="345" alt="Albert Arasaratnam Nicholas positioned in the centre" loading="lazy">
-            <figcaption>My Dad is positioned in the centre of this photograph. You wil observe that a photograph of my late Mum can be seen in the background.It was my father&apos;s Dad, B. P. Nicholas between the years of 1918 -1920, who commenced his first monetary business providing financial services in Ipoh, Perak.Malaya. <b>Due to the date references he is recognised as one of the first Asian bankers in the history of British Colonial Malaya.</b> Please read more here<a href="../profiles/oriental.htm"><b> :Press Link-</b></a></figcaption>
-          </figure>
-          <p><a href="https://www.facebook.com/bpnicholasmalaysia/timeline"><b>As stated above, our family included a Global visionary and a Corporate entrepreneur in our grandfather Bastianpillai Paul Nicholas.</b></a></p>
-          <p>Nearly 1500 people from around the world have connected with BP Nicholas on this Facebook page and shared it with their friends.The contents are exciting.</p>
-          <p>Many have ticked &apos;LIKE&apos;</p>
-          <p><b>We are encouraging our readers to do likewise.</b> 12th June 2015.(19-41pm)</p>
-        </details>
-      </div>
-
-    </section>
-
-    <nav class="closing-nav" aria-label="Continue reading">
-      <a href="../home.htm">Return to Home</a>
-      <span class="dot" aria-hidden="true">&middot;</span>
-      <a href="../testimonies/index.htm">Testimonies</a>
-      <span class="dot" aria-hidden="true">&middot;</span>
-      <a href="../daily/index.htm">Begin the Daily Readings</a>
+  <header class="hero">
+    <div class="container">
+      <div><p class="eyebrow">31 August · Malaysia’s Independence Day</p><h1>Merdeka in Britain</h1><p>From the lawns of Brickendonbury to the food stalls of Trafalgar Square, our family’s memories and original announcements from 2004 to 2017.</p></div>
+      <figure><a href="../images/events/fam_malday.jpg" title="Open full-size photograph"><img src="../images/events/fam_malday.jpg" width="1280" height="960" alt="Our family on the lawn at the Merdeka gathering"></a><figcaption>Hertfordshire, 2004 · Photograph by Paul Nicholas</figcaption></figure>
+    </div>
+  </header>
+  <nav class="routes" aria-label="Malaysia pages"><a href="../malaysia.htm">Family in Malaysia</a><a href="../events/malaysia.htm" aria-current="page">Merdeka in Britain</a></nav>
+  <main class="container">
+    <nav class="contents" aria-label="On this page">
+      <ol>
+        <li><a href="#merdeka-2004">Our First Merdeka in Britain</a></li>
+        <li><a href="#malaysia-night">Malaysia Night</a></li>
+        <li><a href="#trafalgar-2016">Pasar Malam in London</a></li>
+        <li><a href="#hertford-2017">The Malaysian Carnival</a></li>
+        <li><a href="#caveat">Home Will Always Be Home</a></li>
+        <li><a href="#notes">Notes and Milestones</a></li>
+      </ol>
+      <button type="button" class="expand-all" hidden>Read the full page ↓</button>
     </nav>
-
-  </div>
-
+    <section id="merdeka-2004"><div class="place">Hertfordshire · 28 August 2004</div><h2>Our First Merdeka in Britain</h2>
+    <p>On 28th August 2004 we attended a festival in Hertfordshire, England, being held to celebrate Merdeka (Independence Day) for Malaysia. We had a great time there and especially enjoyed the food! The venue was the Tun Abdul Razak Research Centre (TARRC), Brickendonbury, Hertford, Hertfordshire SG13 8NL.</p>
+    <p>We enjoyed ourselves eating chapatti rotis, but very sadly missed out on durians! This is the first time we celebrated Merdeka Day in the UK. Our thanks go to Mr Azam Ashari for informing us of this event.</p>
+    <div class="pair">
+    <figure><a href="../images/events/mal_day2.jpg" title="Open full-size photograph"><img src="../images/events/mal_day2.jpg" width="1280" height="960" alt="Food stalls on the lawn in Hertfordshire" loading="lazy"></a><figcaption>As one can observe this is a party of late-comers. Delicious food was beginning to get scarce. The lesson behind this is come early. (Yours truly needed to learn this lesson too!)</figcaption></figure>
+    <figure><a href="../images/events/mal_day3.jpg" title="Open full-size photograph"><img src="../images/events/mal_day3.jpg" width="1280" height="960" alt="Families waiting for the Merdeka prize draw" loading="lazy"></a><figcaption>The gathering await in anticipation, for their numbers to be picked out of the bucket by a Malaysian Minister &ldquo;have we won the free gift of a Proton car or a fully paid up return flight Malaysian Airlines ticket to fly free to Malaysia?&rdquo;</figcaption></figure>
+    </div>
+    <details><summary>Continue reading · Paul’s photograph and the Bernama story</summary>
+    <p><a href="../malaysianews.htm">Read the Malaysian press coverage of Paul’s journey to Cambridge.</a></p>
+    <p>This was despatched as a Bernama article. It was written by Wan Ahmad Hulaimi, a prominent Malaysian journalist. (Datuk Ahmad Zahid Hamidi in response to a question informed Parliament in Kuala Lumpur, that the Bernama Agency receives more than 16 million &ldquo;hits&rdquo; every month.)</p>
+    </details>
+    </section>
+    <section id="malaysia-night"><div class="place">From the photograph album</div><h2>Malaysia Night</h2>
+    <div class="pair">
+    <figure><a href="../images/main/Malday2011_1.jpg" title="Open full-size photograph"><img src="../images/main/Malday2011_1.jpg" width="588" height="513" alt="A visitor beside the red Malaysia Night welcome sign" loading="lazy"></a></figure>
+    <figure><a href="../images/main/Malday2011_2.jpg" title="Open full-size photograph"><img src="../images/main/Malday2011_2.jpg" width="657" height="493" alt="Visitors in the crowd at Malaysia Night" loading="lazy"></a></figure>
+    </div>
+    </section>
+    <section id="trafalgar-2016"><div class="place">Trafalgar Square · 24 September 2016</div><h2>Pasar Malam in London</h2>
+    <p>You will be able to taste laksa, beef rendang and you must purchase roti canai. I am told that one of my favourite deserts Ice Kachang, which is a delicious red bean iced desert, will be available.Our adopted English family member loves her Chicken Rice.When she visits her favourite country Malaysia her first port of call is the Roti Canai stall.She is a Registered Dietitian and is careful what she consumes!!</p>
+    <details><summary>Continue reading · The original Malaysia Night invitation</summary>
+    <p>The world famous centrepiece, Trafalgar Square will be hosting another exciting Malaysia Night. This event is mainly sponsored by the Malaysian Government.</p>
+    <p><b>All are welcome to attend Malaysia Night. Trafalgar Square, Saturday 24th September 2016. </b></p>
+    <p>Please take note that over 20 of the UK&rsquo;s best Malaysian restaurants will be represented there in their colourful stalls.</p>
+    <p>There will also be an opportunity to witness live entertainment. Malaysian performers/ artists will be there on the stage.</p>
+    <div class="event-panel" aria-label="Event date and time">
+    <p><b>Saturday 24th September 2016.</b></p>
+    <p><b>Time between 12 noon and 10 pm. Stage entertainment from 5pm. Free (No Tickets)</b></p>
+    </div>
+    <p>Apparently free food to sample will be available.</p>
+    <p><b>Malaysian delicacies are delicious. Check it out!!</b></p>
+    <p>For one night only, Malaysia will take over the capital, London, England.</p>
+    </details>
+    <p class="letter-blessing" lang="ms">Kami mengucapkan <b>&apos;Selamat Hari Kebangsaan&apos;</b> kepada semua warga <b>MALAYSIA.</b></p>
+    <p class="letter-blessing" lang="ms"><b>Semoga ketenangan Tuhan sentiasa merahmati negara Malaysia.</b></p>
+    </section>
+    <section id="hertford-2017"><div class="place">Hertford · 23 September 2017</div><h2>The Malaysian Carnival</h2>
+    <p>Every time we attend this Carnival it brings me back many memories of the second Prime Minister of Malaysia, Tun Abdul Razak Hussein.</p>
+    <p>I once had the privilege of seeing the late Prime Minister, Tun Abdul Razak at a function organised by my late Uncle, Mr Edwin Nicholas, who was then the Managing Director of Oriental Bank of Malaya Ltd. <a href="../profiles/oriental.htm"><b> :Press Link-</b></a></p>
+    <details><summary>Continue reading · The 2017 carnival announcement</summary>
+    <p><b> Malaysian Carnival in Hertford · &apos;Celebrating Malaysia in the United Kingdom&apos;.</b></p>
+    <p><b>This will be held on Saturday 23rd September 2017, 10am-5pm at TARRC, Brickendonbury. Once again TARRC will host The Malaysian Merdeka Carnival Day 2017.</b></p>
+    <p><b>Apparently plenty of free parking available which one knows is rare in the United Kingdom. This will be in conjunction with Malaysian National Day. </b></p>
+    <p><b>(Just introducing a caveat: Do confirm with another Malaysian source whether the event below is definitely going ahead. On one occasion a planned event was cancelled.)</b></p>
+    </details>
+    </section>
+    <section id="caveat"><div class="place">In Anton’s words</div><h2>Home Will Always Be Home</h2>
+    <p>The whole programme definitely exudes an authentic Malaysian atmosphere. For that one day it feels like we are at &apos;home&apos;.&quot;Home, sweet Home&quot;.This includes both the fragrance and the style.</p>
+    <p lang="ms">Bak kata pepatah Inggeris &ldquo;Home will always be home&rdquo;, tiada tempat setanding kampung halaman saya. Saya masih ingat dengan jelas, mengayuh basikal saya untuk melawat beberapa rakan-rakan sekelas saya. Berbasikal melalui lorong,secara bersela tanpa gagal saya biasanya akan bersinggah di gerai cendol kegemaran saya. Hentian terakhir saya selepas ini adalah di gerai bersebelahan untuk memesan rojak khas dan semestinya dengan tidak mengabaikan popiah. Kadang-kadang terdapat tarikan luar biasa yang akan menarik saya ke gerai-gerai nasi ayam, roti canai dan tidak dilupakan juga gerai nasi lemak.</p>
+    <p lang="ms">Inilah kenangan manis yang saya tidak akan lupakan. Tak tahu pula apa agaknya reaksi doktor saya di United Kingdom berkenaan minat saya terhadap makanan tempatan!!</p>
+    </section>
+    <section id="notes"><div class="place">Faith and family</div><h2>Notes and Milestones</h2>
+    <div id="prophetic-2016">
+    <details><summary>Continue reading · A prophetic word for 2016 and Albert’s eulogy</summary>
+    <p>Anton delivered a eulogy at his Dad’s farewell service on 18 April 2015 in Klang, Selangor, West Malaysia. Meditate on these scriptures for 2016. Posted 10 July 2015.</p>
+    <p>Under a strict Vatican ruling the eulogy should not have lasted longer than five minutes under the Pastoral guidance of the local Parish Priest. Thank God the former Bishop of Penang was kind to him. Anton spoke for more than thirteen minutes. He broke all conventions! Hear the eulogy on this video and find out why he spoke under such a burden. Within the talk he sensed and spoke a prophetic word for the year 2016: Please surrender your life totally to Christ Jesus.</p>
+    <p><b> The solemn words of our Lord Jesus to you:</b></p>
+    <div class="scripture-attribution">Revelations Chapter 3 verse 20:</div>
+    <blockquote class="scripture"><p>&lsquo;I am now standing at the door and am knocking. If any one listens to My voice and opens the door, I will go in to be with him and will feast with him, and he shall feast with Me.</p></blockquote>
+    <div class="scripture-attribution">Luke Chapter 10 verse 41-42:</div>
+    <blockquote class="scripture"><p>&ldquo;Martha, Martha,&rdquo; the Lord answered, &ldquo;you are worried and upset about many things, but few things are needed&mdash;or indeed only one.</p>
+    <p>Mary has chosen what is better, and it will not be taken away from her.&rdquo;</p></blockquote>
+    <p><b>You can view Anton&apos;s eulogy to his dad below. View the tribute on the video. See why Anton spoke with such intense passion. You will catch the sincerity of how much our Mum and Dad meant for the Nicholas family. Tears were shed. How could they not be!</b></p>
+    <p><b> The Nicholas family placed the obituaries for our Dad Albert Arasaratnam Nicholas in the following newspapers: </b></p>
+    <p>A full page colour obituary in The Star (Malaysia).</p>
+    <p>A full black and white obituary in The New Straits Times (Malaysia).</p>
+    <p>A full black and white obituary in The Malaysian Harian Tamil Malaysia Nanban.</p>
+    <p>A half page obituary in The Straits Times (Singapore).</p>
+    <p>A full page colour obituary in The Sunday Observer (Sri Lanka), the highest English circulation newspaper in Sri Lanka.</p>
+    <p>In Canada, the obituary was placed on the Karampon website.</p>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/Owdsnk52YZ8" title="Anton Nicholas eulogy" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </details>
+    </div><div id="video-2015">
+    <details><summary>Continue reading · A message for 2015</summary>
+    <p>Seriously engage with my 3 Minute short video clip. In 2015 the forces of hell will want to vent and manifest their fury. This has already commenced.</p>
+    <p> It is not a battle between nations, people, religion or ethnicity. It is actually a vicious battle between Kingdoms. It is Kingdom against Kingdom.</p>
+    <p> Our families need to be preserved and protected. Video pasted below.</p>
+    <p>This particular 3 Minute video will encourage you on how to be ready. It is compelling viewing.</p>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/kh5nvbzwX4g" title="Three minute video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </details>
+    </div><div id="hyde-park">
+    <details><summary>Continue reading · Lead Kindly Light · Hyde Park prayer vigil</summary>
+    <p>On Saturday 18th September 2010, we attended the much needed Prayer Vigil at Hyde Park, London.</p>
+    <p>Between 8 pm and 8-30 pm, darkness had fallen and most of the 80,000 congregants assembled were on their knees, heads bowed in solemn prayer on the grass in Hyde Park.</p>
+    <p>In devotion and reverence this Hymn was sung, &ldquo;Lead Kindly Light&rdquo;.</p>
+    <p><b> Watch the video below </b> and prayerfully observe on how strong the impartation of the Holy Ghost is. Do check it out and see whether the sweet Presence of the Holy Ghost touches you!  You can only know through viewing the video.</p>
+    <p><b> It surely will, for moments of this nature are very rare. </b></p>
+    <div class="section-kicker k-sage">BAHASA MALAYSIA / INDONESIAN TRANSLATION</div>
+    <div lang="ms">
+    <p lang="ms"><b>&apos;Ia adalah sesuatu perkara yang menggembirakan untuk mendapat tahu lebih daripada 47,000 individu dari seluruh pelusuk dunia menonton video yang menenangkan ini.</b></p>
+    <p lang="ms"><b>Terutamanya golongan yang berkabung dan bersedih atas kehilangan seseorang yang tersayang.&apos;</b></p>
+    <p lang="ms">*Pada hari Sabtu 18 September 2010, kami menghadiri Doa Malam yang amat megharukan di Hyde Park, London, United Kingdom.</p>
+    <p lang="ms">Antara 8 pm dan 8-30 malam, senja berlabuh dan sebahagian besar dari 80.000 jemaah berkumpul berada di lutut mereka, kepala tertunduk dalam doa khusyuk di rumput di Hyde Park.</p>
+    <p lang="ms">Dalam pengabdian dan penghormatan ini Himne dinyanyikan: &ldquo;Lead Kindly Light&rdquo;.</p>
+    <p lang="ms">Tekan butang di bawah ini untuk video YouTube dan rasa sendiri sambil mendoa betapa kuat impartasi dari Roh Kudus.</p>
+    <p lang="ms">Sila cuba dan lihat samada Kehadiran manis Roh Kudus menyentuh anda! Anda hanya boleh tahu bila melihat video ini.</p>
+    <p lang="ms">Kami amat gembira mendapat peluang menghadiri acara ini, dari jam 3 petanghingga 8-30 WIB.</p>
+    <p lang="ms">a) Ini himne Kristian, Lead Kindly Light juga kegemaran Mahatma (Mohandas Karamchand) Gandhi dan secara rutin dinyanyikan di pertemuan doa nya. Mr Gandhi mendesak dan menggalakkan ketidak kerasan dan pembangkangan awam sebagai sarana untuk mencapai kemerdekaan India.</p>
+    <p lang="ms">b) ahli orkes, dekoratif memakai turban hitam, memainkan lagu ini di pemakaman Perdana Menteri pertama Bebas India, Jawaharlal Nehru, sebelum tubuh ditempatkan di kereta yang menempatkan meriam.*</p>
+    </div>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/3j2hBSgZMrw" title="Hyde Park Prayer Vigil" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="scripture-attribution">James 5:16 (Amplified Bible)</div>
+    <blockquote class="scripture"><p>The earnest (heartfelt, continued) prayer of a righteous man makes tremendous power available [dynamic in its working].</p></blockquote>
+    <div class="scripture-attribution">James 5:16 (New Century Version)</div>
+    <blockquote class="scripture"><p>16) When a believing person prays, great things happen.</p></blockquote>
+    </details>
+    </div><div id="family">
+    <details><summary>Continue reading · Family and legacy</summary>
+    <p>View our pictures on the <b> <a href="../home.htm">home page</a></b></p>
+    <p>We need to plant here without any optional caveats the challenging words of A. W. Tozer, &ldquo;It is doubtful that God can use anyone greatly until He has hurt him deeply&rdquo;.</p>
+    <p>So <a href="../book/chapter1.htm"><b>read</b></a> what the Nicholas family had to persevere through. It will make a fascinating read.</p>
+    <figure><a href="../images/profiles/grad_val.jpg" title="Open full-size photograph"><img src="../images/profiles/grad_val.jpg" width="538" height="763" alt="Paul Nicholas at graduation with his family" loading="lazy"></a><figcaption>Paul graduated with an Honours Degree in his Mathematics tripos from Christ&apos;s College, University of Cambridge, 1st July 2005. Paul is pictured with his parents, his sister Jannine and our adopted family member Valerie who is positioned on the extreme left.</figcaption></figure>
+    <p>Paul attained  his MSc from Imperial College, London. He was also awarded a distinction (a first) for his MSc.</p>
+    <p>The further exciting news is that our daughter Jannine has been given a conditional offer at St. John&apos;s College, Cambridge, to read for a BA Honours degree in Law commencing October 2009.</p>
+    <p>One of the reasons she opted for this College was to follow in the footsteps of her grand Uncle <a href="../profiles/benedict.htm"><b> Benedict Ponniah: A truly Malaysia Boleh Story.</b></a>, who was rightly positioned to become the Secretary General of the United Nations.</p>
+    <p>A Queens Scholar, in the same prime league as the renowned Seniors Mr &amp; Mrs Lee Kuan Yew (the first Prime Minister of modern Singapore).</p>
+    <p><a href="../profiles/jannine.htm"><b> The conditions are steep for Jannine </b></a> she needs to get a minimum mark of 90% for her A level subjects.</p>
+    <figure><a href="../images/profiles/grad_jvn.jpg" title="Open full-size photograph"><img src="../images/profiles/grad_jvn.jpg" width="560" height="446" alt="Jannine receiving her degree at Cambridge" loading="lazy"></a><figcaption>Photo of Jannine Nicholas being admitted to her BA (Hons) degree in Law in her graduation ceremony at the Senate House, University of Cambridge on 28th June 2012.<br>This photo shows Jannine kneeling before the Master of St John&rsquo;s College, Professor C.M. Dobson, whilst he says these words:</figcaption></figure>
+    <p>&ldquo;Auctoritate mihi commissa admitto te ad gradum Baccalaurei in Artibus, in nomine Patris et Filii et Spiritus Sancti.&rdquo;</p>
+    <p>&ldquo;By the authority committed to me, I admit you to the degree of Bachelor of Arts in the name of the Father and of the Son and of the Holy Spirit.&rdquo;</p>
+    <figure><a href="../images/daily/grandpa.jpg" title="Open full-size photograph"><img src="../images/daily/grandpa.jpg" width="576" height="768" alt="Albert Nicholas with his family" loading="lazy"></a><figcaption>My Dad is positioned in the centre of this photograph. You will observe that a photograph of my late Mum can be seen in the background. It was my father&apos;s Dad, B. P. Nicholas between the years of 1918 -1920, who commenced his first monetary business providing financial services in Ipoh, Perak, Malaya. <b>Due to the date references he is recognised as one of the first Asian bankers in the history of British Colonial Malaya.</b> <a href="../profiles/oriental.htm">Read about the Oriental Bank of Malaya</a></figcaption></figure>
+    <p><a href="https://www.facebook.com/bpnicholasmalaysia/timeline"><b>As stated above, our family included a Global visionary and a Corporate entrepreneur in our grandfather Bastianpillai Paul Nicholas.</b></a></p>
+    <p>Nearly 1500 people from around the world have connected with BP Nicholas on this Facebook page and shared it with their friends.The contents are exciting.</p>
+    <p>Many have ticked &apos;LIKE&apos;</p>
+    <p><b>We are encouraging our readers to do likewise.</b> 12th June 2015.(19-41pm)</p>
+    </details>
+    </div>
+    <details><summary>Continue reading · Visitors and the website’s early years</summary>
+    <div id="visitors">
+    <p>From January 2012 till August 2015, this page has been visited and read by over 2400 visitors from all over the world.</p>
+    </div>
+    <div class="notes-entry" id="twitter">
+    <p>I have joined the Twitter Club and will now be tweeting <a href="https://twitter.com/AntonNicholas1"><b> @AntonNicholas1</b></a> Do joyfully follow and track my tweets and may you be blessed!</p>
+    </div>
+    <div class="notes-entry" id="website-ack">
+    <p><i> <b> We want to acknowledge our Lord&apos;s blessings on this website. It was blessed and inaugurated officially on 1 August 2002.</b> </i></p>
+    </div>
+    <div class="notes-entry" id="flag-counter">
+    <h2>Flag Counter</h2>
+    <p>The counter below was introduced for the first time on <i> <b>8th January 2014.</b> </i> Sadly the firm who installed my previous beautiful counter many years ago,and filled it with exciting statistics,suddenly went out of business.As a result we lost all our treasured statistics.</p>
+    <p>We like national flags portraying on our website so we are re-introducing the flag counter freshly again through another firm.It is so exciting to see visitors coming from the far corners of the earth!<i> <b> Commencing 8th January 2014</b> </i>.</p>
+    </div>
+    </details>
+    </section>
+    <nav class="closing-nav" aria-label="Continue reading">
+<a href="../home.htm">Return to Home</a>
+<span class="dot" aria-hidden="true">&middot;</span>
+<a href="../testimonies/index.htm">Testimonies</a>
+<span class="dot" aria-hidden="true">&middot;</span>
+<a href="../daily/index.htm">Begin the Daily Readings</a>
+</nav>
+  </main>
   <footer>
     <div class="container">
       &copy; Anton Nicholas &middot; Blessed and inaugurated 1 August 2002
@@ -602,5 +670,30 @@
     </div>
   </footer>
 
+  <script>
+    (() => {
+      const button = document.querySelector('.expand-all');
+      const sections = [...document.querySelectorAll('main details')];
+      const allOpen = () => sections.every(section => section.open);
+      function update() {
+        button.textContent = allOpen() ? 'Collapse all ↑' : 'Read the full page ↓';
+      }
+      button.hidden = false;
+      sections.forEach(section => section.addEventListener('toggle', update));
+      button.addEventListener('click', () => {
+        const expand = !allOpen();
+        sections.forEach(section => { section.open = expand; });
+        update();
+      });
+      let closed = [];
+      window.addEventListener('beforeprint', () => {
+        closed = sections.filter(section => !section.open);
+        closed.forEach(section => { section.open = true; });
+      });
+      window.addEventListener('afterprint', () => {
+        closed.forEach(section => { section.open = false; });
+      });
+    })();
+  </script>
 </body>
 </html>
