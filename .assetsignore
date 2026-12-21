@@ -31,7 +31,8 @@ filelist.xml
 *.jar
 *.cgi
 
-# archive/ stays served for now: alfred.htm and ITINERARY.htm redirect into it
+# Old page copies: alfred.htm and ITINERARY.htm now live at the site root
+archive/
 
 # Claude working files
 Claude outputs/

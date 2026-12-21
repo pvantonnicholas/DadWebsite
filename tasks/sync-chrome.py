@@ -50,6 +50,9 @@ NAMED = [
     "profiles/baloo.htm",
     "daily/index.htm",
     "daily/master-modern-template.htm",
+    "alfred.htm",
+    "ITINERARY.htm",
+    "404.html",
 ] + [f"daily/s{n}/index.htm" for n in range(1, 9)]
 
 NAV = [
