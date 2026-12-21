@@ -18,7 +18,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-MARKERS = ("SITE-HEADER", "ARCHIVE-HOOK", "SITE-FOOTER")
+MARKERS = (
+    "SITE-HEADER",
+    "ARCHIVE-HOOK",
+    "WORLD-INVITE",
+    "WORLD-INVITE-FEATURE",
+    "SITE-FOOTER",
+)
 
 # Pages the script knows by name. daily/s*/day*.htm is added by pattern.
 # A file is edited only when it already contains well-formed markers.
@@ -174,6 +180,35 @@ def archive_html(rel: str) -> str:
     </section>"""
 
 
+def world_invite_html(rel: str) -> str:
+    prefix = prefix_for(rel)
+    return f"""<a class="world-invite" id="visitor-map" href="{prefix}around-world.htm">
+  <img src="{prefix}assets/world-mini.svg" alt="" width="1200" height="545" loading="lazy">
+  <span><strong>Around the World</strong>
+    <span>Visitors from 171 countries and territories across six continents</span>
+    <em>Explore the world map <span aria-hidden="true">→</span></em>
+  </span>
+</a>"""
+
+
+def world_invite_feature_html(rel: str) -> str:
+    prefix = prefix_for(rel)
+    return f"""<section class="world-invite-feature" aria-labelledby="world-feature-heading">
+  <a class="world-invite world-invite--feature" id="visitor-map" href="{prefix}around-world.htm">
+    <img src="{prefix}assets/world-mini.svg" alt="" width="1200" height="545" loading="lazy">
+    <div class="world-invite-feature-copy">
+      <p class="kicker" id="world-feature-heading">Around the World</p>
+      <ul>
+        <li><strong>50,168</strong> recorded visitors</li>
+        <li><strong>171</strong> countries and territories</li>
+        <li><strong>6</strong> continents</li>
+      </ul>
+      <em>Explore the world map <span aria-hidden="true">→</span></em>
+    </div>
+  </a>
+</section>"""
+
+
 def footer_html(rel: str) -> str:
     prefix = prefix_for(rel)
     return f"""  <footer>
@@ -192,6 +227,8 @@ def footer_html(rel: str) -> str:
 BODIES = {
     "SITE-HEADER": header_html,
     "ARCHIVE-HOOK": archive_html,
+    "WORLD-INVITE": world_invite_html,
+    "WORLD-INVITE-FEATURE": world_invite_feature_html,
     "SITE-FOOTER": footer_html,
 }
 
@@ -235,8 +272,30 @@ def rewrite(text: str, rel: str) -> str:
         if not span:
             continue
         start, end = span
+        if name in ("WORLD-INVITE", "WORLD-INVITE-FEATURE"):
+            if should_sync_world_marker(rel, name):
+                text = text[:start] + region(name, BODIES[name](rel)) + text[end:]
+            else:
+                text = text[:start] + text[end:]
+            continue
         text = text[:start] + region(name, BODIES[name](rel)) + text[end:]
     return text
+
+
+def should_sync_world_marker(rel: str, name: str) -> bool:
+    if name == "WORLD-INVITE-FEATURE":
+        return rel in ("index.html", "home.htm")
+    if name != "WORLD-INVITE":
+        return False
+    if rel in ("index.html", "home.htm", "around-world.htm", "404.html"):
+        return False
+    if rel == "book/chapter1.htm":
+        return False
+    if rel == "daily/index.htm":
+        return False
+    if rel.startswith("daily/") and rel.endswith("/index.htm"):
+        return False
+    return True
 
 
 def is_redirect(text: str) -> bool:

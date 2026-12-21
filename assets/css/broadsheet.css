@@ -887,3 +887,120 @@ body.page-legacy article.section-page a { overflow-wrap: anywhere; }
 @media (max-width: 820px) {
   body.page-legacy article.section-page > h1 { font-size: 1.65rem; }
 }
+
+/* A small local map links the reading or profile to the full visitor archive. */
+body a.world-invite,
+body article.reading a.world-invite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.65rem, 3vw, 1.5rem);
+  width: min(100% - 2rem, 34rem);
+  margin: 1.4rem auto;
+  padding: .85rem .65rem;
+  border: 0;
+  border-block: 1px solid var(--rule-strong);
+  color: var(--ink);
+  background: var(--paper);
+  text-decoration: none;
+  text-align: left;
+  font: normal .87rem/1.25 "EB Garamond", Georgia, serif;
+}
+body a.world-invite img {
+  display: block;
+  width: 37%;
+  max-width: 12rem;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+.world-invite > span { max-width: 17rem; }
+.world-invite strong { display: block; font-size: 1.28rem; font-weight: 500; margin-bottom: .2rem; }
+.world-invite em { display: block; color: var(--terracotta); margin-top: .35rem; font-weight: 600; }
+.world-invite:hover em, .world-invite:focus-visible em { text-decoration: underline; }
+@media (max-width: 540px) {
+  body a.world-invite, body article.reading a.world-invite {
+    flex-direction: column;
+    text-align: center;
+    padding-inline: 0;
+    width: 94%;
+  }
+  body a.world-invite img { width: 64%; }
+}
+
+/* Homepage: larger visitor map call-to-action above the footer. */
+body.page-home .world-invite-feature {
+  max-width: 1140px;
+  margin: 1.75rem auto 0;
+  padding: 0 1rem;
+}
+body.page-home a.world-invite--feature {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--depth-gold);
+  border-block: 1px solid var(--depth-gold);
+  background: var(--paper-raised);
+  gap: clamp(1rem, 4vw, 2.25rem);
+  justify-content: flex-start;
+}
+body.page-home a.world-invite--feature img {
+  width: min(38%, 20rem);
+  max-width: 20rem;
+}
+body.page-home .world-invite-feature-copy {
+  flex: 1;
+  min-width: min(100%, 18rem);
+}
+body.page-home .world-invite-feature-copy .kicker {
+  margin: 0 0 0.5rem;
+  font: 600 0.72rem/1.5 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  background: transparent;
+  padding: 0;
+}
+body.page-home .world-invite-feature-copy ul {
+  list-style: none;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+  font: normal 1rem/1.35 "EB Garamond", Georgia, serif;
+  color: var(--ink);
+}
+body.page-home .world-invite-feature-copy li strong {
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--terracotta);
+}
+body.page-home .world-invite-feature-copy em {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--terracotta);
+  font-weight: 600;
+  font-style: normal;
+}
+body.page-home a.world-invite--feature:hover .world-invite-feature-copy em,
+body.page-home a.world-invite--feature:focus-visible .world-invite-feature-copy em {
+  text-decoration: underline;
+}
+@media (max-width: 720px) {
+  body.page-home a.world-invite--feature {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  body.page-home a.world-invite--feature img { width: min(72%, 16rem); }
+  body.page-home .world-invite-feature-copy ul {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
