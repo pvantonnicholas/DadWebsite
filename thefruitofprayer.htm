@@ -329,6 +329,99 @@
       
     }
     }
+    .page-index { border: 1px solid var(--rule-strong); background: var(--paper-raised); padding: 1rem 1.1rem; margin: 1.2rem 0; }
+    .page-index .idx-kicker { font-size: 0.82rem; font-variant: small-caps; letter-spacing: 0.12em; color: var(--gold); font-weight: 700; margin-bottom: 0.55rem; }
+    .page-index ol { list-style: none; margin: 0; padding: 0; column-count: 2; column-gap: 2.5rem; }
+    .page-index li { margin: 0 0 0.35rem; break-inside: avoid; font-size: 0.97rem; }
+    .page-index a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
+    .page-index a:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+    .body-section[id] { scroll-margin-top: 0.8rem; }
+
+    /* constrain oversized media so the page reads at newspaper density */
+    .video-frame { max-width: 560px; margin: 0.6rem auto 0.35rem; }
+    .body-section > figure, .body-section p > figure { max-width: 600px; margin-left: auto; margin-right: auto; }
+
+    /* The Fruit of Prayer */
+    :root { --indigo: #30265f; --amber: #845211; --brass: #d5ad59; }
+    .page-title-band {
+      background: radial-gradient(ellipse at top left, #483877, #171538 70%);
+      padding: 1.4rem 0; text-align: left;
+    }
+    .page-title-band .container {
+      display: flex; align-items: center; justify-content: center; gap: clamp(1rem,5vw,3rem);
+    }
+    .portrait { flex: 0 0 clamp(140px,18vw,215px); margin: 0; }
+    .portrait img { border: 1px solid var(--brass); background: #fff9ed; box-shadow: 6px 6px 0 #100d29; }
+    .page-title-band h1 { color: #fffaf0; font-size: clamp(1.65rem,5vw,3rem); letter-spacing: 0; }
+    .page-title-band h1 span { display: block; color: #ffdf99; font-size: .53em; margin-top: .3em; font-weight: 700; }
+    .page-title-band p { color: white; max-width: 26em; line-height: 1.35; }
+    .page-index ol { counter-reset: entry; }
+    .page-index li::before { counter-increment: entry; content: counter(entry, decimal-leading-zero); color: var(--amber); font-weight: bold; margin-right: .55em; }
+    .page-index a { color: var(--indigo); }
+    .body-section { --accent: var(--indigo); border-top: 3px solid var(--accent); padding: clamp(.75rem,3vw,1.7rem); }
+
+    .body-section h2 { color: var(--accent); margin: 0 0 .8rem; }
+    .body-section h3 { color: var(--amber); }
+    .body-section a { color: #45327e; text-underline-offset: .15em; }
+    .body-section > figure img { width: auto; max-width: 100%; margin: 0 auto; }
+    .body-section > figure { margin-block: 1.1rem; }
+    .body-section blockquote { background: #fff2cd; color: #171538; margin: 1.1rem 0; padding: 1rem 8%; text-align: center; font-size: 1.2rem; font-style: italic; line-height: 1.45; }
+    blockquote cite { display: block; font-size: .85rem; font-style: normal; font-weight: bold; color: var(--amber); margin-top: .4rem; }
+
+    .section-page { --paper: #faf6eb; --paper-raised: #fffdf6; --ink: #292920; --gold: #78541d; --muted: #655d4d; }
+    .portrait img, figure img { height: auto; }
+    .body-section h2 { background: var(--accent); color: #fff9e9; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 1rem; padding: .65rem var(--pad); border-bottom: 4px solid #c49a49; }
+    .body-section { --pad: clamp(.75rem,3vw,1.7rem); }
+    .reading > summary, .reading-all {
+      cursor: pointer; list-style: none; line-height: 1.4;
+      font-family: inherit; font-size: 1.05rem; font-weight: 600;
+      background: none; color: var(--amber); border: none;
+      padding: .35rem 0; text-align: left;
+    }
+    .reading > summary::-webkit-details-marker { display: none; }
+    .reading > summary span:first-child, .reading .collapse, .reading-all {
+      border-bottom: 1px dotted currentColor;
+    }
+    .reading > summary:hover, .reading-all:hover { color: var(--indigo); }
+    .reading .subject { display: block; color: var(--ink-soft); font-size: .88rem; font-weight: 400; }
+    .reading[open] > summary .expand, .reading:not([open]) > summary .collapse { display: none; }
+    .reading[open] > summary { margin-bottom: .55rem; }
+    @media print { .reading-all, .reading > summary { display: none; } }
+
+    .section-page { --paper:#faf7ef; --paper-raised:#fffdf6; --ink:#25213d; --ink-soft:#463e5a; }
+    .page-title-band .portrait { flex-basis:40%; }
+    .portrait figcaption { color:#ffe5a4; text-align:center; font-size:.8rem; }
+    .body-section { margin-bottom:1.25rem; background:var(--paper-raised); padding:var(--pad); overflow-wrap:anywhere; }
+    .body-section:nth-of-type(even) { --accent:#554079; background:#f6f2fc; }
+    .body-section h2 { font:700 clamp(1.25rem,3vw,1.68rem)/1.25 'Playfair Display',Georgia,serif; }
+    .body-section h3 { margin:1rem 0 .6rem; }
+    .body-section p { margin-bottom:.7rem; }
+    .body-section figure { margin:1rem auto; max-width:740px; }
+    .body-section figure img { display:block; width:auto; height:auto; max-width:100%; max-height:25rem; margin:auto; }
+    .body-section figcaption { color:#514261; font-size:.92rem; line-height:1.4; }
+    .album { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:1rem; }
+    .album.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .album figure { min-width:0; }
+    .reading { border-top:1px solid #dac9a7; padding:.35rem 0; }
+    .reading .subject { margin-left:.45rem; }
+    .body-section .prayer-panel { background:#272052; color:#fff6df; padding:1rem 1.4rem; border:0; border-block:4px double #ce9e46; font-style:italic; }
+    .prayer-panel p:last-child { margin-bottom:0; color:#ffdd93; }
+    .body-section .scripture { background:#fff1d1; color:#332556; padding:.7rem 1rem; border-color:#b78329; }
+    @media(max-width:820px) {
+      .page-index ol { column-count:1; }
+      .album, .album.three { grid-template-columns:1fr; gap:0; }
+      .page-title-band .container { flex-direction:column; text-align:center; gap:.8rem; }
+      .page-title-band .portrait { width:min(90%,350px); flex:none; }
+      .reading .subject { display:block; margin:0; }
+    }
+
+
+    .page-title-band .container { padding: 0 1.1rem; }
+    .page-title-band h1 { font-family: 'Playfair Display', Georgia, serif; line-height:1.15; margin-bottom:.6rem; }
+    .page-title-band p { font-style:italic; }
+    .body-section { color:var(--ink); }
+    .body-section .scripture::before { content:none; }
+    .portrait img { width:100%; }
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
 </head>
@@ -361,407 +454,239 @@
     </nav>
     <article class="section-page" id="reading">
       <p class="kicker">Faith &amp; Prayer</p>
-      <h1>THE FRUIT OF PRAYER</h1>
-      <p class="page-subtitle">Prophetic words, answered prayer, and the story of a family built on a vision.</p>
-
-<!-- LEAD: PROPHETIC WORD 2025/2026 -->
-    <section class="lead-section">
-      <div class="section-kicker k-red">PROPHETIC WORD 2025 / 2026</div>
-      <h2>ENOUGH IS ENOUGH</h2>
-      <p>Prophetic Word 2025/ 2026. These particular prophetic words are being shouted and declared from the Roof Tops, like an echo: ENOUGH IS ENOUGH.</p>
-      <p>It was actually in the year 2021 when I first spontaneously shouted these words aloud. Monday 6th September 2021 at 3-50 am, is when I made mention to God the Holy Spirit that I have had enough of the manoeuvring of the devil and his demonic activities on my friends and family members.</p>
-      <p>Suddenly from no where so many authentic Prophets in 2025 are declaring that 'Enough is Enough'. For it has taken 4 years of intense prayer &amp; intercession for these words to come to pass.</p>
-      <p>These will be the years, (2025/2026) when the general populace will be introduced to the magnificient and awesome power of God the Holy Spirit.</p>
-      <p class="scripture">It is Acts 19 verses 1 -2: It was while Apollos was in Corinth that Paul passed through the Inland districts and came to Ephesus. He found a few disciples there and asked them, "Did you receive the Holy Spirit when you believed?" They answered him, "No, we haven't even heard that there is a Holy Spirit."</p>
-      <p class="scripture">Oh, I have been reading with fear and trembling the powerful words of A.W.Tozer, who passed on in the year 1963. He wrote, 'This is why it is so vastly important that we should know the Holy Spirit. More than once, I have gotten on my knees and apologised to the Holy Spirit for the way the Church has treated Him. We have treated Him shoddily. We have treated Him in such a manner that if you were to treat a guest that way, the guest would go away grief-stricken and never return.'</p>
-      <div class="prayer-panel">
-        <p>Come, O Holy Sprit, fill the hearts of Your faithful, and enkindle in them the fire of your Love. Send forth your Spirit and they shall be created. And You shall renew the face of the earth.</p>
-        <p>Let us pray.O God, who taught the heart of the faithful by the light of the Holy Spirit, grant that by the gift of the same Spirit we may be always truly wise and ever rejoice in His consolation.</p>
-        <p>Through Christ Our Lord. Amen.</p>
-      </div>
-      <p>Psalm 23 Verse 1: The Lord is My Shepherd; I shall not want.</p>
-      <p>Psalm 91 ( Hebraic Version)" You who live in the shelter of Elyon ( Most High),who spends your nights in the shadow of Shaddai(Breasted One)". With a firm instruction from Our Lord on Monday 9th August 2021 Anton commenced and still continues his meditative whole nights of Prayer. Just to touch the Throne Room. Goshen territory. A very safe and secured haven.</p>
-    </section>
-
-    <!-- PROPHETIC WORD 2024 -->
-    <section class="panel-2024">
-      <div class="section-kicker k-slate">PROPHETIC WORD 2024</div>
-      <p>Prophetic Word 2024: Prayerfully prepare. Distressing, intense 'shaking' has commenced and is progressing speedily. I have heard His Word and responded spontaneously. Read details below, including our Prayer Chapel built with miraculous provision.</p>
-      <p>Updated 24th April 2024. Pray specifically for London, UK, where dark forces gather malignantly at a tremendous rate. My heart is burdened to pray aggressively to scale down the soon-coming shaking on London. The Household Cavalry horses incident on 24th April 2024 is a precursor to this forthcoming shaking.</p>
-    </section>
-
-  </div>
-
-  <!-- BREAKING NEWS BAND -->
-  <section class="breaking-band">
-    <div class="container">
-      <div class="section-kicker k-red">BREAKING NEWS</div>
-      <div class="video-grid">
-        <div>
-          <div class="video-frame">
-            <a class="video-facade" href="https://www.youtube.com/watch?v=JyxWqLmmh8A&amp;t=63s" data-embed-src="https://www.youtube.com/embed/JyxWqLmmh8A?start=63" data-title="Anton Nicholas mentions the late Charlie Kirk — prophetic word" aria-label="Play: Anton Nicholas mentions the late Charlie Kirk — prophetic word">
-              <img src="https://i.ytimg.com/vi/JyxWqLmmh8A/hqdefault.jpg" alt="" loading="lazy">
-              <span class="video-play" aria-hidden="true"></span>
-              
-            
-        </a>
-          <noscript><a href="https://www.youtube.com/watch?v=JyxWqLmmh8A&amp;t=63s">Watch on YouTube</a></noscript>
-          </div>
-          <div class="breaking-text">
-            <p><strong>Breaking News:</strong> Anton Nicholas mentions the late Charlie Kirk in this video, someone Anton followed closely. His passing precipitated a prophetic word within this message.</p>
-            <p>Charlie Kirk's memorial service will be held at State Farm Stadium in Arizona, a venue with a 63,000-person capacity.</p>
-            <p>Arizona is also home to the Turning Point USA headquarters, as well as where Kirk lived with his wife, Erika, and their two children.</p>
-            <p class="video-caption"><a href="https://www.youtube.com/watch?v=JyxWqLmmh8A&amp;t=63s">Watch on YouTube</a></p>
-          </div>
-        </div>
-        <div>
-          <div class="video-frame">
-            <a class="video-facade" href="https://www.youtube.com/watch?v=ldv_5BB01Ko" data-embed-src="https://www.youtube.com/embed/ldv_5BB01Ko" data-title="One powerful weapon left to save the United Kingdom" aria-label="Play: One powerful weapon left to save the United Kingdom">
-              <img src="https://i.ytimg.com/vi/ldv_5BB01Ko/hqdefault.jpg" alt="" loading="lazy">
-              <span class="video-play" aria-hidden="true"></span>
-              
-            
-        </a>
-          <noscript><a href="https://www.youtube.com/watch?v=ldv_5BB01Ko">Watch on YouTube</a></noscript>
-          </div>
-          <div class="prayer-declaration">
-            <p>One powerful weapon left to save United Kingdom from total destruction.</p>
-            <p>Power Prayer Breakthrough. We are winning.</p>
-            <p>Anointed prayer protects UK. We are praying aggressively to combat all demonic forces.</p>
-            <p>We will gain ascendency. We will get the Victory.</p>
-          </div>
-          <p class="video-caption"><a href="https://www.youtube.com/watch?v=ldv_5BB01Ko">Watch on YouTube</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="container">
-
-    <div class="two-col">
-
-<!-- 1. THE NICHOLAS FAMILY -->
-    <div class="wide-col">
-      <div class="section-kicker k-gold">THE NICHOLAS FAMILY</div>
-      <h2>The Nicholas Family</h2>
-      <p>Click to read about the family outside St. Dunstan's College.</p>
-      <figure>
-        <img src="images/main/famsch.jpg" alt="Nicholas family outside St Dunstan's College" loading="lazy">
-        <figcaption>Photo (2002) courtesy of Mr. Graham Alderman, then Head of Year 7, St. Dunstan's College, now Director of Sport, Sutton Valence School, Kent.</figcaption>
-      </figure>
-      <p>The Nicholas family outside St. Dunstan's College, Lewisham, London. It was at this College that Paul &amp; Jannine Nicholas were awarded top Academic Scholarships after passing the entrance exams with distinctions. During their time there, the appointed Headmasters were Mr. B. D. Dance (-July 1993), Mr. J. D. Moore (1993-July 1997), Mr. D. I. Davies (September 1997-2004), and Mrs. Fiona Cordeaux (September 2004-2006). Mrs. Cordeaux was once Deputy Head of Wimbledon High School. Interestingly, Dr. Anthony F. Seldon was Deputy Headmaster there whilst Paul studied, later becoming the 13th Master of Wellington College. <strong>23rd May 2014: We pray for Mrs. Joanna Seldon, committing her into the comforting arms of our Lord.</strong></p>
-      <p><a href="https://nicholaslondon.org">Read about Paul graduating from Cambridge University</a><br>
-      <a href="profiles/jannine.htm">Read why Jannine's photo appeared in the Croydon Advertiser, 31st August 2007</a></p>
-      <p><a href="daily/s6/day54.htm">Anton's response to Bishop Richard Chartres' sermon: "Be who God meant you to be and you will set the world on fire."</a></p>
-    </div>
-
-<!-- 2. SAIDA'S BACKGROUND -->
-    <div class="wide-col">
-      <div class="section-kicker k-plum">SAIDA'S BACKGROUND</div>
-      <h2>Saida's Background</h2>
-      <p>Click to explore Saida's upbringing in Kampala, Uganda.</p>
-      <h3>The Aga Khan School, Kampala, Uganda</h3>
-      <div class="figure-row">
-        <figure>
-          <img src="images/main/agakhan_school.jpg" alt="Aga Khan sign" loading="lazy">
-        </figure>
-        <figure>
-          <img src="images/main/school.jpg" alt="Saida's former school" loading="lazy">
-        </figure>
-      </div>
-      <p>The above photograph is the school Saida attended in Kampala, Uganda, located on Makerere Road, Old Kampala. Saida completed her secondary/senior education in the United Kingdom. <strong><a href="book/chapter1.htm">It's a story worth reading.</a></strong> The Aga Khan School, one of the foundational schools, was funded by Prince Aga Khan through the Aga Khan Development Network, a charitable agency.</p>
-      <figure>
-        <img src="images/main/mosque.jpg" alt="Saida's former mosque" loading="lazy">
-      </figure>
-      <p>Above: The iconic "Jamat Khana", Old Kampala. Whilst Saida was growing up in Kampala, she followed her family to meet Prince Karim Aga Khan IV in the beautifully decorated "Jamat Khana". On the few occasions he visited Uganda, thousands came to see him, including Ismailis from across Africa honoring him as their spiritual leader. Now and then, we pass a "Jamat Khana" on Addiscombe Road, Croydon, opposite the Sandilands tram stop. <strong>20th April 2023: We grieve the loss of Saida's sister-in-law, Yasmin Baloo, and will attend her funeral at the Jamat Khana.</strong></p>
-      <figure>
-        <img src="images/main/Baloo_family.jpg" alt="Saida's family" loading="lazy">
-      </figure>
-      <p>This photo was taken in 1991. Seated (L-R): Sadhru Tarmohamud, his wife Roshan (Saida's sister), Naseem, Bahadur Baloo (her sister &amp; brother). Standing (L-R): Shellina née Tarmohamud, Nizar Baloo, Nazma, Mahmud Tarmohamud. Nizar resides in Surrey, UK; the rest in Vancouver, Canada. Bahadur passed away peacefully on 16th April 2020 at 6pm; his funeral was on 24th April 2020 in Surrey, Canada. We had a grand time with him in 2016 but couldn't attend due to Covid-19.</p>
-    </div>
-
-    </div>
-
-    <div class="three-col">
-
-<!-- 3. HOW WE MET -->
-    <div class="col">
-      <div class="section-kicker k-red">HOW WE MET</div>
-      <h2>How We Met</h2>
-      <p>Click to learn about our divine union.</p>
-      <p>Anton was an orthodox, ultra-conservative Roman Catholic daily communicant. Jesus appeared in a three-dimensional vision in July 1979 near the Pyrénées, mandating his marriage to Saida, a born-again evangelical. <a href="book/chapter1.htm">Read what happened</a>.</p>
-      <figure>
-        <img src="images/main/St_Marks.jpg" alt="St. Mark's Church" loading="lazy">
-      </figure>
-      <p>This is St. Mark's Church, Kennington, during the 1980s, where our marriage took place on 23rd April 1983. <strong>2012: Congratulations to Rev. Stephen Coulson, new Vicar of St. Mark's, formerly of St. Mark's, Mitcham.</strong></p>
-      <p>The vision showed the marriage scene, fulfilled exactly as seen. Saida, anointed with tears by the Holy Spirit, softened her views on Catholics. Despite demonic attacks, our marriage stands on Jesus' solid foundation (Luke 6:48, Matthew 7:25). <a href="book/chapter1.htm">Read the last four paragraphs for more</a>.</p>
-    </div>
-
-<!-- 4. OUR WEDDING -->
-    <div class="col">
-      <div class="section-kicker k-gold">OUR WEDDING AT ST. MARK'S</div>
-      <h2>Our Wedding at St. Mark's Church</h2>
-      <p>Click to see details of our 1983 wedding.</p>
-      <figure>
-        <img src="images/main/frgwinnell.jpg" alt="Anton &amp; Saida's wedding" loading="lazy">
-        <figcaption>Father Michael Gwinnell (right), Parish Priest at St. Ann's, Kingston Hill, was chaplain to Friends of New Dawn and co-founder of the Walsingham conference with Myles Dempsey. Edward Thevaraj Amirdaratnam, the best man, is beside Anton. Rev. Canon Nicholas Rivett-Carnac, former Vicar of St. Mark's, and his wife Marigold, who aided our wedding preparations, officiated on 23rd April 1983. <a href="book/chapter1.htm">Read a part of Marigold's email</a>. Bridesmaids Dianne Martin and Joy Jarvis (sister-in-law to Clannad's Marie Brennan) stood behind us.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/main/wedding.gif" alt="Anton &amp; Saida's wedding" loading="lazy">
-        <figcaption>The grand entrance of the Bridal Procession was memorable with the "Bridal Fanfare" trumpet.</figcaption>
-      </figure>
-      <div class="video-frame">
-        <a class="video-facade" href="https://www.youtube.com/watch?v=4_klvCmSa5U" data-embed-src="https://www.youtube.com/embed/4_klvCmSa5U" data-title="Anton and Saida's Wedding Ceremony" aria-label="Play: Anton and Saida's Wedding Ceremony">
-          <img src="https://i.ytimg.com/vi/4_klvCmSa5U/hqdefault.jpg" alt="" loading="lazy">
-          <span class="video-play" aria-hidden="true"></span>
-          
-        
-        </a>
-          <noscript><a href="https://www.youtube.com/watch?v=4_klvCmSa5U">Watch on YouTube</a></noscript>
-      </div>
-      <p class="video-caption">Anton and Saida's Wedding Ceremony — <a href="https://www.youtube.com/watch?v=4_klvCmSa5U">Watch on YouTube</a></p>
-      <p>This event on 23rd April 1983 confirmed the vision.</p>
-    </div>
-
-<!-- 5. PLAQUE DEDICATION -->
-    <div class="col">
-      <div class="section-kicker k-slate">PLAQUE DEDICATION</div>
-      <h2 id="plaque-dedication">Plaque Dedication</h2>
-      <p>Click for details on Nicholas Rivett-Carnac's plaque.</p>
-      <figure>
-        <img src="images/main/plaque.jpg" alt="Nicholas' plaque" loading="lazy">
-      </figure>
-      <p>This event took place on Saturday, 30th June 2007 at St. Mark's Church, Kennington. Marigold Rivett-Carnac blessed the plaque in the presence of Sir Miles James Rivett-Carnac (d. 15th Sept 2009), Lady April, and 200 others. Our family joined the congregation, reconnecting with old friends.</p>
-      <figure>
-        <img src="images/main/vicars_plaque.jpg" alt="Vicars' plaque" loading="lazy">
-      </figure>
-      <p>Anthea Dimitri-Fotiou, a former St. Mark's preacher, now works with Asia Alive in the USA, setting up a Prayer Centre. Sir Miles' obituary (Times, 13th Oct 2009) notes his naval and banking career.</p>
-    </div>
-
-    </div>
-
-    <div class="two-col">
-
-<!-- 6. JANNINE AT ALLEYN'S -->
-    <div class="wide-col">
-      <div class="section-kicker k-sage">JANNINE AT ALLEYN'S</div>
-      <h2>Jannine at Alleyn's</h2>
-      <p>Click to see Jannine's school journey.</p>
-      <figure>
-        <img src="images/main/alleyns.jpg" alt="Jannine at Alleyns" loading="lazy">
-      </figure>
-      <p>Jannine at Alleyn's Junior School, Dulwich (2000/2001): Form 5W, with Anna Putt, Augustus Lonsdale, teacher Miss W. Tyler, Alexander Ooi, and Angeli Jeyarajah. Miss Tyler left in January 2002 for Dean Close Preparatory School. Headmistress Mrs. Bridget Weir and Headmaster Dr. Colin Niven led during this time. Jannine completed her junior education in July 2002. <a href="profiles/jannine.htm">Read her Cambridge journey</a>.</p>
-      <figure>
-        <img src="images/profiles/grad_jvn.jpg" alt="Jannine's graduation" loading="lazy">
-        <figcaption>Graduated from St. John's College, Cambridge, 28th June 2012.</figcaption>
-      </figure>
-    </div>
-
-<!-- 7. SAIDA AT WORK -->
-    <div class="wide-col">
-      <div class="section-kicker k-plum">SAIDA AT WORK</div>
-      <h2>Saida at Work</h2>
-      <p>Click to view Saida's nursing career.</p>
-      <figure>
-        <img src="images/main/nurse.jpg" alt="Saida at work" loading="lazy">
-      </figure>
-      <p>Saida at work in a neonatal ward, now modernized. On 1st July 1997, she fainted from intense pain here. <a href="book/chapter1.htm">Capture her deliverance</a>.</p>
-      <div class="video-frame">
-        <a class="video-facade" href="https://www.youtube.com/watch?v=a_4k0kHkSM4" data-embed-src="https://www.youtube.com/embed/a_4k0kHkSM4" data-title="Saida at Work, BBC feature" aria-label="Play: Saida at Work, BBC feature">
-          <img src="https://i.ytimg.com/vi/a_4k0kHkSM4/hqdefault.jpg" alt="" loading="lazy">
-          <span class="video-play" aria-hidden="true"></span>
-          
-        
-        </a>
-          <noscript><a href="https://www.youtube.com/watch?v=a_4k0kHkSM4">Watch on YouTube</a></noscript>
-      </div>
-      <p class="video-caption">Saida at Work, BBC feature — <a href="https://www.youtube.com/watch?v=a_4k0kHkSM4">Watch on YouTube</a></p>
-      <p>Featured on BBC 1 at peak time.</p>
-    </div>
-
-    </div>
-
-    <div class="three-col">
-
-<!-- 8. OUR CHILDREN -->
-    <div class="col">
-      <div class="section-kicker k-slate">OUR CHILDREN</div>
-      <h2>Our Children: Paul &amp; Jannine</h2>
-      <p>Click to read about their achievements.</p>
-      <figure>
-        <img src="images/main/filmsoc.jpg" alt="Paul at university" loading="lazy">
-      </figure>
-      <p>Paul memorized Psalm 1 young, earning the Noble Award (age 7), Exhibition Award (age 10), and a 100% scholarship (age 16) after 10 A* GCSEs. He received a Certificate of Distinction in the 2000 Invitational Mathematics Challenge and graduated as an Actuary from Christ's College, Cambridge. <a href="https://nicholaslondon.org">View his exciting website</a>.</p>
-      <p>Jannine memorized the Lord's Prayer at age 3, wrote out 24 Bible books, and won scholarships to St. Dunstan's and Sydenham High at age 11. Her name appeared in The Times (25th June 2002) for a top scholarship. She graduated from St. John's, Cambridge, 28th June 2012, after attending Old Palace School, awarded Independent School of the Year 2005-2006. <a href="profiles/jannine.htm">Latest updates</a>.</p>
-    </div>
-
-<!-- 9. VALERIE MEILTON -->
-    <div class="col">
-      <div class="section-kicker k-gold">VALERIE MEILTON</div>
-      <h2>Valerie Meilton</h2>
-      <p>Click to learn about Valerie's journey.</p>
-      <p><em>On 16th January 1999, at Valerie's house in Claygate, Surrey, her mother's final words were, "Please take care of my only daughter," before passing three days later. We've since adopted her into our family.</em></p>
-      <figure>
-        <img src="images/main/VAL.gif" alt="Valerie Meilton" loading="lazy">
-      </figure>
-      <p>Valerie Meilton, Chief Dietitian at Guy's Hospital, joined Anton's prayer ministry in 1987. After a revelation, she resigned her secure post, trusting God. Anton's prayer foundation delivered her from depression, leading to a successful private practice. In 2001, we gifted her a two-week trip to Malaysia, staying in a four-star hotel in Penang, thanks to a Christian businessman's generosity. <a href="profiles/dietitian.htm">More on dietetic consultations</a>.</p>
-    </div>
-
-<!-- 10. OUR PRAYER CHAPEL -->
-    <div class="col">
-      <div class="section-kicker k-red">OUR PRAYER CHAPEL</div>
-      <h2>Our Prayer Chapel</h2>
-      <p>Click to see our miraculously built chapel.</p>
-      <div class="video-frame">
-        <a class="video-facade" href="https://www.youtube.com/watch?v=AYGVWXs33lE" data-embed-src="https://www.youtube.com/embed/AYGVWXs33lE" data-title="Our Prayer Chapel" aria-label="Play: Our Prayer Chapel">
+  <div class="page-title-band">
+    <div class="container"><figure class="portrait"><a href="images/main/famsch.jpg" title="Open full-size photograph"><img src="images/main/famsch.jpg" width="474" height="314" alt="The Nicholas family outside St Dunstan’s College"></a><figcaption>Photo (2002) courtesy of Mr. Graham Alderman, then Head of Year 7, St. Dunstan's College, now Director of Sport, Sutton Valence School, Kent.</figcaption></figure>
+<div><h1>The Fruit of Prayer</h1>
+<p>Prophetic words, answered prayer, and the story of a family built on a vision.</p>
+</div></div></div>
+<nav class="page-index" aria-label="On this page"><div class="idx-kicker">On this page</div><ol>
+        <li><a href="#enough">Enough Is Enough · 2025–2026</a></li>
+        <li><a href="#chapel">Our Prayer Chapel</a></li>
+        <li><a href="#saida">From Kampala to London</a></li>
+        <li><a href="#meeting">How We Met</a></li>
+        <li><a href="#wedding">Our Wedding at St Mark’s · 23 April 1983</a></li>
+        <li><a href="#ministry">Saida’s Nursing and Ministry</a></li>
+        <li><a href="#family">Paul and Jannine</a></li>
+        <li><a href="#valerie">Valerie Meilton</a></li>
+        <li><a href="#prayer">Prayer for the United Kingdom</a></li>
+        <li><a href="#vigil">Prayer Vigil and Earlier Messages</a></li>
+</ol><button class="reading-all" type="button" hidden>Read the full page ↓</button></nav>
+<section class="body-section" id="enough"><h2>Enough Is Enough · 2025–2026</h2>
+<p>Prophetic Word 2025/ 2026. These particular prophetic words are being shouted and declared from the Roof Tops, like an echo: ENOUGH IS ENOUGH.</p>
+<p>It was actually in the year 2021 when I first spontaneously shouted these words aloud. Monday 6th September 2021 at 3-50 am, is when I made mention to God the Holy Spirit that I have had enough of the manoeuvring of the devil and his demonic activities on my friends and family members.</p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Acts 19 and the Holy Spirit</span></summary>
+<p>Suddenly from nowhere so many authentic Prophets in 2025 are declaring that 'Enough is Enough'. For it has taken 4 years of intense prayer &amp; intercession for these words to come to pass.</p>
+<p>These will be the years, (2025/2026) when the general populace will be introduced to the magnificent and awesome power of God the Holy Spirit.</p>
+<p class="scripture">It is Acts 19 verses 1 -2: It was while Apollos was in Corinth that Paul passed through the Inland districts and came to Ephesus. He found a few disciples there and asked them, "Did you receive the Holy Spirit when you believed?" They answered him, "No, we haven't even heard that there is a Holy Spirit."</p>
+<p class="scripture">Oh, I have been reading with fear and trembling the powerful words of A.W.Tozer, who passed on in the year 1963. He wrote, 'This is why it is so vastly important that we should know the Holy Spirit. More than once, I have gotten on my knees and apologised to the Holy Spirit for the way the Church has treated Him. We have treated Him shoddily. We have treated Him in such a manner that if you were to treat a guest that way, the guest would go away grief-stricken and never return.'</p>
+</details>
+<div class="prayer-panel">
+<p>Come, O Holy Spirit, fill the hearts of Your faithful, and enkindle in them the fire of your Love. Send forth your Spirit and they shall be created. And You shall renew the face of the earth.</p>
+<p>Let us pray. O God, who taught the heart of the faithful by the light of the Holy Spirit, grant that by the gift of the same Spirit we may be always truly wise and ever rejoice in His consolation.</p>
+<p>Through Christ Our Lord. Amen.</p>
+</div>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Psalms 23 and 91</span></summary>
+<p>Psalm 23 Verse 1: The Lord is My Shepherd; I shall not want.</p>
+<p>Psalm 91 ( Hebraic Version)" You who live in the shelter of Elyon ( Most High),who spends your nights in the shadow of Shaddai(Breasted One)". With a firm instruction from Our Lord on Monday 9th August 2021 Anton commenced and still continues his meditative whole nights of Prayer. Just to touch the Throne Room. Goshen territory. A very safe and secured haven.</p>
+</details>
+</section>
+<section class="body-section" id="chapel"><h2>Our Prayer Chapel</h2>
+<p>Out of nowhere, 21st April 2023, suddenly a Chapel arose from the dust at the back of our house. Our builders, who are not Christian believers, stand amazed and in awe as to what is happening with this construction. They keep telling me that we were just building an extension—that's all. They are actually encouraging me on how to make it an impressive Chapel. Many prayers and intercessions will be expressed in this special Chapel.</p>
+<div class="album three">
+<figure><a href="images/main/EIW_Chapel1.jpg" title="Open full-size photograph"><img src="images/main/EIW_Chapel1.jpg" width="768" height="1024" alt="The brick entrance of the chapel" loading="lazy"></a></figure>
+<figure><a href="images/main/EIW_Chapel2.jpg" title="Open full-size photograph"><img src="images/main/EIW_Chapel2.jpg" width="768" height="1024" alt="The chapel seen from the garden" loading="lazy"></a></figure>
+<figure><a href="images/main/EIW_Chapel3.jpg" title="Open full-size photograph"><img src="images/main/EIW_Chapel3.jpg" width="768" height="1024" alt="Inside the chapel, looking towards the window" loading="lazy"></a></figure>
+</div>
+<p>Our Chapel, built miraculously behind our garage, is ready for strategic prayer. Finances came unexpectedly from unaware individuals and organizations.</p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Inside the chapel</span></summary>
+<div class="video-frame">
+<a class="video-facade" href="https://www.youtube.com/watch?v=AYGVWXs33lE" data-embed-src="https://www.youtube.com/embed/AYGVWXs33lE" data-title="Our Prayer Chapel" aria-label="Play: Our Prayer Chapel">
           <img src="https://i.ytimg.com/vi/AYGVWXs33lE/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
-          
-        
-        </a>
-          <noscript><a href="https://www.youtube.com/watch?v=AYGVWXs33lE">Watch on YouTube</a></noscript>
-      </div>
-      <p class="video-caption">Our Prayer Chapel — <a href="https://www.youtube.com/watch?v=AYGVWXs33lE">Watch on YouTube</a></p>
-      <p>Our Chapel, built miraculously behind our garage, is ready for strategic prayer. Finances came unexpectedly from unaware individuals and organizations.</p>
-      <div class="figure-row three">
-        <figure>
-          <img src="images/main/EIW_Chapel1.jpg" alt="New Chapel" loading="lazy">
-        </figure>
-        <figure>
-          <img src="images/main/EIW_Chapel2.jpg" alt="New Chapel" loading="lazy">
-        </figure>
-        <figure>
-          <img src="images/main/EIW_Chapel3.jpg" alt="New Chapel" loading="lazy">
-        </figure>
-      </div>
-      <p>Out of nowhere, 21st April 2023, suddenly a Chapel arose from the dust at the back of our house. Our builders, who are not Christian believers, stand amazed and in awe as to what is happening with this construction. They keep telling me that we were just building an extension—that's all. They are actually encouraging me on how to make it an impressive Chapel. Many prayers and intercessions will be expressed in this special Chapel.</p>
-    </div>
-
-    </div>
-
-    <div class="two-col">
-
-<!-- 11. PAUL'S BAPTISM -->
-    <div class="wide-col">
-      <div class="section-kicker k-slate">PAUL'S BAPTISM</div>
-      <h2>Paul's Baptism</h2>
-      <p>Click to watch Paul's immersion moment.</p>
-      <figure>
-        <img src="images/main/filmsoc.jpg" alt="Paul's Baptism" loading="lazy">
-      </figure>
-      <p>A unique moment for our son Paul Nicholas. Watch the video to see why immersion was mandatory, bringing an unexplainable impartation.</p>
-      <div class="video-frame">
-        <a class="video-facade" href="https://www.youtube.com/watch?v=IzDTSsX25kE" data-embed-src="https://www.youtube.com/embed/IzDTSsX25kE" data-title="Paul's Baptism by Immersion" aria-label="Play: Paul's Baptism by Immersion">
+</a>
+</div>
+<p class="video-caption">Our Prayer Chapel — <a href="https://www.youtube.com/watch?v=AYGVWXs33lE">Watch on YouTube</a></p>
+</details>
+</section>
+<section class="body-section" id="saida"><h2>From Kampala to London</h2>
+<h3>The Aga Khan School, Kampala, Uganda</h3>
+<div class="album">
+<figure><a href="images/main/agakhan_school.jpg" title="Open full-size photograph"><img src="images/main/agakhan_school.jpg" width="320" height="205" alt="Aga Khan sign" loading="lazy"></a></figure>
+<figure><a href="images/main/school.jpg" title="Open full-size photograph"><img src="images/main/school.jpg" width="450" height="318" alt="Saida&#x27;s former school" loading="lazy"></a></figure>
+</div>
+<p>The above photograph is the school Saida attended in Kampala, Uganda, located on Makerere Road, Old Kampala. Saida completed her secondary/senior education in the United Kingdom. <strong><a href="book/chapter1.htm">It's a story worth reading.</a></strong> The Aga Khan School, one of the foundational schools, was funded by Prince Aga Khan through the Aga Khan Development Network, a charitable agency.</p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Old Kampala and the Baloo family</span></summary>
+<figure><a href="images/main/mosque.jpg" title="Open full-size photograph"><img src="images/main/mosque.jpg" width="320" height="200" alt="Saida&#x27;s former mosque" loading="lazy"></a></figure>
+<p>Above: The iconic "Jamat Khana", Old Kampala. Whilst Saida was growing up in Kampala, she followed her family to meet Prince Karim Aga Khan IV in the beautifully decorated "Jamat Khana". On the few occasions he visited Uganda, thousands came to see him, including Ismailis from across Africa honoring him as their spiritual leader. Now and then, we pass a "Jamat Khana" on Addiscombe Road, Croydon, opposite the Sandilands tram stop. <strong>20th April 2023: We grieve the loss of Saida's sister-in-law, Yasmin Baloo, and will attend her funeral at the Jamat Khana.</strong></p>
+<figure><a href="images/main/Baloo_family.jpg" title="Open full-size photograph"><img src="images/main/Baloo_family.jpg" width="584" height="392" alt="Saida&#x27;s family" loading="lazy"></a></figure>
+<p>This photo was taken in 1991. Seated (L-R): Sadhru Tarmohamud, his wife Roshan (Saida's sister), Naseem, Bahadur Baloo (her sister &amp; brother). Standing (L-R): Shellina née Tarmohamud, Nizar Baloo, Nazma, Mahmud Tarmohamud. Nizar resides in Surrey, UK; the rest in Vancouver, Canada. Bahadur passed away peacefully on 16th April 2020 at 6pm; his funeral was on 24th April 2020 in Surrey, Canada. We had a grand time with him in 2016 but couldn't attend due to Covid-19.</p>
+</details>
+<h3>Saida arrives at Heathrow</h3>
+<figure><a href="images/main/Saida_Heathrow.jpg" title="Open full-size photograph"><img src="images/main/Saida_Heathrow.jpg" width="1074" height="1600" alt="Saida landing at Heathrow" loading="lazy"></a></figure>
+<p>Saida landed at Heathrow Airport as a shy teenager, met by tough fanatical media photographers who insisted on taking her photo. She felt embarrassed and humiliated, placing both hands on her face. She arrived long before the mass Asian Ugandan exodus began, fleeing from tyrannical President Amin. <a href="profiles/baloo.htm">Read the story of Saida's grandmother, Dadima Avalbai Baloo, a formidable entrepreneur in Kampala around 1910.</a></p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Saida’s early years in England</span></summary>
+<p>There's no explanation for this unpleasant experience at the airport, other than that the kingdom of darkness might have had a presupposition that she was destined for a powerful visitation with Our Lord Jesus Christ in the UK. Although covered under the British Nationality Act as a Ugandan Protectorate, she was entitled to full British citizenship, securing her place at a top Grammar School.</p>
+<p>At a top North London Grammar School, Saida, the only Asian girl, faced rejection from Caucasian boys during exams, sitting next to her reluctantly. This, compounded by her father's death at 16 months and a solo flight from Uganda at 13, left deep wounds. Her agonizing experiences were never ministered to adequately, with prophetic words often superficial. <a href="book/chapter1.htm">Read her deliverance story</a>.</p>
+<figure><a href="images/daily/mumbday.jpg" title="Open full-size photograph"><img src="images/daily/mumbday.jpg" width="2048" height="1536" alt="Saida&#x27;s birthday" loading="lazy"></a></figure>
+<p><a href="daily/s4/day38.htm">Saida celebrating a very special birthday</a>. She became a committed Christian at 16 on Easter Sunday, the only family member to do so, lacking familial spiritual guidance. Now, she's confident in Christ Jesus' presence.</p>
+</details>
+</section>
+<section class="body-section" id="meeting"><h2>How We Met</h2>
+<p>Anton was an orthodox, ultra-conservative Roman Catholic daily communicant. Jesus appeared in a three-dimensional vision in July 1979 near the Pyrénées, mandating his marriage to Saida, a born-again evangelical. <a href="book/chapter1.htm">Read what happened</a>.</p>
+<p>Saida's foundation was etched out after leaving home, when she joined a Christian Community located at Crewdson Road, Oval, London SW9.</p>
+      <p>Saida originally stayed with a group of believers commencing May 1977. It was led by Spencer and Helen Scrutton, who now live in Australia. They arrived at St. Marks after being involved with a thriving Christian Community in Indonesia.</p>
+<p>It was at this Community House at Crewdson Road that the friendship between us started on Saturday 7th November 1981. It was through a party organised by the leaders.</p>
+<p>The conversation between us started well but tension arose when we realised that Saida was an on fire Evangelical Christian and Anton was a true blue, truly grounded Orthodox Roman Catholic.</p>
+<figure><a href="images/main/St_Marks.jpg" title="Open full-size photograph"><img src="images/main/St_Marks.jpg" width="320" height="240" alt="St. Mark&#x27;s Church" loading="lazy"></a></figure>
+<p>This is St. Mark's Church, Kennington, during the 1980s, where our marriage took place on 23rd April 1983. <strong>2012: Congratulations to Rev. Stephen Coulson, new Vicar of St. Mark's, formerly of St. Mark's, Mitcham.</strong></p>
+<p>The vision showed the marriage scene, fulfilled exactly as seen. Saida, anointed with tears by the Holy Spirit, softened her views on Catholics. Despite demonic attacks, our marriage stands on Jesus' solid foundation (Luke 6:48, Matthew 7:25). <a href="book/chapter1.htm">Read the last four paragraphs for more</a>.</p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Friends at Crewdson Road and St Mark’s</span></summary>
+<p>Among others who stayed in the Community House included Russell Ewens, Nick Jewitt, Maxine Bartlett and Reverend Dr. Robert Ward now residing in Newcastle.</p>
+<p>Dr. Robert Ward led a very active Church, St. Lukes Newcastle. He is married to Reverend Alice Ward.</p>
+<p>The following friendships shaped and boosted our early Christian life. Alan Meyer, the late Pippa Meyer, Danny John Mc'Gill, Gerry Kearney {originally from Ireland}, Steve Burton, Jonathan Gwilt and Joseph Niles (originally hailing from Brickfields Kuala Lumpur).</p>
+<p>It was in his prestigious home in Brickfields that my visionary grandfather B P Nicholas conceived the idea of forming one the first original Malaysian Banks, The Oriental Bank of Malaya Ltd.</p>
+<p>The other individual who helped us spiritually was Anthea Dimitri - Fotiou. We were also acquainted with her late husband Marco Dimitri, who was a very good friend of mine. They had a daughter named Rebecca.</p>
+</details>
+</section>
+<section class="body-section" id="wedding"><h2>Our Wedding at St Mark’s · 23 April 1983</h2>
+<figure><a href="images/main/wedding.gif" title="Open full-size photograph"><img src="images/main/wedding.gif" width="340" height="266" alt="Anton and Saida on their wedding day" loading="lazy"></a><figcaption>The grand entrance of the Bridal Procession was memorable with the "Bridal Fanfare" trumpet.</figcaption></figure>
+<blockquote>It was on our wedding day when the Presence of Our Lord came and sealed our marriage.</blockquote>
+<div class="video-frame">
+<a class="video-facade" href="https://www.youtube.com/watch?v=4_klvCmSa5U" data-embed-src="https://www.youtube.com/embed/4_klvCmSa5U" data-title="Anton and Saida's Wedding Ceremony" aria-label="Play: Anton and Saida's Wedding Ceremony">
+          <img src="https://i.ytimg.com/vi/4_klvCmSa5U/hqdefault.jpg" alt="" loading="lazy">
+          <span class="video-play" aria-hidden="true"></span>
+</a>
+</div>
+<p class="video-caption">Anton and Saida's Wedding Ceremony — <a href="https://www.youtube.com/watch?v=4_klvCmSa5U">Watch on YouTube</a></p>
+<p><a href="https://www.youtube.com/watch?v=4_klvCmSa5U&amp;t=617s">Go to the vicar’s testimony at 10:17</a>. The bridegroom nearly fell off his chair after hearing the Vicar’s testimony!</p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">The wedding party and the people who helped us</span></summary>
+<figure><a href="images/main/frgwinnell.jpg" title="Open full-size photograph"><img src="images/main/frgwinnell.jpg" width="450" height="307" alt="Anton &amp; Saida&#x27;s wedding" loading="lazy"></a><figcaption>Father Michael Gwinnell (right), Parish Priest at St. Ann's, Kingston Hill, was chaplain to Friends of New Dawn and co-founder of the Walsingham conference with Myles Dempsey. Edward Thevaraj Amirdaratnam, the best man, is beside Anton. Rev. Canon Nicholas Rivett-Carnac, former Vicar of St. Mark's, and his wife Marigold, who aided our wedding preparations, officiated on 23rd April 1983. <a href="book/chapter1.htm">Read a part of Marigold's email</a>. Bridesmaids Dianne Martin and Joy Jarvis (sister-in-law to Clannad's Marie Brennan) stood behind us.</figcaption></figure>
+<div class="album">
+<figure><a href="images/main/EdAd.jpg" title="Open full-size photograph"><img src="images/main/EdAd.jpg" width="2550" height="3300" alt="Edward Thevaraj Amirdaratnam and Anton" loading="lazy"></a><figcaption>Edward Thevaraj Amirdaratnam, my best man, is on the left. Edward is Joyce Lamb’s brother.</figcaption></figure>
+<figure><a href="images/main/Marigold.jpg" title="Open full-size photograph"><img src="images/main/Marigold.jpg" width="564" height="737" alt="Celebrating Marigold Rivett-Carnac’s birthday" loading="lazy"></a><figcaption>Marigold Rivett-Carnac’s 80th birthday at St Mark’s, Kennington, June 2017.</figcaption></figure>
+</div>
+</details>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">The plaque dedication, June 2007</span></summary>
+<figure><a href="images/main/plaque.jpg" title="Open full-size photograph"><img src="images/main/plaque.jpg" width="512" height="384" alt="Nicholas&#x27; plaque" loading="lazy"></a></figure>
+<p>This event took place on Saturday, 30th June 2007 at St. Mark's Church, Kennington. Marigold Rivett-Carnac blessed the plaque in the presence of Sir Miles James Rivett-Carnac (d. 15th Sept 2009), Lady April, and 200 others. Our family joined the congregation, reconnecting with old friends.</p>
+<figure><a href="images/main/vicars_plaque.jpg" title="Open full-size photograph"><img src="images/main/vicars_plaque.jpg" width="396" height="592" alt="Vicars&#x27; plaque" loading="lazy"></a></figure>
+<p>Anthea Dimitri-Fotiou, a former St. Mark's preacher, now works with Asia Alive in the USA, setting up a Prayer Centre. Sir Miles' obituary (Times, 13th Oct 2009) notes his naval and banking career.</p>
+</details>
+</section>
+<section class="body-section" id="ministry"><h2>Saida’s Nursing and Ministry</h2>
+<p>Saida worked as the assistant Evangelist at St. Marks.</p>
+<p>She worked alongside David John Lamb and Joyce Lamb.</p>
+<p>Saida lived by faith for her daily needs.</p>
+<p>On our wedding day, Rev. Nicholas Rivett-Carnac publicly proclaimed Saida as the very first 'tent-making' evangelist from St. Mark's, Kennington.</p>
+<figure><a href="images/main/DavidLamb24.jpeg" title="Open full-size photograph"><img src="images/main/DavidLamb24.jpeg" width="1265" height="1400" alt="David Lamb, Saida, Joyce Lamb" loading="lazy"></a></figure>
+<p>Saida evangelized with David and Joyce Lamb at St. Mark's Church, Kennington, yet her name was totally omitted from a book referencing the church. The photo above shows Saida standing alongside David Lamb and Joyce Lamb at the back. This photo was taken on a holiday in Switzerland.</p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Nursing and the call to evangelism</span></summary>
+<p>She sacrificed her nursing career, qualifying as a Registered Nurse from King's College Hospital (October 1977) and as a Registered Sick Children's Nurse at Great Ormond Street (July 1980).</p>
+<p>She worked at Belgrave Children's Hospital until April 1981, surrendering her career in May 1981 for full-time evangelism. The Nursing Administration offered her a Ward Sister's post, which she declined.</p>
+<figure><a href="images/main/saida_nurse.jpg" title="Open full-size photograph"><img src="images/main/saida_nurse.jpg" width="727" height="1400" alt="Saida as a nurse" loading="lazy"></a></figure>
+<p>Saida spent weekends with David and Joyce in Balham, praying, fasting, and holidaying together, including a 1982 trip to Villars-sur-Ollon, Switzerland, hosted by Anne Liddell-Grainger.</p>
+</details>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Saida on the neonatal ward</span></summary>
+<figure><a href="images/main/nurse.jpg" title="Open full-size photograph"><img src="images/main/nurse.jpg" width="250" height="368" alt="Saida at work" loading="lazy"></a></figure>
+<p>Saida at work in a neonatal ward, now modernized. On 1st July 1997, she fainted from intense pain here. <a href="book/chapter1.htm">Capture her deliverance</a>.</p>
+<div class="video-frame">
+<a class="video-facade" href="https://www.youtube.com/watch?v=a_4k0kHkSM4" data-embed-src="https://www.youtube.com/embed/a_4k0kHkSM4" data-title="Saida at Work, BBC feature" aria-label="Play: Saida at Work, BBC feature">
+          <img src="https://i.ytimg.com/vi/a_4k0kHkSM4/hqdefault.jpg" alt="" loading="lazy">
+          <span class="video-play" aria-hidden="true"></span>
+</a>
+</div>
+<p class="video-caption">Saida at Work, BBC feature — <a href="https://www.youtube.com/watch?v=a_4k0kHkSM4">Watch on YouTube</a></p>
+<p>Featured on BBC 1 at peak time.</p>
+</details>
+</section>
+<section class="body-section" id="family"><h2>Paul and Jannine</h2>
+<p>The Nicholas family outside St. Dunstan's College, Lewisham, London. It was at this College that Paul &amp; Jannine Nicholas were awarded top Academic Scholarships after passing the entrance exams with distinctions. During their time there, the appointed Headmasters were Mr. B. D. Dance (-July 1993), Mr. J. D. Moore (1993-July 1997), Mr. D. I. Davies (September 1997-2004), and Mrs. Fiona Cordeaux (September 2004-2006). Mrs. Cordeaux was once Deputy Head of Wimbledon High School. Interestingly, Dr. Anthony F. Seldon was Deputy Headmaster there whilst Paul studied, later becoming the 13th Master of Wellington College. <strong>23rd May 2014: We pray for Mrs. Joanna Seldon, committing her into the comforting arms of our Lord.</strong></p>
+<p><a href="https://nicholaslondon.org">Read about Paul graduating from Cambridge University</a><br>
+<a href="profiles/jannine.htm">Read why Jannine's photo appeared in the Croydon Advertiser, 31st August 2007</a></p>
+<p><a href="daily/s6/day54.htm">Anton's response to Bishop Richard Chartres' sermon: "Be who God meant you to be and you will set the world on fire."</a></p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Our children and the Scriptures</span></summary>
+<figure><a href="images/main/filmsoc.jpg" title="Open full-size photograph"><img src="images/main/filmsoc.jpg" width="450" height="337" alt="Paul at a university dinner" loading="lazy"></a></figure>
+<p>Paul memorized Psalm 1 young, earning the Noble Award (age 7), Exhibition Award (age 10), and a 100% scholarship (age 16) after 10 A* GCSEs. He received a Certificate of Distinction in the 2000 Invitational Mathematics Challenge and graduated as an Actuary from Christ's College, Cambridge. <a href="https://nicholaslondon.org">View his exciting website</a>.</p>
+<p>Jannine memorized the Lord's Prayer at age 3, wrote out 24 Bible books, and won scholarships to St. Dunstan's and Sydenham High at age 11. Her name appeared in The Times (25th June 2002) for a top scholarship. She graduated from St. John's, Cambridge, 28th June 2012, after attending Old Palace School, awarded Independent School of the Year 2005-2006. <a href="profiles/jannine.htm">Latest updates</a>.</p>
+</details>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Jannine at Alleyn’s and Cambridge</span></summary>
+<figure><a href="images/main/alleyns.jpg" title="Open full-size photograph"><img src="images/main/alleyns.jpg" width="567" height="673" alt="Jannine at Alleyns" loading="lazy"></a></figure>
+<p>Jannine at Alleyn's Junior School, Dulwich (2000/2001): Form 5W, with Anna Putt, Augustus Lonsdale, teacher Miss W. Tyler, Alexander Ooi, and Angeli Jeyarajah. Miss Tyler left in January 2002 for Dean Close Preparatory School. Headmistress Mrs. Bridget Weir and Headmaster Dr. Colin Niven led during this time. Jannine completed her junior education in July 2002. <a href="profiles/jannine.htm">Read her Cambridge journey</a>.</p>
+<figure><a href="images/profiles/grad_jvn.jpg" title="Open full-size photograph"><img src="images/profiles/grad_jvn.jpg" width="560" height="446" alt="Jannine&#x27;s graduation" loading="lazy"></a><figcaption>Graduated from St. John's College, Cambridge, 28th June 2012.</figcaption></figure>
+</details>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Paul’s baptism by immersion</span></summary>
+<p>A unique moment for our son Paul Nicholas. Watch the video to see why immersion was mandatory, bringing an unexplainable impartation.</p>
+<div class="video-frame">
+<a class="video-facade" href="https://www.youtube.com/watch?v=IzDTSsX25kE" data-embed-src="https://www.youtube.com/embed/IzDTSsX25kE" data-title="Paul's Baptism by Immersion" aria-label="Play: Paul's Baptism by Immersion">
           <img src="https://i.ytimg.com/vi/IzDTSsX25kE/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
-          
-        
-        </a>
-          <noscript><a href="https://www.youtube.com/watch?v=IzDTSsX25kE">Watch on YouTube</a></noscript>
-      </div>
-      <p class="video-caption">Paul's Baptism by Immersion — <a href="https://www.youtube.com/watch?v=IzDTSsX25kE">Watch on YouTube</a></p>
-    </div>
-
-<!-- 12. SAIDA'S ARRIVAL -->
-    <div class="wide-col">
-      <div class="section-kicker k-plum">SAIDA'S ARRIVAL IN THE UK</div>
-      <h2>Saida's Arrival in the UK</h2>
-      <p>Click to read about Saida's journey to London.</p>
-      <figure>
-        <img src="images/main/Saida_Heathrow.jpg" alt="Saida landing at Heathrow" loading="lazy">
-      </figure>
-      <p>Saida landed at Heathrow Airport as a shy teenager, met by tough fanatical media photographers who insisted on taking her photo. She felt embarrassed and humiliated, placing both hands on her face. She arrived long before the mass Asian Ugandan exodus began, fleeing from tyrannical President Amin. <a href="profiles/baloo.htm">Read the story of Saida's grandmother, Dadima Avalbai Baloo, a formidable entrepreneur in Kampala around 1910.</a></p>
-      <p>There's no explanation for this unpleasant experience at the airport, other than that the kingdom of darkness might have had a presupposition that she was destined for a powerful visitation with Our Lord Jesus Christ in the UK. Although covered under the British Nationality Act as a Ugandan Protectorate, she was entitled to full British citizenship, securing her place at a top Grammar School.</p>
-    </div>
-
-    </div>
-
-    <div class="two-col">
-
-<!-- 13. SAIDA'S EVANGELISM -->
-    <div class="wide-col">
-      <div class="section-kicker k-sage">SAIDA'S EVANGELISM AT ST. MARK'S</div>
-      <h2 id="saidas-evangelism">Saida's Evangelism at St. Mark's</h2>
-      <p>Saida worked as the assistant Evangelist at St. Marks.</p>
-      <p>She worked alongside David John Lamb and Joyce Lamb.</p>
-      <p>Saida lived by faith for her daily needs.</p>
-      <p id="tent-making">On our wedding day, Rev. Nicholas Rivett-Carnac publicly proclaimed Saida as the very first 'tent-making' evangelist from St. Mark's, Kennington.</p>
-      <p id="early-connections">The following friendships shaped and boosted our early Christian life. Alan Meyer, the late Pippa Meyer, Danny John Mc'Gill, Gerry Kearney {originally from Ireland}, Steve Burton, Jonathan Gwilt and Joseph Niles (originally hailing from Brickfields Kuala Lumpur).</p>
-      <p>It was in his prestigious home in Brickfields that my visionary grandfather B P Nicholas conceived the idea of forming one the first original Malaysian Banks, The Oriental Bank of Malaya Ltd.</p>
-      <p>The other individual who helped us spiritually was Anthea Dimitri - Fotiou. We were also acquainted with her late husband Marco Dimitri, who was a very good friend of mine. They had a daughter named Rebecca.</p>
-      <p>Saida's foundation was etched out after leaving home, when she joined a Christian Community located at Crewdson Road, Oval, London SW9.</p>
-      <p>She stayed with a group of believers commencing May 1977. It was led by Spencer and Helen Scrutton who now reside in Australia. Others in the Community included Reverend Dr. Robert Ward.</p>
-      <p>- Click to explore Saida's sacrifice and omission from history.</p>
-      <figure>
-        <img src="images/main/DavidLamb24.jpeg" alt="David Lamb, Saida, Joyce Lamb" loading="lazy">
-      </figure>
-      <p>Saida evangelized with David and Joyce Lamb at St. Mark's Church, Kennington, yet her name was totally omitted from a book referencing the church. The photo above shows Saida standing alongside David Lamb and Joyce Lamb at the back. This photo was taken on a holiday in Switzerland.</p>
-      <p>She sacrificed her nursing career, qualifying as a Registered Nurse from King's College Hospital (October 1977) and as a Registered Sick Children's Nurse at Great Ormond Street (July 1980).</p>
-      <p>She worked at Belgrave Children's Hospital until April 1981, surrendering her career in May 1981 for full-time evangelism. The Nursing Administration offered her a Ward Sister's post, which she declined.</p>
-      <p>Saida's earliest foundation was etched out after leaving home, when she joined a Christian Community located at Crewdson Road, Oval, London SW9.</p>
-      <p>Saida originally stayed with a group of believers commencing May 1977. It was led by Spencer and Helen Scrutton. They arrived at St. Marks after being involved with a thriving Christian Community in Indonesia.</p>
-      <p>Among others who stayed in the Community House included Russell Ewens, Nick Jewitt, Maxine Bartlett and Reverend Dr. Robert Ward now residing in Newcastle.</p>
-      <p>Dr. Robert Ward led a very active Church, St. Lukes Newcastle. He is married to Reverend Alice Ward.</p>
-      <p>It was at this Community House at Crewdson Road that the friendship between us started on Saturday 7th November 1981. It was through a party organised by the leaders.</p>
-      <p>The conversation between us started well but tension arose when we realised that Saida was an on fire Evangelical Christian and Anton was a true blue, truly grounded Orthodox Roman Catholic.</p>
-      <figure>
-        <img src="images/main/saida_nurse.jpg" alt="Saida as a nurse" loading="lazy">
-      </figure>
-      <p>Saida spent weekends with David and Joyce in Balham, praying, fasting, and holidaying together, including a 1982 trip to Villars-sur-Ollon, Switzerland, hosted by Anne Liddell-Grainger.</p>
-      <p>This is the video that Anton proclaimed to the world on how Our Dear Lord instructed Anton &amp; Saida to fly to Malaysia, where God the Holy Spirit would guide them to find a life partner for their son Paul.</p>
-      <div class="video-frame">
-        <a class="video-facade" href="https://www.youtube.com/watch?v=qXFgl9FzJPs" data-embed-src="https://www.youtube.com/embed/qXFgl9FzJPs" data-title="Malaysia Mission video" aria-label="Play: Malaysia Mission video">
+</a>
+</div>
+<p class="video-caption">Paul's Baptism by Immersion — <a href="https://www.youtube.com/watch?v=IzDTSsX25kE">Watch on YouTube</a></p>
+</details>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Praying for Paul in Malaysia</span></summary>
+<p>This is the video that Anton proclaimed to the world on how Our Dear Lord instructed Anton &amp; Saida to fly to Malaysia, where God the Holy Spirit would guide them to find a life partner for their son Paul.</p>
+<div class="video-frame">
+<a class="video-facade" href="https://www.youtube.com/watch?v=qXFgl9FzJPs" data-embed-src="https://www.youtube.com/embed/qXFgl9FzJPs" data-title="Malaysia Mission video" aria-label="Play: Malaysia Mission video">
           <img src="https://i.ytimg.com/vi/qXFgl9FzJPs/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
-          
-        
-        </a>
-          <noscript><a href="https://www.youtube.com/watch?v=qXFgl9FzJPs">Watch on YouTube</a></noscript>
-      </div>
-      <p class="video-caption">Malaysia Mission video — <a href="https://www.youtube.com/watch?v=qXFgl9FzJPs">Watch on YouTube</a></p>
-    </div>
-
-<!-- 14. SAIDA'S COMPLEX TRAUMA -->
-    <div class="wide-col">
-      <div class="section-kicker k-slate">SAIDA'S COMPLEX TRAUMA</div>
-      <h2>Saida's Complex Trauma</h2>
-      <p>Click to understand her challenges and deliverance.</p>
-      <figure>
-        <img src="images/daily/mumbday.jpg" alt="Saida's birthday" loading="lazy">
-      </figure>
-      <p>At a top North London Grammar School, Saida, the only Asian girl, faced rejection from Caucasian boys during exams, sitting next to her reluctantly. This, compounded by her father's death at 16 months and a solo flight from Uganda at 13, left deep wounds. Her agonizing experiences were never ministered to adequately, with prophetic words often superficial. <a href="book/chapter1.htm">Read her deliverance story</a>.</p>
-      <p><a href="daily/s4/day38.htm">Saida celebrating a very special birthday</a>. She became a committed Christian at 16 on Easter Sunday, the only family member to do so, lacking familial spiritual guidance. Now, she's confident in Christ Jesus' presence.</p>
-    </div>
-
-    </div>
-
-
-    <!-- 15. CLOSING -->
-    <section class="closing-section">
-      <div class="section-kicker k-red">PROPHETIC WORD FOR 2024</div>
-      <h2>Prophetic Word for 2024</h2>
-      <p>Both physical &amp; spiritual kingdom wars will rage, intensifying attacks on Christian marriages. Saida's past associations impaired her walk with Jesus (Romans 1:25, Luke 14:11). We proclaim freedom from these, moving into 'Goshen territory' with prayer and scripture. The 2024 Prophetic Word urges us to move speedily into a safe spiritual arena. I commenced my daily night vigil on 9th August 2021, feeling comforted by His Presence every night.</p>
-      <p>We soundproofed the Chapel to proclaim names of those who hindered Saida, rocketing prayers to Heaven's Court Room (Psalm 55:12-13).</p>
-
-      <h3>Prayer Vigil</h3>
-      <p>On 18th Sept 2010, 80,000 sang "Lead Kindly Light" at Hyde Park. Over 181,000 viewers have experienced its comfort.</p>
-      <div class="video-frame">
-        <a class="video-facade" href="https://www.youtube.com/watch?v=3j2hBSgZMrw" data-embed-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-title="Hyde Park Prayer Vigil, Lead Kindly Light" aria-label="Play: Hyde Park Prayer Vigil, Lead Kindly Light">
+</a>
+</div>
+<p class="video-caption">Malaysia Mission video — <a href="https://www.youtube.com/watch?v=qXFgl9FzJPs">Watch on YouTube</a></p>
+</details>
+</section>
+<section class="body-section" id="valerie"><h2>Valerie Meilton</h2>
+<p><em>On 16th January 1999, at Valerie's house in Claygate, Surrey, her mother's final words were, "Please take care of my only daughter," before passing three days later. We've since adopted her into our family.</em></p>
+<figure><a href="images/main/VAL.gif" title="Open full-size photograph"><img src="images/main/VAL.gif" width="132" height="266" alt="Valerie Meilton" loading="lazy"></a></figure>
+<p>Valerie Meilton, Chief Dietitian at Guy's Hospital, joined Anton's prayer ministry in 1987. After a revelation, she resigned her secure post, trusting God. Anton's prayer foundation delivered her from depression, leading to a successful private practice. In 2001, we gifted her a two-week trip to Malaysia, staying in a four-star hotel in Penang, thanks to a Christian businessman's generosity. <a href="profiles/dietitian.htm">More on dietetic consultations</a>.</p>
+</section>
+<section class="body-section" id="prayer"><h2>Prayer for the United Kingdom</h2>
+<div class="video-frame">
+<a class="video-facade" href="https://www.youtube.com/watch?v=ldv_5BB01Ko" data-embed-src="https://www.youtube.com/embed/ldv_5BB01Ko" data-title="One powerful weapon left to save the United Kingdom" aria-label="Play: One powerful weapon left to save the United Kingdom">
+              <img src="https://i.ytimg.com/vi/ldv_5BB01Ko/hqdefault.jpg" alt="" loading="lazy">
+              <span class="video-play" aria-hidden="true"></span>
+</a>
+</div>
+<div class="prayer-declaration">
+<p>One powerful weapon left to save United Kingdom from total destruction.</p>
+<p>Power Prayer Breakthrough. We are winning.</p>
+<p>Anointed prayer protects UK. We are praying aggressively to combat all demonic forces.</p>
+<p>We will gain ascendency. We will get the Victory.</p>
+</div>
+<p class="video-caption"><a href="https://www.youtube.com/watch?v=ldv_5BB01Ko">Watch on YouTube</a></p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Anton’s message about Charlie Kirk</span></summary>
+<div class="video-frame">
+<a class="video-facade" href="https://www.youtube.com/watch?v=JyxWqLmmh8A&amp;t=63s" data-embed-src="https://www.youtube.com/embed/JyxWqLmmh8A?start=63" data-title="Anton Nicholas mentions the late Charlie Kirk — prophetic word" aria-label="Play: Anton Nicholas mentions the late Charlie Kirk — prophetic word">
+              <img src="https://i.ytimg.com/vi/JyxWqLmmh8A/hqdefault.jpg" alt="" loading="lazy">
+              <span class="video-play" aria-hidden="true"></span>
+</a>
+</div>
+<p><strong>Breaking News:</strong> Anton Nicholas mentions the late Charlie Kirk in this video, someone Anton followed closely. His passing precipitated a prophetic word within this message.</p>
+<p>Charlie Kirk's memorial service will be held at State Farm Stadium in Arizona, a venue with a 63,000-person capacity.</p>
+<p>Arizona is also home to the Turning Point USA headquarters, as well as where Kirk lived with his wife, Erika, and their two children.</p>
+<p class="video-caption"><a href="https://www.youtube.com/watch?v=JyxWqLmmh8A&amp;t=63s">Watch on YouTube</a></p>
+</details>
+</section>
+<section class="body-section" id="vigil"><h2>Prayer Vigil and Earlier Messages</h2>
+<p>On 18th Sept 2010, 80,000 sang "Lead Kindly Light" at Hyde Park. Over 181,000 viewers have experienced its comfort.</p>
+<div class="video-frame">
+<a class="video-facade" href="https://www.youtube.com/watch?v=3j2hBSgZMrw" data-embed-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-title="Hyde Park Prayer Vigil, Lead Kindly Light" aria-label="Play: Hyde Park Prayer Vigil, Lead Kindly Light">
           <img src="https://i.ytimg.com/vi/3j2hBSgZMrw/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
-          
-        
-        </a>
-          <noscript><a href="https://www.youtube.com/watch?v=3j2hBSgZMrw">Watch on YouTube</a></noscript>
-      </div>
-      <p class="video-caption">Hyde Park Prayer Vigil, "Lead Kindly Light" — <a href="https://www.youtube.com/watch?v=3j2hBSgZMrw">Watch on YouTube</a></p>
-
-      <h3>Protection of the Lord</h3>
-      <p>We pray Psalm 91 and Ephesians 6:10-20 daily, trusting Joel 2:24-26 for restoration as Saida resumes nursing in paediatric and neonatal care. Job opportunities are opening up, fulfilling her years of experience.</p>
-
-      <h3>Global Context</h3>
-      <p>12th October 2023: Amir Tsarfati reports Israelis of all walks asking for prayers amid war. Lance Wallnau echoes this, with family in Israel pleading for prayer. Yoel Ben David of Jews for Jesus notes Russian Jews requesting Bibles during this Middle East conflict.</p>
-    </section>
+</a>
+</div>
+<p class="video-caption">Hyde Park Prayer Vigil, "Lead Kindly Light" — <a href="https://www.youtube.com/watch?v=3j2hBSgZMrw">Watch on YouTube</a></p>
+<details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Prophetic Word for 2024</span></summary>
+<p>Prophetic Word 2024: Prayerfully prepare. Distressing, intense 'shaking' has commenced and is progressing speedily. I have heard His Word and responded spontaneously. Read about <a href="#chapel">our Prayer Chapel</a>, built with miraculous provision.</p>
+<p>Updated 24th April 2024. Pray specifically for London, UK, where dark forces gather malignantly at a tremendous rate. My heart is burdened to pray aggressively to scale down the soon-coming shaking on London. The Household Cavalry horses incident on 24th April 2024 is a precursor to this forthcoming shaking.</p>
+<p>Both physical &amp; spiritual kingdom wars will rage, intensifying attacks on Christian marriages. Saida's past associations impaired her walk with Jesus (Romans 1:25, Luke 14:11). We proclaim freedom from these, moving into 'Goshen territory' with prayer and scripture. The 2024 Prophetic Word urges us to move speedily into a safe spiritual arena. I commenced my daily night vigil on 9th August 2021, feeling comforted by His Presence every night.</p>
+<p>We soundproofed the Chapel to proclaim names of those who hindered Saida, rocketing prayers to Heaven's Court Room (Psalm 55:12-13).</p>
+<h3>Protection of the Lord</h3>
+<p>We pray Psalm 91 and Ephesians 6:10-20 daily, trusting Joel 2:24-26 for restoration as Saida resumes nursing in paediatric and neonatal care. Job opportunities are opening up, fulfilling her years of experience.</p>
+<h3>Global Context</h3>
+<p>12th October 2023: Amir Tsarfati reports Israelis of all walks asking for prayers amid war. Lance Wallnau echoes this, with family in Israel pleading for prayer. Yoel Ben David of Jews for Jesus notes Russian Jews requesting Bibles during this Middle East conflict.</p>
+</details>
+</section>
     </article>
   </main>
   <!-- WORLD-INVITE:START -->
@@ -810,6 +735,31 @@
         link.replaceWith(iframe);
       });
     });
+  </script>
+  <script>
+    (() => {
+      const button = document.querySelector('.reading-all');
+      const sections = [...document.querySelectorAll('.body-section details')];
+      const allOpen = () => sections.every(section => section.open);
+      function update() {
+        button.textContent = allOpen() ? 'Collapse all ↑' : 'Read the full page ↓';
+      }
+      button.hidden = false;
+      sections.forEach(section => section.addEventListener('toggle', update));
+      button.addEventListener('click', () => {
+        const expand = !allOpen();
+        sections.forEach(section => { section.open = expand; });
+        update();
+      });
+      let closed = [];
+      window.addEventListener('beforeprint', () => {
+        closed = sections.filter(section => !section.open);
+        closed.forEach(section => { section.open = true; });
+      });
+      window.addEventListener('afterprint', () => {
+        closed.forEach(section => { section.open = false; });
+      });
+    })();
   </script>
 </body>
 </html>
