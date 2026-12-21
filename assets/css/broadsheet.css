@@ -453,6 +453,20 @@ footer a { color: var(--gilt); }
 }
   
 
+/* Faith & Prayer guide entries */
+article.reading a.guide-entry { display: flex; gap: 1.1rem; align-items: center; margin: 0.5rem 0 1rem; color: var(--ink); text-decoration: none; border: 0; padding: 0.6rem; background: var(--paper-raised); border-left: 4px solid var(--accent); }
+a.guide-entry img { width: 11rem; aspect-ratio: 16 / 9; object-fit: cover; flex: none; }
+a.guide-entry.no-image { padding: 0.8rem 1rem; }
+.guide-title { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.12rem; line-height: 1.3; }
+a.guide-entry:hover .guide-title { color: var(--accent); }
+.guide-line { display: block; color: var(--ink-soft); font-style: italic; margin-top: 0.2rem; }
+.guide-meta { display: block; color: var(--accent); font-variant: small-caps; letter-spacing: 0.04em; font-size: 0.9rem; margin-top: 0.2rem; }
+@media (max-width: 560px) {
+  article.reading a.guide-entry { flex-direction: column; align-items: stretch; }
+  a.guide-entry img { width: 100%; }
+}
+  
+
 /* Legacy <font> tags inside older readings: keep Anton's emphasis, but bring the
    old sizes and colours into the broadsheet scale and the reading's accent. */
 article.reading font { font-family: inherit; font-size: inherit !important; }
