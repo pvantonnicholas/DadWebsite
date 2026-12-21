@@ -5,116 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anton Nicholas — The Lord is My Shepherd · Est. 1 August 2002</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/broadsheet.css">
   <style>
-    :root {
-      /* Canvas — one warm parchment family */
-      --paper: #f7f3ea;
-      --paper-raised: #efe8db;
-      --paper-inset: #e8e0d2;
-      --ink: #2a241c;
-      --ink-soft: #4d4539;
-      --muted: #7a7164;
-      --rule: #d5cbb8;
-      --rule-strong: #bfb39e;
+    body.page-home .wrap,
+    body.page-home .container { max-width: 1140px; margin: 0 auto; padding: 0 1rem; }
 
-      /* Accents — muted, all harmonised with the parchment hue */
-      --terracotta: #9a4e3c;
-      --gold: #8a7342;
-      --sage: #5f6f56;
-      --slate: #516878;
-      --plum: #6f5a62;
+    body.page-home main h1,
+    body.page-home main h2,
+    body.page-home main h3,
+    body.page-home main p,
+    body.page-home main figure,
+    body.page-home main ul { margin: 0; padding: 0; }
+    body.page-home main ul { list-style: none; }
 
-      /* Depth — for the season band only */
-      --depth: #3d352c;
-      --depth-gold: #bfa06a;
-    }
-
-    html { font-size: 22px; }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 1rem; }
-
-    /* ============ MASTHEAD ============ */
-    .masthead {
-      text-align: center;
-      padding: 1rem 0 0;
-      border-bottom: 4px solid var(--terracotta);
-      background: var(--paper);
-    }
-
-    .dateline {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-variant: small-caps;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-      padding: 0 0.25rem;
-    }
-
-    .nameplate-rules {
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      padding: 0.3rem 0;
-    }
-
-    
-    .nameplate-link { color: inherit; text-decoration: none; display: block; }
-    .nameplate-link:hover .nameplate { color: var(--terracotta); }
-    .nameplate {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3.8rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      line-height: 1;
-      color: var(--ink);
-    }
-
-    .nameplate .amp { color: var(--terracotta); }
-
-    .motto {
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--gold);
-      font-weight: 500;
-      margin: 0.35rem 0 0.1rem;
-    }
-
-    .section-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      font-size: 0.95rem;
-      background: var(--paper);
-      font-variant: small-caps;
-      letter-spacing: 0.06em;
-      margin-top: 0.45rem;
-      padding: 0.4rem 0 0.55rem;
-      border-top: 1px solid var(--rule);
-    }
-
-    .section-nav a { color: var(--ink-soft); text-decoration: none; padding: 0 0.7rem; font-weight: 600; }
-    .section-nav a:hover { color: var(--terracotta); }
-    .section-nav span { color: var(--rule); user-select: none; }
-
-    /* ============ WORD FOR THE SEASON ============ */
     .season-band {
       background: var(--depth);
       border-top: 1px solid var(--depth-gold);
       border-bottom: 1px solid var(--depth-gold);
       padding: 0.85rem 0;
     }
-
     .season-band p {
       text-align: center;
       font-size: 1.25rem;
@@ -122,7 +31,6 @@
       margin: 0;
       color: #ebe4d8;
     }
-
     .season-kicker {
       font-family: 'Playfair Display', Georgia, serif;
       font-variant: normal;
@@ -132,74 +40,34 @@
       font-weight: 900;
       text-transform: uppercase;
     }
-
-    .season-band em {
-      font-style: italic;
-      color: #ebe4d8;
-    }
-
+    .season-band em { font-style: italic; color: #ebe4d8; }
     .season-band a {
       color: var(--depth-gold);
       text-decoration: none;
       font-weight: 700;
       border-bottom: 1px solid rgba(191, 160, 106, 0.55);
     }
-
     .season-band a:hover { color: #f5efe4; border-bottom-color: #f5efe4; }
 
-    /* ============ LAYOUT ROWS ============ */
     .top-grid {
       display: grid;
       grid-template-columns: 2fr 1fr;
       gap: 1.4rem;
       margin: 1.2rem 0;
     }
-
-    .three-col {
+    .three-col, .two-col {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 0;
       margin-bottom: 1.2rem;
       border-top: 1px solid var(--rule-strong);
       background: var(--paper-raised);
       padding: 0.2rem 0 0;
     }
+    .three-col { grid-template-columns: repeat(3, 1fr); }
+    .two-col { grid-template-columns: 1fr 1fr; }
+    .col, .wide-col { padding: 0.9rem 0.85rem 0.85rem 0.9rem; background: transparent; }
+    .col:not(:last-child), .wide-col:not(:last-child) { border-right: 1px solid var(--rule); }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      margin-bottom: 1.2rem;
-      border-top: 1px solid var(--rule-strong);
-      background: var(--paper-raised);
-      padding: 0.2rem 0 0;
-    }
-
-    .col {
-      padding: 0.9rem 0.85rem 0.85rem 0.9rem;
-      background: transparent;
-    }
-    .col:not(:last-child) { border-right: 1px solid var(--rule); }
-
-    .wide-col {
-      padding: 0.9rem 0.85rem 0.85rem 0.9rem;
-      background: transparent;
-    }
-    .wide-col:not(:last-child) { border-right: 1px solid var(--rule); }
-
-    @media (max-width: 820px) {
-      .top-grid, .three-col, .two-col { grid-template-columns: 1fr; }
-      .col:not(:last-child), .wide-col:not(:last-child) {
-        border-right: none;
-        border-bottom: 1px solid var(--rule);
-        padding-bottom: 1rem;
-        margin-bottom: 0.6rem;
-      }
-      .season-band { padding: 0.75rem 0; }
-      .season-band p { font-size: 1.05rem; }
-    }
-
-    /* ============ TYPE ============ */
     .section-kicker {
       font-size: 0.88rem;
       font-variant: small-caps;
@@ -207,13 +75,11 @@
       margin-bottom: 0.2rem;
       font-weight: 700;
     }
-
-    .k-red    { color: var(--terracotta); }
-    .k-gold   { color: var(--gold); }
-    .k-sage   { color: var(--sage); }
-    .k-slate  { color: var(--slate); }
-    .k-plum   { color: var(--plum); }
-
+    .k-red { color: var(--terracotta); }
+    .k-gold { color: var(--gold); }
+    .k-sage { color: var(--sage); }
+    .k-slate { color: var(--slate); }
+    .k-plum { color: var(--plum); }
     .section-kicker::after {
       content: "";
       display: block;
@@ -223,9 +89,7 @@
       background: currentColor;
       opacity: 0.45;
     }
-
-    h1, h2, h3 { color: var(--ink); }
-
+    body.page-home h1, body.page-home h2, body.page-home h3 { color: var(--ink); }
     .lead h1 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.6rem;
@@ -233,7 +97,6 @@
       line-height: 1.15;
       margin-bottom: 0.45rem;
     }
-
     .col h2, .wide-col h2 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.55rem;
@@ -241,11 +104,8 @@
       line-height: 1.22;
       margin: 0.15rem 0 0.4rem;
     }
-
     .deck { font-size: 1.05rem; margin-bottom: 0.45rem; }
-
     .lead .deck { font-size: 1.1rem; }
-
     .lead .deck::first-letter {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 3.6rem;
@@ -255,7 +115,6 @@
       padding: 0.08em 0.12em 0 0;
       color: var(--terracotta);
     }
-
     .scripture {
       font-style: italic;
       font-size: 1rem;
@@ -266,9 +125,6 @@
       background: transparent;
     }
 
-    /* ============ LINKS & EXPANSION ============ */
-    a { color: var(--terracotta); }
-
     .story-link {
       display: inline-block;
       color: var(--terracotta);
@@ -278,9 +134,7 @@
       border-bottom: 1px solid rgba(154, 78, 60, 0.35);
       margin-top: 0.2rem;
     }
-
     .story-link:hover { border-bottom-color: var(--terracotta); }
-
     .more-toggle {
       display: inline-block;
       background: none;
@@ -294,59 +148,39 @@
       padding: 0;
       margin-top: 0.2rem;
     }
-
     .more-toggle:hover { border-bottom-color: var(--terracotta); }
-
     .more {
       display: none;
       margin-top: 0.45rem;
       padding-top: 0.45rem;
       border-top: 1px dotted var(--rule);
     }
-
     .more.open { display: block; }
     .more p { font-size: 1rem; margin-bottom: 0.5rem; }
 
-    /* ============ RAIL BOXES ============ */
     .rail { border-left: 1px solid var(--rule); padding-left: 1.1rem; }
-
-    @media (max-width: 820px) {
-      .rail { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
-    }
-
     .rail-box {
       padding: 0.9rem 0.85rem;
       margin-bottom: 1rem;
       background: var(--paper-raised);
       border: 1px solid var(--rule);
     }
-
-    .prayer-box {
-      border-left: 3px solid var(--gold);
-    }
-
+    .prayer-box { border-left: 3px solid var(--gold); }
     .prayer-box h3 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.15rem;
       margin-bottom: 0.4rem;
       color: var(--gold);
     }
-
     .prayer-box p { font-size: 1rem; margin-bottom: 0.4rem; }
-
-    .daily-box {
-      border-left: 3px solid var(--terracotta);
-    }
-
+    .daily-box { border-left: 3px solid var(--terracotta); }
     .daily-box h3 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.15rem;
       margin-bottom: 0.4rem;
       color: var(--terracotta);
     }
-
     .daily-box p { font-size: 1rem; margin-bottom: 0.4rem; }
-
     .profiles-box {
       border-left: 3px solid var(--plum);
       padding: 0.9rem 0.85rem;
@@ -356,7 +190,6 @@
       border-right: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
     }
-
     .profiles-box h3 {
       font-size: 0.9rem;
       font-variant: small-caps;
@@ -365,16 +198,13 @@
       font-weight: 700;
       margin-bottom: 0.55rem;
     }
-
     .profile-entry {
       display: flex;
       gap: 0.6rem;
       align-items: flex-start;
       margin-bottom: 0.55rem;
     }
-
     .profile-entry:last-child { margin-bottom: 0; }
-
     .profile-thumb {
       flex-shrink: 0;
       width: 52px;
@@ -384,7 +214,6 @@
       background: var(--paper-inset);
       padding: 4px;
     }
-
     .profile-name {
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 700;
@@ -394,9 +223,7 @@
       border-bottom: 1px solid rgba(154, 78, 60, 0.28);
       line-height: 1.2;
     }
-
     .profile-name:hover { color: var(--terracotta); }
-
     .profile-hook {
       display: block;
       font-style: italic;
@@ -405,7 +232,6 @@
       line-height: 1.3;
       margin-top: 0.1rem;
     }
-
     .bulletin {
       font-size: 1rem;
       background: var(--paper-raised);
@@ -413,7 +239,6 @@
       border: 1px solid var(--rule);
       border-left: 3px solid var(--slate);
     }
-
     .bulletin h3 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.12rem;
@@ -423,8 +248,6 @@
       display: inline-block;
       padding-bottom: 0.15rem;
     }
-
-    .bulletin ul { list-style: none; }
     .bulletin li {
       margin-bottom: 0.5rem;
       line-height: 1.4;
@@ -441,43 +264,65 @@
     }
     .bulletin a { color: var(--terracotta); text-decoration: none; border-bottom: 1px solid rgba(154, 78, 60, 0.28); }
 
-    /* ============ PROPHECY LEAD ============ */
+    .about-entry {
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+      margin: 0 0 1rem;
+      padding: 0.55rem 0.65rem;
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+    }
+    .about-entry img {
+      width: 72px;
+      height: 54px;
+      object-fit: cover;
+      border: 1px solid var(--rule);
+      background: var(--paper-inset);
+      padding: 3px;
+    }
+    .about-entry a {
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 0;
+    }
+    .about-entry a:hover { color: var(--terracotta); }
+
+    .latest-under-videos {
+      margin: 0.2rem 0 0;
+      font-size: 1.05rem;
+    }
+
     .prophecy-lead {
       background: var(--paper);
       border-left: 4px solid var(--terracotta);
       padding: 0.85rem 1rem 0.85rem 0.9rem;
     }
-
     .prophecy-block {
       margin: 1rem 0;
       padding: 0.85rem 0.9rem;
       background: var(--paper-raised);
       border: 1px solid var(--rule);
     }
-
-    .prophecy-block.marriage {
-      border-left: 3px solid var(--gold);
-    }
-
-    .prophecy-block.breaking {
-      border-left: 3px solid var(--slate);
-    }
-
+    .prophecy-block.marriage { border-left: 3px solid var(--gold); }
+    .prophecy-block.breaking { border-left: 3px solid var(--slate); }
     .prophecy-block h3 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.35rem;
       color: var(--ink-soft);
       margin-bottom: 0.45rem;
     }
-
     .prophecy-block.marriage h3 { color: var(--gold); }
     .prophecy-block.breaking h3 { color: var(--slate); }
-
     .prophecy-block p { font-size: 1rem; margin-bottom: 0.5rem; }
-
     .prophecy-lead .video-frame { margin-top: 0.5rem; }
 
-    /* ============ LATEST VIDEOS BAND ============ */
     .videos-band {
       background: var(--paper-raised);
       border-top: 3px solid var(--terracotta);
@@ -485,22 +330,13 @@
       padding: 1.1rem 0 1rem;
       margin: 0 0 1.2rem;
     }
-
-    .videos-band .section-kicker {
-      font-size: 0.95rem;
-    }
-
+    .videos-band .section-kicker { font-size: 0.95rem; }
     .video-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.4rem;
       margin: 0.6rem 0 1rem;
     }
-
-    @media (max-width: 820px) {
-      .video-grid { grid-template-columns: 1fr; }
-    }
-
     .video-frame {
       position: relative;
       width: 100%;
@@ -509,7 +345,6 @@
       background: #000;
       margin-bottom: 0.35rem;
     }
-
     .video-frame iframe {
       position: absolute;
       inset: 0;
@@ -517,8 +352,7 @@
       height: 100%;
       border: 0;
     }
-
-    .video-facade {
+    .video-frame .video-facade {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -527,17 +361,16 @@
       border: 0;
       cursor: pointer;
       background: #000;
+      aspect-ratio: auto;
+      display: block;
     }
-
     a.video-facade { text-decoration: none; color: inherit; }
-
-    .video-facade img {
+    .video-frame .video-facade img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-
     .video-play {
       position: absolute;
       left: 50%;
@@ -549,7 +382,6 @@
       background: rgba(154, 78, 60, 0.9);
       pointer-events: none;
     }
-
     .video-play::after {
       content: "";
       position: absolute;
@@ -560,14 +392,12 @@
       border-width: 12px 0 12px 20px;
       border-color: transparent transparent transparent #fff;
     }
-
     .video-caption {
       font-style: italic;
       font-size: 0.95rem;
       color: var(--muted);
       line-height: 1.35;
     }
-
     .prophecy-columns {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -576,15 +406,8 @@
       border-top: 1px solid var(--rule);
       padding-top: 0.85rem;
     }
-
-    @media (max-width: 820px) {
-      .prophecy-columns { grid-template-columns: 1fr; }
-    }
-
     .prophecy-columns p { font-size: 1.06rem; margin-bottom: 0.5rem; }
-
     .video-links { font-size: 1.04rem; margin: 0.5rem 0; }
-    .video-links ul { list-style: none; }
     .video-links li {
       margin-bottom: 0.45rem;
       line-height: 1.4;
@@ -601,18 +424,15 @@
     }
     .video-links a { color: var(--terracotta); text-decoration: none; border-bottom: 1px solid rgba(154, 78, 60, 0.28); }
 
-    /* ============ PHOTOS ============ */
-    figure { margin: 0.55rem 0 0.4rem; }
-
-    figure img {
+    body.page-home figure { margin: 0.55rem 0 0.4rem; }
+    body.page-home figure img {
       display: block;
       width: 100%;
       border: 1px solid var(--rule-strong);
       background: var(--paper-inset);
       padding: 4px;
     }
-
-    figcaption {
+    body.page-home figcaption {
       font-style: italic;
       font-size: 0.92rem;
       color: var(--muted);
@@ -620,7 +440,6 @@
       line-height: 1.3;
     }
 
-    /* ============ ALSO STRIP & FOOTER ============ */
     .also {
       border-top: 1px solid var(--rule-strong);
       padding: 0.85rem 0;
@@ -631,55 +450,42 @@
       gap: 0.4rem 0.9rem;
       align-items: center;
     }
-
     .also span.label { font-variant: small-caps; color: var(--sage); font-weight: 700; margin-right: 0.25rem; }
     .also span.dot { color: var(--rule-strong); }
     .also a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid rgba(154, 78, 60, 0.22); }
     .also a:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
 
-    footer {
-      border-top: 4px solid var(--terracotta);
-      margin-top: 1.6rem;
-      padding: 1rem 0 1.6rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-      text-align: center;
-      background: var(--paper);
-    }
-
-    footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(154, 78, 60, 0.22); }
-    footer a:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
-    .footer-links { margin-top: 0.3rem; }
-
     @media (max-width: 820px) {
-      html { font-size: 19px; }
-      .nameplate { font-size: 2.5rem; }
+      .top-grid, .three-col, .two-col, .video-grid, .prophecy-columns { grid-template-columns: 1fr; }
+      .col:not(:last-child), .wide-col:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 1rem;
+        margin-bottom: 0.6rem;
+      }
+      .season-band { padding: 0.75rem 0; }
+      .season-band p { font-size: 1.05rem; }
+      .rail { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
       .lead h1 { font-size: 2rem; }
-      .dateline { flex-direction: column; gap: 0.15rem; text-align: center; }
     }
+      /* Home quotations already carry their own quotation marks */
+    p.scripture::before { content: none; }
+    p.scripture { padding-left: 0.9rem; }
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
 <meta name="google-site-verification" content="1MqpcpwzJN1CK_X6vYRgJHhcZi01P4ceW4tXXOmlGEU" />
 </head>
-<body>
+<body class="page-home">
 
-  <!-- MASTHEAD -->
-  <div class="masthead">
-    <div class="container">
-      <div class="dateline">
-        <div>Est. 1 August 2002 · Kuala Lumpur · London · Malaysia</div>
-      </div>
-
-      <div class="nameplate-rules">
-        <a href="home.htm" class="nameplate-link" aria-label="Return to home page">
-          <div class="nameplate">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</div>
-        </a>
-      </div>
-
-      <div class="motto">“The Lord is My Shepherd; I shall not want.” — Psalm 23:1</div>
-
+  <!-- SITE-HEADER:START -->
+  <a class="skip" href="#reading">Skip to the reading</a>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="dateline">Est. 1 August 2002 · Kuala Lumpur · London · Malaysia</p>
+      <a class="nameplate" href="home.htm">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</a>
+      <p class="motto">“The Lord is My Shepherd; I shall not want.” — Psalm 23:1</p>
       <nav class="section-nav" aria-label="Sections">
-        <a href="home.htm">Home</a><span>·</span>
+        <a href="home.htm" aria-current="page">Home</a><span>·</span>
         <a href="about.htm">About Us</a><span>·</span>
         <a href="daily/index.htm">Daily Readings</a><span>·</span>
         <a href="faith.htm">Faith &amp; Prayer</a><span>·</span>
@@ -688,7 +494,10 @@
         <a href="update.htm">Letters &amp; Updates</a>
       </nav>
     </div>
-  </div>
+  </header>
+<!-- SITE-HEADER:END -->
+
+  <main id="reading">
 
   <!-- WORD FOR THE SEASON: edit the message below -->
   <div class="season-band">
@@ -723,6 +532,8 @@
           <div class="video-caption">One powerful weapon left to save the United Kingdom from total destruction. Anointed prayer protects the UK. We will get the Victory.</div>
         </div>
       </div>
+
+      <p class="latest-under-videos"><a href="daily/s8/day71.htm" class="story-link">Read the latest reading →</a></p>
 
     </div>
   </div>
@@ -779,6 +590,12 @@
 
       <!-- RIGHT RAIL -->
       <div class="rail">
+        <div class="about-entry">
+          <a href="about.htm">
+            <img src="images/events/antonsaida_pv.jpg" alt="Anton and Saida Nicholas">
+            About Us
+          </a>
+        </div>
         <div class="rail-box daily-box">
           <h3>DAILY READINGS</h3>
           <p>These Daily Readings are timeless. They are construed and formulated from every day living. They are applicable in every year — to get a glimpse of how closely involved God the Father is in our lives.</p>
@@ -847,7 +664,7 @@
             <li>On 31st December 2020 this website received its 1st millionth hit — 1,893,704 hits so far. The millionth hit came from Rwanda.</li>
             <li>There are 26 uploads on the ANTONNICHOLAS channel on YouTube. On 22nd February 2025 the channel had been seen by 258,700 viewers.</li>
             <li>The site was blessed and inaugurated officially on 1 August 2002.</li>
-            <li><a href="update.htm">Read the latest updates →</a></li>
+            <li><a href="update.htm">Letters &amp; Updates →</a></li>
           </ul>
         </div>
       </div>
@@ -877,7 +694,7 @@
           <p>An all consumingly passionate entrepreneur driven by a strategic vision, who single-handedly brought an idea to pass, overcoming obdurate hurdles and colonial prepotency.</p>
           <p>My Dad (Albert Arasaratnam Nicholas) is positioned in the centre of many family photographs. He was one of the Directors and the Manager of Oriental Bank of Malaya Ltd-Klang.</p>
           <p>In 1936 a Colonial Licence was obtained by the visionary B. P. Nicholas under the illustrious title of Bank of Malaya Ltd.</p>
-          <a href="profiles/oriental.htm" class="story-link">Read the full story →</a>
+          <a href="profiles/oriental.htm#visionary-beginnings" class="story-link">The Visionary Beginnings →</a>
         </div>
       </div>
 
@@ -901,7 +718,7 @@
           <p>She did become a Nursing Sister, and completed a course at King's College, University of London. Also attended another course at The City University, London.</p>
           <p class="scripture">“Someone who has stolen, shall repay sevenfold… Once again you will have all the food you want, and you will praise the LORD your God, who does these miracles for you. Never again will my people be disgraced.” — Proverbs 6:31; Joel 2:25–26</p>
           <p>Saida lost her own father when he died at a very young age of 42 years and Saida was only sixteen months old.</p>
-          <a href="book/chapter1.htm" class="story-link">Read the full story →</a>
+          <a href="thefruitofprayer.htm#saidas-evangelism" class="story-link">Saida's Evangelism at St. Mark's →</a>
         </div>
       </div>
 
@@ -922,7 +739,7 @@
           <p>The problem was that Saida had a surplus, an overflow of spiritual mothers, spiritual fathers, counselors, advisors, mentors… If one does not spend hours praying, an individual would not be able to recognize the authentic voice of God.</p>
           <p class="scripture">“…and will give our attention to prayer and the ministry of the word.” — Acts 6:4–5</p>
           <p>Anton also led a well-attended early morning prayer meeting for about two years in the upstairs chambers at St. Marks Church Kennington, London, with an emphasis on united prayer.</p>
-          <a href="book/chapter1.htm" class="story-link">Read the full story →</a>
+          <a href="thefruitofprayer.htm#tent-making" class="story-link">Tent-making at St. Mark's →</a>
         </div>
       </div>
 
@@ -949,7 +766,7 @@
           <p>Dr. Joy Seevaratnam of Penang, Malaysia (who passed away into the Lord's Presence on 7th January 2014) and his wife Elsie prophesied to us as a family in 1985 and every word of the prophecy has come to pass.</p>
           <p>During our last visit to Malaysia, 2009, we stopped to have high tea at the Carcosa Seri Negara Hotel, located near the beautiful Lake Gardens in Kuala Lumpur. We chose to have an English afternoon tea when someone told us that the British Monarch, Queen Elizabeth II and the Prince Consort, Prince Philip, Duke of Edinburgh stayed in this grand hotel.</p>
           <p>We want to acknowledge our Lord's blessings on this website. It was blessed and inaugurated officially on 1 August 2002.</p>
-          <a href="malaysia.htm" class="story-link">Read the full story →</a>
+          <a href="daily/s3/day24.htm" class="story-link">Day 24: The Principle of Sowing and Reaping →</a>
         </div>
       </div>
 
@@ -969,7 +786,7 @@
           <p>It will definitely minister to all those who are facing loneliness, darkness and confusion — and will be an anointed final hymn when we finally depart, smartly dressed and in our coffins to be truly and warmly welcomed by our Beloved Saviour, Our Lord Jesus Christ of Nazareth into the glorious splendour of Heaven.</p>
           <p>On Saturday 18th September 2010 we attended the much needed Prayer Vigil at Hyde Park, London. Between 8 pm and 8.30 pm, darkness had fallen and most of the 80,000 congregants assembled were on their knees, heads bowed in solemn prayer on the grass in Hyde Park. In devotion and reverence this Hymn was sung, “Lead Kindly Light”.</p>
           <p>Visitors from all over the world have seen the video of this hymn. It comforts us to know that over 202,200 viewers of all nationalities have accepted our request to view this video.</p>
-          <a href="thelordismylight.htm" class="story-link">Read the full story →</a>
+          <a href="events/malaysia.htm#hyde-park" class="story-link">Events: Lead Kindly Light · Hyde Park prayer vigil →</a>
         </div>
       </div>
 
@@ -997,7 +814,7 @@
           <p>We also want to acknowledge the assistance of Steven Burton in helping us transport our belongings from Loughborough Road, Brixton to Peckham.</p>
           <p>It was also during this period of time that we took care of Jonathan Gwilt when he stayed in our basement, from August 1990 till February 1991. He was completing his Chartered Accountancy Exams.</p>
           <p><a href="daily/s1/day8.htm">Read a further story</a> regarding what happened during Pippa Meyer's last few hours before she went to be with our Lord.</p>
-          <a href="thefruitofprayer.htm" class="story-link">Read the full story →</a>
+          <a href="thefruitofprayer.htm#early-connections" class="story-link">Early friendships →</a>
         </div>
       </div>
 
@@ -1018,7 +835,7 @@
           <p>Nicholas Rivett-Carnac joined the Scots Guards. He spent 10 years with the regiment, serving as a platoon commander during the fierce fighting in Malaya, when he was mentioned in dispatches. He returned home in time to take part in the Coronation Procession in 1953.</p>
           <p>His father ended his naval career as a Vice-Admiral and was involved in both World Wars, 1 and 2. He commanded the battleship Rodney and was Rear-Admiral in charge of the Normandy Beaches during the Allied invasion of Europe in 1944.</p>
           <p>At the Memorial and Thanksgiving service for Nicholas Rivett-Carnac held at St. Marks Church on 23rd of October 2004 we heard Bishop Peter Walker, a former Principal of Westcott House Theological College Cambridge, saying in his testimonial that the wife of the Rear Admiral told the Bishop that if her husband had just made one mistake, it would have changed the whole direction of the war.</p>
-          <a href="thefruitofprayer.htm" class="story-link">Read the full story →</a>
+          <a href="thefruitofprayer.htm#plaque-dedication" class="story-link">Plaque Dedication →</a>
         </div>
       </div>
 
@@ -1037,10 +854,9 @@
         <div class="more">
           <p>On 31st December 2020 our website received its 1st millionth hit — 1,893,704 hits so far. The millionth hit came from the country of Rwanda, derived from a random google keyword search for 'Selwyn Hughes biography'. <a href="daily/s4/day37.htm">The webpage actually makes an interesting read!</a></p>
           <p>There are 26 uploads on the ANTONNICHOLAS channel on YouTube. On 22nd February 2025 this channel has been seen by 258,700 viewers.</p>
-          <p>In 1936 a Colonial Licence was obtained by the visionary B. P. Nicholas under the illustrious title of Bank of Malaya Ltd.</p>
           <p>To celebrate our 25th wedding anniversary we took our family to the grand Cameron Highlands Resort, 5000 feet above sea level, opposite a spectacular 18 hole golf course, Tanah Rata, Pahang, Darul Makmur, Malaysia.</p>
           <p>Please do view B. P. Nicholas's son Albert's 95th birthday party. Albert Arasaratnam Nicholas was one of the Directors and the Manager of Oriental Bank of Malaya Ltd-Klang. <a href="https://www.youtube.com/watch?v=-Idpl63I3wA">Watch Dad's birthday video</a>.</p>
-          <a href="update.htm" class="story-link">Read the full story →</a>
+          <a href="book/chapter1.htm#section-legacy" class="story-link">The Book · Chapter 1: Website &amp; Legacy →</a>
         </div>
       </div>
 
@@ -1049,7 +865,7 @@
     <!-- BOTTOM STRIP -->
     <div class="also">
       <span class="label">ALSO IN THIS EDITION</span>
-      <a href="tapes.htm">Tapes</a>
+      <a href="tapes.htm">Watch &amp; Listen</a>
       <span class="dot">·</span>
       <a href="thelordismylight.htm">The Lord is My Light</a>
       <span class="dot">·</span>
@@ -1066,18 +882,21 @@
 
   </div>
 
-  <!-- FOOTER -->
+  </main>
+
+  <!-- SITE-FOOTER:START -->
   <footer>
-    <div class="container">
+    <div class="wrap">
       © Anton Nicholas · Blessed and inaugurated 1 August 2002
       <div class="footer-links">
-        <a href="daily/index.htm">Daily Readings</a> ·
+        <a href="home.htm">Home</a> ·
         <a href="thefruitofprayer.htm">The Fruit of Prayer</a> ·
         <a href="https://nicholaslondon.org">Paul Nicholas</a> ·
         <a href="https://twitter.com/AntonNicholas1">@AntonNicholas1</a>
       </div>
     </div>
   </footer>
+<!-- SITE-FOOTER:END -->
 
   <script>
     document.querySelectorAll('.more-toggle').forEach(function (btn) {
