@@ -4,4 +4,4 @@ Disallow: /archive/
 Disallow: /tasks/
 Disallow: /content/
 
-Sitemap: https://antonnicholas.org.uk/sitemap.xml
+Sitemap: https://www.antonnicholas.org.uk/sitemap.xml

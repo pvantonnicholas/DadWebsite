@@ -23,6 +23,7 @@ MARKERS = ("SITE-HEADER", "ARCHIVE-HOOK", "SITE-FOOTER")
 # Pages the script knows by name. daily/s*/day*.htm is added by pattern.
 # A file is edited only when it already contains well-formed markers.
 NAMED = [
+    "index.html",
     "home.htm",
     "about.htm",
     "family.htm",
@@ -56,7 +57,7 @@ NAMED = [
 ] + [f"daily/s{n}/index.htm" for n in range(1, 9)]
 
 NAV = [
-    ("home.htm", "Home"),
+    ("/", "Home"),
     ("about.htm", "About Us"),
     ("daily/index.htm", "Daily Readings"),
     ("faith.htm", "Faith &amp; Prayer"),
@@ -100,6 +101,8 @@ def prefix_for(rel: str) -> str:
 
 
 def is_current(rel: str, href: str) -> bool:
+    if href == "/":
+        return rel in ("index.html", "home.htm", "index.htm")
     if href == "daily/index.htm":
         return rel.startswith("daily/")
     if href.endswith("/index.htm"):
@@ -107,12 +110,18 @@ def is_current(rel: str, href: str) -> bool:
     return rel == href
 
 
+def nav_href(rel: str, href: str) -> str:
+    if href == "/":
+        return "/"
+    return prefix_for(rel) + href
+
+
 def header_html(rel: str) -> str:
     prefix = prefix_for(rel)
     lines = []
     for index, (href, label) in enumerate(NAV):
         current = ' aria-current="page"' if is_current(rel, href) else ""
-        piece = f'<a href="{prefix}{href}"{current}>{label}</a>'
+        piece = f'<a href="{nav_href(rel, href)}"{current}>{label}</a>'
         if index < len(NAV) - 1:
             piece += "<span>·</span>"
         lines.append("        " + piece)
@@ -121,7 +130,7 @@ def header_html(rel: str) -> str:
   <header class="masthead">
     <div class="wrap">
       <p class="dateline">Est. 1 August 2002 · Kuala Lumpur · London · Malaysia</p>
-      <a class="nameplate" href="{prefix}home.htm">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</a>
+      <a class="nameplate" href="/">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</a>
       <p class="motto">“The Lord is My Shepherd; I shall not want.” — Psalm 23:1</p>
       <nav class="section-nav" aria-label="Sections">
 {nav}
@@ -134,7 +143,7 @@ def archive_html(rel: str) -> str:
     prefix = prefix_for(rel)
     return f"""    <section class="archive-hook" aria-labelledby="archive-heading">
       <h2 id="archive-heading">Behind These Readings</h2>
-      <p>View our pictures on the <a href="{prefix}home.htm">home page</a></p>
+      <p>View our pictures on the <a href="/">home page</a></p>
       <p>We need to plant here without any optional caveats the challenging words of A. W. Tozer, "It is doubtful that God can use anyone greatly until He has hurt him deeply".</p>
       <p>So <a href="{prefix}book/chapter1.htm">read</a> what the Nicholas family had to persevere through.</p>
       <div class="hook-item">
@@ -167,7 +176,7 @@ def footer_html(rel: str) -> str:
     <div class="wrap">
       © Anton Nicholas · Blessed and inaugurated 1 August 2002
       <div class="footer-links">
-        <a href="{prefix}home.htm">Home</a> ·
+        <a href="/">Home</a> ·
         <a href="{prefix}thefruitofprayer.htm">The Fruit of Prayer</a> ·
         <a href="https://nicholaslondon.org">Paul Nicholas</a> ·
         <a href="https://twitter.com/AntonNicholas1">@AntonNicholas1</a>

@@ -1,0 +1,24 @@
+# Cloudflare Pages path redirects (evaluated on www and apex hostnames that reach this project).
+# Host canonicalisation (apex → www, HTTP → HTTPS): Cloudflare Redirect Rules — see tasks/cloudflare-seo-deployment.md
+
+# Homepage: index.html is served at /; retire legacy entry points
+/home.htm / 301
+/index.htm / 301
+/index.html / 301
+
+# Legacy profile stub (was a Google Sites redirect)
+/profiles/paul.htm https://nicholaslondon.org 301
+
+# Former meta-refresh stubs — same targets as before
+/trump.htm /testimonies/prophecies/index.htm 301
+/step.htm / 301
+/new.htm / 301
+/anglicanchurches.htm / 301
+/catholicchurches.htm / 301
+/evangelicalchurches.htm / 301
+/lutheranchurches.htm / 301
+/methodistchurches.htm / 301
+/dietitian.htm /profiles/dietitian.htm 301
+/NST.htm /malaysianews.htm 301
+/events/index.htm /testimonies/prophecies/index.htm 301
+/prophecies/index.htm /testimonies/prophecies/index.htm 301

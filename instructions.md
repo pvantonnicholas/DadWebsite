@@ -52,6 +52,6 @@ When Anton asks for a new Daily Reading, do not assume the next number. Check wh
 2. On the previous reading, add `Day N →` as the last link in its reading navigation. Leave that slot empty on the newest reading.
 3. Add Day N to `daily/sX/index.htm`. If this starts a new decade (Day 81, and so on), add the new range tile on `daily/index.htm` as well.
 4. Update the latest-reading link and the list on `daily/index.htm`.
-5. Update the featured latest-reading link on `home.htm`. If the reading is also a seasonal letter, update `update.htm`. If the 404 page names the latest reading, update that link too.
-6. Add the new URL to `sitemap.xml`. Leave `robots.txt` pointing at the sitemap, and leave `archive/`, `tasks/` and `content/` disallowed.
+5. Update the featured latest-reading link on the homepage (`/` served by `index.html`; `home.htm` redirects there). If the reading is also a seasonal letter, update `update.htm`. If the 404 page names the latest reading, update that link too.
+6. Add the new URL to `sitemap.xml` using `https://www.antonnicholas.org.uk/...`. Leave `robots.txt` pointing at that sitemap, and leave `archive/`, `tasks/` and `content/` disallowed. On each public page, set `rel=canonical` and `og:url` to the matching www URL.
 7. Keep `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png` at the site root, and keep those three files linked from the new reading.

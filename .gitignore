@@ -20,3 +20,9 @@ Claude outputs/
 # Local design previews — not for publication
 *-preview.htm
 broadsheet-preview.css
+
+# GSC / analytics CSV exports — keep local only (private backups elsewhere)
+tasks/gsc-export-*.csv
+
+# Around the World builder — handled outside this SEO release
+tasks/build-around-world-preview.py

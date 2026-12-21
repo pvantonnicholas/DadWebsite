@@ -69,3 +69,68 @@ If any button is named slightly differently or you cannot find it, stop and ask 
 - Cloudflare account email: *(fill in)*
 - Printed recovery codes kept: *(fill in — e.g. "in the blue folder in the study")*
 - Safety net: Paul — mail@nicholaslondon.org — remains an administrator on everything and can fix anything remotely.
+
+---
+
+## 8. SEO / www deployment (Paul only — after Git is published)
+
+This site is on **Cloudflare Pages** (static HTML from GitHub `main`, no build step). Preferred URLs in the HTML are **`https://www.antonnicholas.org.uk/...`**. The home page is served at **`/`** (`index.html`); old entry points such as `home.htm` redirect there.
+
+Redirects use **two layers**:
+
+1. **Cloudflare zone (dashboard)** — send apex and HTTP traffic to **https www** in one hop where possible.
+2. **Repo file `_redirects`** — path-only rules (e.g. `home.htm` → `/`, legacy stubs, `profiles/paul.htm` → nicholaslondon.org). Pages does **not** apply host rules inside this file.
+
+### Step A — Publish Git first
+
+Push the SEO commit to `main` and wait for Pages to deploy. Check the live site and a few pages in a browser before changing Cloudflare redirect rules.
+
+### Step B — SSL/TLS (zone)
+
+| Setting | Value |
+| --- | --- |
+| **Always Use HTTPS** | On |
+| **Encryption mode** | Full (strict) if the origin supports it; otherwise Full |
+
+### Step C — Apex → www (Redirect Rules → Single Redirect)
+
+Create **one** rule:
+
+| Field | Value |
+| --- | --- |
+| **Name** | `Apex to www (preserve path and query)` |
+| **When** (custom expression) | `(http.host eq "antonnicholas.org.uk")` |
+| **Type** | Dynamic |
+| **Target URL** | `concat("https://www.antonnicholas.org.uk", http.request.uri.path)` |
+| **Status** | `301` |
+| **Preserve query string** | **On** |
+
+Do **not** add a second rule that rewrites paths when the host is already `www`.
+
+**Alternative:** Bulk Redirects with `subpath_matching` and `preserve_path_suffix` from `https://antonnicholas.org.uk/` → `https://www.antonnicholas.org.uk/` (and the matching `http://` row). Do **not** use `${1}` in bulk list targets.
+
+Both custom domains must stay on the **same** Pages project: `antonnicholas.org.uk` and `www.antonnicholas.org.uk`.
+
+Official docs: [Single Redirects](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/settings/), [Pages `_redirects`](https://developers.cloudflare.com/pages/configuration/redirects/), [Bulk Redirect parameters](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/reference/parameters/).
+
+### Step D — Verify (terminal)
+
+After Step C is enabled, run `curl -sI` on each URL and follow `Location` headers (no loops, query strings preserved where expected):
+
+```bash
+curl -sI 'https://antonnicholas.org.uk/profiles/oriental.htm'
+curl -sI 'https://www.antonnicholas.org.uk/home.htm'
+curl -sI 'https://www.antonnicholas.org.uk/daily/s6/day51.htm?from=gsc'
+curl -sI 'https://www.antonnicholas.org.uk/'
+curl -sI 'https://www.antonnicholas.org.uk/profiles/paul.htm'
+```
+
+Expect: apex URLs land on **www** in one zone hop; `home.htm` on www goes to **`/`** once; `/` returns **200**; `profiles/paul.htm` goes to **nicholaslondon.org**.
+
+### Step E — Google Search Console
+
+Resubmit **`https://www.antonnicholas.org.uk/sitemap.xml`**. Pre-deploy baselines are kept locally (not in Git); use GSC **Compare** on priority URLs after www consolidation.
+
+### Local path redirects only
+
+`python3 -m http.server` does **not** read `_redirects`. To test path rules locally: `npx wrangler@3 pages dev <path-to-AntonWebsite> --port 8788`.
