@@ -5,325 +5,231 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Fruit of Prayer — Anton &amp; Saida Nicholas</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/broadsheet.css">
   <style>
-    :root {
-      --paper: #f7f3ea;
-      --paper-raised: #efe8db;
-      --paper-inset: #e8e0d2;
-      --ink: #2a241c;
-      --ink-soft: #4d4539;
-      --muted: #7a7164;
-      --rule: #d5cbb8;
-      --rule-strong: #bfb39e;
-      --terracotta: #9a4e3c;
-      --gold: #8a7342;
-      --sage: #5f6f56;
-      --slate: #516878;
-      --plum: #6f5a62;
-      --depth: #3d352c;
-      --depth-gold: #bfa06a;
+.container { max-width: 1140px; margin: 0 auto; padding: 0 1rem; 
     }
 
-    html { font-size: 22px; }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 1rem; }
-
-    .masthead {
-      text-align: center;
-      padding: 1rem 0 0;
-      border-bottom: 4px solid var(--terracotta);
-      background: var(--paper);
-    }
-
-    .dateline {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-variant: small-caps;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-      padding: 0 0.25rem;
-    }
-
-    .nameplate-rules {
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      padding: 0.3rem 0;
-    }
-
-    
-    .nameplate-link { color: inherit; text-decoration: none; display: block; }
-    .nameplate-link:hover .nameplate { color: var(--terracotta); }
-    .nameplate {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3.8rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      line-height: 1;
-      color: var(--ink);
-    }
-
-    .nameplate .amp { color: var(--terracotta); }
-
-    .motto {
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--gold);
-      font-weight: 500;
-      margin: 0.35rem 0 0.1rem;
-    }
-
-    .section-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      font-size: 0.95rem;
-      background: var(--paper);
-      font-variant: small-caps;
-      letter-spacing: 0.06em;
-      margin-top: 0.45rem;
-      padding: 0.4rem 0 0.55rem;
-      border-top: 1px solid var(--rule);
-    }
-
-    .section-nav a { color: var(--ink-soft); text-decoration: none; padding: 0 0.7rem; font-weight: 600; }
-    .section-nav a:hover { color: var(--terracotta); }
-    .section-nav a[aria-current="page"] { color: var(--terracotta); }
-    .section-nav span { color: var(--rule); user-select: none; }
-
-    .page-title-band {
-      background: var(--depth);
-      border-bottom: 1px solid var(--depth-gold);
-      padding: 1rem 0;
-      text-align: center;
-    }
-
-    .page-title-band h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.85rem;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      color: var(--depth-gold);
-      text-transform: uppercase;
-    }
-
-    .page-title-band p {
-      font-style: italic;
-      color: #ebe4d8;
-      font-size: 1.05rem;
-      margin-top: 0.35rem;
-    }
-
-    .section-kicker {
-      font-size: 0.88rem;
+    .section-kicker {      font-size: 0.88rem;
       font-variant: small-caps;
       letter-spacing: 0.12em;
       margin-bottom: 0.2rem;
       font-weight: 700;
+    
     }
 
-    .section-kicker::after {
-      content: "";
+    .section-kicker::after {      content: "";
       display: block;
       width: 1.75rem;
       height: 2px;
       margin-top: 0.25rem;
       background: currentColor;
       opacity: 0.45;
+    
     }
 
-    .k-red    { color: var(--terracotta); }
-    .k-gold   { color: var(--gold); }
-    .k-sage   { color: var(--sage); }
-    .k-slate  { color: var(--slate); }
-    .k-plum   { color: var(--plum); }
+    .k-red { color: var(--terracotta); 
+    }
 
-    h1, h2, h3 { color: var(--ink); }
+    .k-gold { color: var(--gold); 
+    }
 
-    .lead-section {
-      margin: 1.2rem 0;
+    .k-sage { color: var(--sage); 
+    }
+
+    .k-slate { color: var(--slate); 
+    }
+
+    .k-plum { color: var(--plum); 
+    }
+
+    h1, h2, h3 { color: var(--ink); 
+    }
+
+    .lead-section {      margin: 1.2rem 0;
       padding: 0.85rem 1rem 0.85rem 0.9rem;
       border-left: 4px solid var(--terracotta);
+    
     }
 
-    .lead-section h2 {
-      font-family: 'Playfair Display', Georgia, serif;
+    .lead-section h2 {      font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.6rem;
       font-weight: 700;
       line-height: 1.15;
       margin-bottom: 0.45rem;
+    
     }
 
-    .lead-section p { margin-bottom: 0.5rem; font-size: 1rem; }
+    .lead-section p { margin-bottom: 0.5rem; font-size: 1rem; 
+    }
 
-    .panel-2024 {
-      background: var(--paper-raised);
+    .panel-2024 {      background: var(--paper-raised);
       border: 1px solid var(--rule);
       border-left: 3px solid var(--slate);
       padding: 0.9rem 1rem;
       margin: 1.2rem 0;
+    
     }
 
-    .panel-2024 p { font-size: 1rem; margin-bottom: 0.5rem; }
+    .panel-2024 p { font-size: 1rem; margin-bottom: 0.5rem; 
+    }
 
-    .breaking-band {
-      background: var(--paper-raised);
+    .breaking-band {      background: var(--paper-raised);
       border-top: 3px solid var(--terracotta);
       border-bottom: 1px solid var(--rule-strong);
       padding: 1.1rem 0;
       margin: 1.2rem 0;
+    
     }
 
-    .video-grid {
-      display: grid;
+    .video-grid {      display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.4rem;
       margin: 0.6rem 0 0.5rem;
+    
     }
 
-    .breaking-text { font-size: 1rem; margin-top: 0.5rem; }
-    .breaking-text p { margin-bottom: 0.5rem; }
+    .breaking-text { font-size: 1rem; margin-top: 0.5rem; 
+    }
 
-    .prayer-declaration {
-      border: 1px solid var(--rule);
+    .breaking-text p { margin-bottom: 0.5rem; 
+    }
+
+    .prayer-declaration {      border: 1px solid var(--rule);
       border-left: 3px solid var(--terracotta);
       padding: 0.85rem 0.9rem;
       margin-top: 0.5rem;
       background: var(--paper);
       font-weight: 600;
+    
     }
 
-    .scripture {
-      font-style: italic;
+    .scripture {      font-style: italic;
       font-size: 1rem;
       border-left: 3px solid var(--gold);
       padding: 0.35rem 0 0.35rem 0.75rem;
       margin: 0.5rem 0;
       color: var(--ink-soft);
+    
     }
 
-    .prayer-panel {
-      border: 1px solid var(--gold);
+    .prayer-panel {      border: 1px solid var(--gold);
       border-left: 3px solid var(--gold);
       padding: 0.85rem 0.9rem;
       margin: 0.75rem 0;
       background: var(--paper-raised);
       font-size: 1rem;
+    
     }
 
-    a { color: var(--terracotta); }
+    a { color: var(--terracotta); 
+    }
 
-    .three-col {
-      display: grid;
+    .three-col {      display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0;
       margin-bottom: 1.2rem;
       border-top: 1px solid var(--rule-strong);
       background: var(--paper-raised);
       padding: 0.2rem 0 0;
+    
     }
 
-    .two-col {
-      display: grid;
+    .two-col {      display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0;
       margin-bottom: 1.2rem;
       border-top: 1px solid var(--rule-strong);
       background: var(--paper-raised);
       padding: 0.2rem 0 0;
+    
     }
 
-    .col {
-      padding: 0.9rem 0.85rem 0.85rem 0.9rem;
+    .col {      padding: 0.9rem 0.85rem 0.85rem 0.9rem;
       background: transparent;
+    
     }
 
-    .col:not(:last-child) { border-right: 1px solid var(--rule); }
+    .col:not(:last-child) { border-right: 1px solid var(--rule); 
+    }
 
-    .wide-col {
-      padding: 0.9rem 0.85rem 0.85rem 0.9rem;
+    .wide-col {      padding: 0.9rem 0.85rem 0.85rem 0.9rem;
       background: transparent;
+    
     }
 
-    .wide-col:not(:last-child) { border-right: 1px solid var(--rule); }
+    .wide-col:not(:last-child) { border-right: 1px solid var(--rule); 
+    }
 
-    .col h2, .wide-col h2 {
-      font-family: 'Playfair Display', Georgia, serif;
+    .col h2, .wide-col h2 {      font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.55rem;
       font-weight: 700;
       line-height: 1.22;
       margin: 0.15rem 0 0.5rem;
+    
     }
 
-    .col h3, .wide-col h3 {
-      font-family: 'Playfair Display', Georgia, serif;
+    .col h3, .wide-col h3 {      font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.2rem;
       font-weight: 700;
       margin: 0.5rem 0 0.4rem;
       color: var(--ink-soft);
+    
     }
 
-    .col p, .wide-col p { margin-bottom: 0.5rem; font-size: 1rem; }
+    .col p, .wide-col p { margin-bottom: 0.5rem; font-size: 1rem; 
+    }
 
-    figure { margin: 0.55rem 0 0.4rem; }
+    figure { margin: 0.55rem 0 0.4rem; 
+    }
 
-    figure img {
-      display: block;
+    figure img {      display: block;
       width: 100%;
       border: 1px solid var(--rule-strong);
       background: var(--paper-inset);
       padding: 4px;
+    
     }
 
-    .figure-row {
-      display: grid;
+    .figure-row {      display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.75rem;
       margin: 0.55rem 0;
+    
     }
 
-    .figure-row figure { margin: 0; }
+    .figure-row figure { margin: 0; 
+    }
 
-    .figure-row.three { grid-template-columns: repeat(3, 1fr); }
+    .figure-row.three { grid-template-columns: repeat(3, 1fr); 
+    }
 
-    figcaption {
-      font-style: italic;
+    figcaption {      font-style: italic;
       font-size: 0.92rem;
       color: var(--muted);
       margin-top: 0.25rem;
       line-height: 1.3;
+    
     }
 
-    .video-frame {
-      position: relative;
+    .video-frame {      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       border: 1px solid var(--rule);
       background: #000;
       margin: 0.55rem 0 0.35rem;
+    
     }
 
-    .video-frame iframe {
-      position: absolute;
+    .video-frame iframe {      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
+    
     }
 
-    .video-facade {
-      position: absolute;
+    .video-facade {      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
@@ -331,17 +237,17 @@
       border: 0;
       cursor: pointer;
       background: #000;
+    
     }
 
-    .video-facade img {
-      display: block;
+    .video-facade img {      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+    
     }
 
-    .video-play {
-      position: absolute;
+    .video-play {      position: absolute;
       left: 50%;
       top: 50%;
       width: 64px;
@@ -350,10 +256,10 @@
       border-radius: 50%;
       background: rgba(154, 78, 60, 0.9);
       pointer-events: none;
+    
     }
 
-    .video-play::after {
-      content: "";
+    .video-play::after {      content: "";
       position: absolute;
       left: 50%;
       top: 50%;
@@ -361,107 +267,93 @@
       border-style: solid;
       border-width: 12px 0 12px 20px;
       border-color: transparent transparent transparent #fff;
+    
     }
 
-    .video-caption {
-      font-style: italic;
+    .video-caption {      font-style: italic;
       font-size: 0.95rem;
       color: var(--muted);
       line-height: 1.35;
       margin-bottom: 0.5rem;
+    
     }
 
-    .closing-section {
-      border-top: 1px solid var(--rule-strong);
+    .closing-section {      border-top: 1px solid var(--rule-strong);
       padding: 1.1rem 0 0.5rem;
       margin-top: 0.5rem;
+    
     }
 
-    .closing-section h2 {
-      font-family: 'Playfair Display', Georgia, serif;
+    .closing-section h2 {      font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.55rem;
       font-weight: 700;
       margin: 0.5rem 0 0.4rem;
+    
     }
 
-    .closing-section h3 {
-      font-family: 'Playfair Display', Georgia, serif;
+    .closing-section h3 {      font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.25rem;
       font-weight: 700;
       margin: 0.75rem 0 0.4rem;
       color: var(--ink-soft);
+    
     }
 
-    .closing-section p { margin-bottom: 0.5rem; font-size: 1rem; }
-
-    footer {
-      border-top: 4px solid var(--terracotta);
-      margin-top: 1.6rem;
-      padding: 1rem 0 1.6rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-      text-align: center;
-      background: var(--paper);
+    .closing-section p { margin-bottom: 0.5rem; font-size: 1rem; 
     }
 
-    footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(154, 78, 60, 0.22); }
-    footer a:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
-    .footer-links { margin-top: 0.3rem; }
-    .footer-counters { margin-top: 0.75rem; }
+    .footer-counters { margin-top: 0.75rem; 
+    }
 
     @media (max-width: 820px) {
-      html { font-size: 19px; }
-      .nameplate { font-size: 2.5rem; }
-      .lead-section h2 { font-size: 2rem; }
-      .dateline { flex-direction: column; gap: 0.15rem; text-align: center; }
-      .three-col, .two-col, .video-grid, .figure-row, .figure-row.three { grid-template-columns: 1fr; }
-      .col:not(:last-child), .wide-col:not(:last-child) {
-        border-right: none;
+.lead-section h2 { font-size: 2rem; 
+    }
+
+    .three-col, .two-col, .video-grid, .figure-row, .figure-row.three { grid-template-columns: 1fr; 
+    }
+
+    .col:not(:last-child), .wide-col:not(:last-child) {        border-right: none;
         border-bottom: 1px solid var(--rule);
         padding-bottom: 1rem;
         margin-bottom: 0.6rem;
-      }
+      
+    }
     }
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
 </head>
-<body>
-
-  <!-- MASTHEAD -->
-  <div class="masthead">
-    <div class="container">
-      <div class="dateline">
-        <div>Est. 1 August 2002 · Malaya · London · Malaysia</div>
-        <div>1,893,704 hits by 31st December 2020</div>
-      </div>
-      <div class="nameplate-rules">
-        <a href="home.htm" class="nameplate-link" aria-label="Return to home page">
-          <div class="nameplate">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</div>
-        </a>
-      </div>
-      <div class="motto">“The Lord is My Shepherd; I shall not want.” — Psalm 23:1</div>
+<body class="range-s5 page-legacy">
+  <!-- SITE-HEADER:START -->
+  <a class="skip" href="#reading">Skip to the reading</a>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="dateline">Est. 1 August 2002 · Kuala Lumpur · London · Malaysia</p>
+      <a class="nameplate" href="home.htm">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</a>
+      <p class="motto">“The Lord is My Shepherd; I shall not want.” — Psalm 23:1</p>
       <nav class="section-nav" aria-label="Sections">
+        <a href="home.htm">Home</a><span>·</span>
+        <a href="about.htm">About Us</a><span>·</span>
         <a href="daily/index.htm">Daily Readings</a><span>·</span>
-        <a href="thefruitofprayer.htm" aria-current="page">Prophecy</a><span>·</span>
-        <a href="profiles/oriental.htm">Family Legacy</a><span>·</span>
-        <a href="book/chapter1.htm">Saida's Journey</a><span>·</span>
-        <a href="malaysia.htm">Malaysia</a><span>·</span>
-        <a href="testimonies/index.htm">Testimonies</a><span>·</span>
-        <a href="update.htm">Updates</a>
+        <a href="faith.htm">Faith &amp; Prayer</a><span>·</span>
+        <a href="family.htm">Family &amp; Heritage</a><span>·</span>
+        <a href="tapes.htm">Watch &amp; Listen</a><span>·</span>
+        <a href="update.htm">Letters &amp; Updates</a>
       </nav>
     </div>
-  </div>
-
-  <div class="page-title-band">
-    <div class="container">
+  </header>
+<!-- SITE-HEADER:END -->
+  <main class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="home.htm">Home</a> ›
+      <a href="faith.htm">Faith &amp; Prayer</a> ›
+      <span aria-current="page">THE FRUIT OF PRAYER</span>
+    </nav>
+    <article class="section-page" id="reading">
+      <p class="kicker">Faith &amp; Prayer</p>
       <h1>THE FRUIT OF PRAYER</h1>
-      <p>Prophetic words, answered prayer, and the story of a family built on a vision.</p>
-    </div>
-  </div>
+      <p class="page-subtitle">Prophetic words, answered prayer, and the story of a family built on a vision.</p>
 
-  <div class="container">
-
-    <!-- LEAD: PROPHETIC WORD 2025/2026 -->
+<!-- LEAD: PROPHETIC WORD 2025/2026 -->
     <section class="lead-section">
       <div class="section-kicker k-red">PROPHETIC WORD 2025 / 2026</div>
       <h2>ENOUGH IS ENOUGH</h2>
@@ -496,11 +388,13 @@
       <div class="video-grid">
         <div>
           <div class="video-frame">
-            <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/JyxWqLmmh8A?start=63" data-video-title="Anton Nicholas mentions the late Charlie Kirk — prophetic word" aria-label="Play: Anton Nicholas mentions the late Charlie Kirk — prophetic word">
+            <a class="video-facade" href="https://www.youtube.com/watch?v=JyxWqLmmh8A&amp;t=63s" data-embed-src="https://www.youtube.com/embed/JyxWqLmmh8A?start=63" data-title="Anton Nicholas mentions the late Charlie Kirk — prophetic word" aria-label="Play: Anton Nicholas mentions the late Charlie Kirk — prophetic word">
               <img src="https://i.ytimg.com/vi/JyxWqLmmh8A/hqdefault.jpg" alt="" loading="lazy">
               <span class="video-play" aria-hidden="true"></span>
-              <noscript><a href="https://www.youtube.com/watch?v=JyxWqLmmh8A&amp;t=63s">Watch on YouTube</a></noscript>
-            </button>
+              
+            
+        </a>
+          <noscript><a href="https://www.youtube.com/watch?v=JyxWqLmmh8A&amp;t=63s">Watch on YouTube</a></noscript>
           </div>
           <div class="breaking-text">
             <p><strong>Breaking News:</strong> Anton Nicholas mentions the late Charlie Kirk in this video, someone Anton followed closely. His passing precipitated a prophetic word within this message.</p>
@@ -511,11 +405,13 @@
         </div>
         <div>
           <div class="video-frame">
-            <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/ldv_5BB01Ko" data-video-title="One powerful weapon left to save the United Kingdom" aria-label="Play: One powerful weapon left to save the United Kingdom">
+            <a class="video-facade" href="https://www.youtube.com/watch?v=ldv_5BB01Ko" data-embed-src="https://www.youtube.com/embed/ldv_5BB01Ko" data-title="One powerful weapon left to save the United Kingdom" aria-label="Play: One powerful weapon left to save the United Kingdom">
               <img src="https://i.ytimg.com/vi/ldv_5BB01Ko/hqdefault.jpg" alt="" loading="lazy">
               <span class="video-play" aria-hidden="true"></span>
-              <noscript><a href="https://www.youtube.com/watch?v=ldv_5BB01Ko">Watch on YouTube</a></noscript>
-            </button>
+              
+            
+        </a>
+          <noscript><a href="https://www.youtube.com/watch?v=ldv_5BB01Ko">Watch on YouTube</a></noscript>
           </div>
           <div class="prayer-declaration">
             <p>One powerful weapon left to save United Kingdom from total destruction.</p>
@@ -604,11 +500,13 @@
         <figcaption>The grand entrance of the Bridal Procession was memorable with the "Bridal Fanfare" trumpet.</figcaption>
       </figure>
       <div class="video-frame">
-        <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/4_klvCmSa5U" data-video-title="Anton and Saida's Wedding Ceremony" aria-label="Play: Anton and Saida's Wedding Ceremony">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=4_klvCmSa5U" data-embed-src="https://www.youtube.com/embed/4_klvCmSa5U" data-title="Anton and Saida's Wedding Ceremony" aria-label="Play: Anton and Saida's Wedding Ceremony">
           <img src="https://i.ytimg.com/vi/4_klvCmSa5U/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
+          
+        
+        </a>
           <noscript><a href="https://www.youtube.com/watch?v=4_klvCmSa5U">Watch on YouTube</a></noscript>
-        </button>
       </div>
       <p class="video-caption">Anton and Saida's Wedding Ceremony — <a href="https://www.youtube.com/watch?v=4_klvCmSa5U">Watch on YouTube</a></p>
       <p>This event on 23rd April 1983 confirmed the vision.</p>
@@ -658,11 +556,13 @@
       </figure>
       <p>Saida at work in a neonatal ward, now modernized. On 1st July 1997, she fainted from intense pain here. <a href="book/chapter1.htm">Capture her deliverance</a>.</p>
       <div class="video-frame">
-        <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/a_4k0kHkSM4" data-video-title="Saida at Work, BBC feature" aria-label="Play: Saida at Work, BBC feature">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=a_4k0kHkSM4" data-embed-src="https://www.youtube.com/embed/a_4k0kHkSM4" data-title="Saida at Work, BBC feature" aria-label="Play: Saida at Work, BBC feature">
           <img src="https://i.ytimg.com/vi/a_4k0kHkSM4/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
+          
+        
+        </a>
           <noscript><a href="https://www.youtube.com/watch?v=a_4k0kHkSM4">Watch on YouTube</a></noscript>
-        </button>
       </div>
       <p class="video-caption">Saida at Work, BBC feature — <a href="https://www.youtube.com/watch?v=a_4k0kHkSM4">Watch on YouTube</a></p>
       <p>Featured on BBC 1 at peak time.</p>
@@ -702,11 +602,13 @@
       <h2>Our Prayer Chapel</h2>
       <p>Click to see our miraculously built chapel.</p>
       <div class="video-frame">
-        <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/AYGVWXs33lE" data-video-title="Our Prayer Chapel" aria-label="Play: Our Prayer Chapel">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=AYGVWXs33lE" data-embed-src="https://www.youtube.com/embed/AYGVWXs33lE" data-title="Our Prayer Chapel" aria-label="Play: Our Prayer Chapel">
           <img src="https://i.ytimg.com/vi/AYGVWXs33lE/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
+          
+        
+        </a>
           <noscript><a href="https://www.youtube.com/watch?v=AYGVWXs33lE">Watch on YouTube</a></noscript>
-        </button>
       </div>
       <p class="video-caption">Our Prayer Chapel — <a href="https://www.youtube.com/watch?v=AYGVWXs33lE">Watch on YouTube</a></p>
       <p>Our Chapel, built miraculously behind our garage, is ready for strategic prayer. Finances came unexpectedly from unaware individuals and organizations.</p>
@@ -738,11 +640,13 @@
       </figure>
       <p>A unique moment for our son Paul Nicholas. Watch the video to see why immersion was mandatory, bringing an unexplainable impartation.</p>
       <div class="video-frame">
-        <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/IzDTSsX25kE" data-video-title="Paul's Baptism by Immersion" aria-label="Play: Paul's Baptism by Immersion">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=IzDTSsX25kE" data-embed-src="https://www.youtube.com/embed/IzDTSsX25kE" data-title="Paul's Baptism by Immersion" aria-label="Play: Paul's Baptism by Immersion">
           <img src="https://i.ytimg.com/vi/IzDTSsX25kE/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
+          
+        
+        </a>
           <noscript><a href="https://www.youtube.com/watch?v=IzDTSsX25kE">Watch on YouTube</a></noscript>
-        </button>
       </div>
       <p class="video-caption">Paul's Baptism by Immersion — <a href="https://www.youtube.com/watch?v=IzDTSsX25kE">Watch on YouTube</a></p>
     </div>
@@ -795,11 +699,13 @@
       <p>Saida spent weekends with David and Joyce in Balham, praying, fasting, and holidaying together, including a 1982 trip to Villars-sur-Ollon, Switzerland, hosted by Anne Liddell-Grainger.</p>
       <p>This is the video that Anton proclaimed to the world on how Our Dear Lord instructed Anton &amp; Saida to fly to Malaysia, where God the Holy Spirit would guide them to find a life partner for their son Paul.</p>
       <div class="video-frame">
-        <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/qXFgl9FzJPs" data-video-title="Malaysia Mission video" aria-label="Play: Malaysia Mission video">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=qXFgl9FzJPs" data-embed-src="https://www.youtube.com/embed/qXFgl9FzJPs" data-title="Malaysia Mission video" aria-label="Play: Malaysia Mission video">
           <img src="https://i.ytimg.com/vi/qXFgl9FzJPs/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
+          
+        
+        </a>
           <noscript><a href="https://www.youtube.com/watch?v=qXFgl9FzJPs">Watch on YouTube</a></noscript>
-        </button>
       </div>
       <p class="video-caption">Malaysia Mission video — <a href="https://www.youtube.com/watch?v=qXFgl9FzJPs">Watch on YouTube</a></p>
     </div>
@@ -829,11 +735,13 @@
       <h3>Prayer Vigil</h3>
       <p>On 18th Sept 2010, 80,000 sang "Lead Kindly Light" at Hyde Park. Over 181,000 viewers have experienced its comfort.</p>
       <div class="video-frame">
-        <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-video-title="Hyde Park Prayer Vigil, Lead Kindly Light" aria-label="Play: Hyde Park Prayer Vigil, Lead Kindly Light">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=3j2hBSgZMrw" data-embed-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-title="Hyde Park Prayer Vigil, Lead Kindly Light" aria-label="Play: Hyde Park Prayer Vigil, Lead Kindly Light">
           <img src="https://i.ytimg.com/vi/3j2hBSgZMrw/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
+          
+        
+        </a>
           <noscript><a href="https://www.youtube.com/watch?v=3j2hBSgZMrw">Watch on YouTube</a></noscript>
-        </button>
       </div>
       <p class="video-caption">Hyde Park Prayer Vigil, "Lead Kindly Light" — <a href="https://www.youtube.com/watch?v=3j2hBSgZMrw">Watch on YouTube</a></p>
 
@@ -843,23 +751,24 @@
       <h3>Global Context</h3>
       <p>12th October 2023: Amir Tsarfati reports Israelis of all walks asking for prayers amid war. Lance Wallnau echoes this, with family in Israel pleading for prayer. Yoel Ben David of Jews for Jesus notes Russian Jews requesting Bibles during this Middle East conflict.</p>
     </section>
-
-  </div>
-
+    </article>
+  </main>
+  <!-- SITE-FOOTER:START -->
   <footer>
-    <div class="container">
+    <div class="wrap">
       © Anton Nicholas · Blessed and inaugurated 1 August 2002
       <div class="footer-links">
-        <a href="daily/index.htm">Daily Readings</a> ·
+        <a href="home.htm">Home</a> ·
         <a href="thefruitofprayer.htm">The Fruit of Prayer</a> ·
         <a href="https://nicholaslondon.org">Paul Nicholas</a> ·
         <a href="https://twitter.com/AntonNicholas1">@AntonNicholas1</a>
       </div>
-      <div class="footer-counters">
-        <a href="https://info.flagcounter.com/oi2W"><img src="https://s09.flagcounter.com/count/oi2W/bg_1D31E0/txt_FAFAFA/border_EB497F/columns_5/maxflags_250/viewers_0/labels_1/pageviews_1/flags_1/" alt="Flag Counter" border="0" loading="lazy"></a>
-      </div>
     </div>
   </footer>
+<!-- SITE-FOOTER:END -->
+  <div class="footer-counters">
+        <a href="https://info.flagcounter.com/oi2W"><img src="https://s09.flagcounter.com/count/oi2W/bg_1D31E0/txt_FAFAFA/border_EB497F/columns_5/maxflags_250/viewers_0/labels_1/pageviews_1/flags_1/" alt="Flag Counter" border="0" loading="lazy"></a>
+      </div>
 
   <script type="text/javascript">
     var sc_project=223118;
@@ -870,17 +779,17 @@
   </noscript>
 
   <script>
-    document.querySelectorAll('.video-facade').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var src = btn.getAttribute('data-video-src');
-        var title = btn.getAttribute('data-video-title');
+    document.querySelectorAll('a.video-facade').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var src = link.getAttribute('data-embed-src');
         var sep = src.indexOf('?') >= 0 ? '&' : '?';
         var iframe = document.createElement('iframe');
         iframe.src = src + sep + 'autoplay=1';
-        iframe.title = title;
-        iframe.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.title = link.getAttribute('data-title') || '';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
         iframe.setAttribute('allowfullscreen', '');
-        btn.parentElement.replaceChildren(iframe);
+        link.replaceWith(iframe);
       });
     });
   </script>
