@@ -46,11 +46,12 @@ The **Daily Readings** and reflective writing are the heart of the site's value.
 
 ## Adding a Daily Reading
 
-When Anton asks for a new Daily Reading, do not assume the next number. Check which day is the latest published one, then do all six of these. Copy `daily/master-modern-template.htm` (it already has the marked header, archive band and footer, and a `range-sX` placeholder). After the new file is in `daily/sN/`, fix its relative paths and run `python3 tasks/sync-chrome.py` so the shared chrome matches that directory. Phrase the following day as whichever number is actually next. Do not hard-code a day number into visitor copy.
+When Anton asks for a new Daily Reading, do not assume the next number. Check which day is the latest published one, then do all seven of these. Copy `daily/master-modern-template.htm` (it already has the marked header, archive band and footer, and a `range-sX` placeholder). After the new file is in `daily/sN/`, fix its relative paths and run `python3 tasks/sync-chrome.py` so the shared chrome matches that directory. Phrase the following day as whichever number is actually next. Do not hard-code a day number into visitor copy.
 
-1. Create `daily/sX/dayN.htm` from `daily/master-modern-template.htm`. Set `body` to `range-s1` … `range-s8` for that decade. Keep the `<!-- SITE-HEADER -->`, `<!-- ARCHIVE-HOOK -->` and `<!-- SITE-FOOTER -->` markers intact. Add the banner at `images/daily/sX/dayN-banner.jpg` (about 300–500 KB, about 1400 pixels wide). Paste Anton's words verbatim.
+1. Create `daily/sX/dayN.htm` from `daily/master-modern-template.htm`. Set `body` to `range-s1` … `range-s8` for that decade. Keep the `<!-- SITE-HEADER -->`, `<!-- ARCHIVE-HOOK -->` and `<!-- SITE-FOOTER -->` markers intact. Add the banner at `images/daily/sX/dayN-banner.jpg` (about 300–500 KB, about 1400 pixels wide). Paste Anton's words verbatim. Set the title to `Day N: Title — Anton & Saida Nicholas`, add a 120–160 character description, the Open Graph tags, and the favicon links (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`).
 2. On the previous reading, add `Day N →` as the last link in its reading navigation. Leave that slot empty on the newest reading.
 3. Add Day N to `daily/sX/index.htm`. If this starts a new decade (Day 81, and so on), add the new range tile on `daily/index.htm` as well.
 4. Update the latest-reading link and the list on `daily/index.htm`.
-5. Update the featured latest-reading link on `home.htm`. If the reading is also a seasonal letter, update `update.htm`.
-6. When `sitemap.xml` exists, add the new URL. It does not exist yet.
+5. Update the featured latest-reading link on `home.htm`. If the reading is also a seasonal letter, update `update.htm`. If the 404 page names the latest reading, update that link too.
+6. Add the new URL to `sitemap.xml`. Leave `robots.txt` pointing at the sitemap, and leave `archive/`, `tasks/` and `content/` disallowed.
+7. Keep `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png` at the site root, and keep those three files linked from the new reading.

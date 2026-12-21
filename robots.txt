@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /archive/
+Disallow: /tasks/
+Disallow: /content/
+
+Sitemap: https://antonnicholas.org.uk/sitemap.xml
