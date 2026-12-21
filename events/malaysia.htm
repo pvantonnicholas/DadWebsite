@@ -5,253 +5,540 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merdeka in Britain · Anton &amp; Saida Nicholas</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/broadsheet.css">
   <style>
-    :root {
-      --paper: #f7f3ea;
-      --paper-raised: #efe8db;
-      --paper-inset: #e8e0d2;
-      --ink: #2a241c;
-      --ink-soft: #4d4539;
-      --muted: #7a7164;
-      --rule: #d5cbb8;
-      --rule-strong: #bfb39e;
-      --terracotta: #9a4e3c;
-      --gold: #8a7342;
-      --sage: #5f6f56;
-      --slate: #516878;
-      --plum: #6f5a62;
-      --depth: #3d352c;
-      --depth-gold: #bfa06a;
+.container { max-width: 1140px; margin: 0 auto; padding: 0 1rem; 
     }
 
-    html { font-size: 22px; }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 1rem; }
-
-    .masthead {
-      text-align: center;
-      padding: 1rem 0 0;
-      border-bottom: 4px solid var(--terracotta);
-      background: var(--paper);
-    }
-
-    .dateline {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-variant: small-caps;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-      padding: 0 0.25rem;
-    }
-
-    .nameplate-rules {
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      padding: 0.3rem 0;
-    }
-
-    .nameplate-link {
-      color: inherit;
-      text-decoration: none;
-      display: block;
-    }
-
-    .nameplate-link:hover .nameplate { color: var(--terracotta); }
-
-    .nameplate {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3.8rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      line-height: 1;
-      color: var(--ink);
-    }
-
-    .nameplate .amp { color: var(--terracotta); }
-
-    .motto {
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--gold);
-      font-weight: 500;
-      margin: 0.35rem 0 0.1rem;
-    }
-
-    .section-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      font-size: 0.95rem;
-      background: var(--paper);
-      font-variant: small-caps;
-      letter-spacing: 0.06em;
-      margin-top: 0.45rem;
-      padding: 0.4rem 0 0.55rem;
-      border-top: 1px solid var(--rule);
-    }
-
-    .section-nav a { color: var(--ink-soft); text-decoration: none; padding: 0 0.7rem; font-weight: 600; }
-    .section-nav a:hover { color: var(--terracotta); }
-    .section-nav a[aria-current="page"] { color: var(--terracotta); }
-    .section-nav span { color: var(--rule); user-select: none; }
-
-    .section-kicker {
-      font-size: 0.88rem;
+    .section-kicker {      font-size: 0.88rem;
       font-variant: small-caps;
       letter-spacing: 0.12em;
       margin-bottom: 0.2rem;
       font-weight: 700;
+    
     }
 
-    .section-kicker::after {
-      content: "";
+    .section-kicker::after {      content: "";
       display: block;
       width: 1.75rem;
       height: 2px;
       margin-top: 0.25rem;
       background: currentColor;
       opacity: 0.45;
+    
     }
 
-    .k-red    { color: var(--terracotta); }
-    .k-gold   { color: var(--gold); }
-    .k-sage   { color: var(--sage); }
-    .k-slate  { color: var(--slate); }
-    .k-plum   { color: var(--plum); }
+    .k-red { color: var(--terracotta); 
+    }
 
-    h1, h2, h3 { color: var(--ink); }
+    .k-gold { color: var(--gold); 
+    }
 
-    .page-intro {
-      margin: 1.2rem 0 0.6rem;
+    .k-sage { color: var(--sage); 
+    }
+
+    .k-slate { color: var(--slate); 
+    }
+
+    .k-plum { color: var(--plum); 
+    }
+
+    h1, h2, h3 { color: var(--ink); 
+    }
+
+    .page-intro {      margin: 1.2rem 0 0.6rem;
       padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--rule-strong);
+    
     }
 
-    .page-intro h1 {
-      font-family: 'Playfair Display', Georgia, serif;
+    .page-intro h1 {      font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.1rem;
       font-weight: 700;
       line-height: 1.2;
       margin: 0.25rem 0 0.5rem;
+    
     }
 
-    .page-intro .standfirst {
-      font-size: 1.05rem;
+    .page-intro .standfirst {      font-size: 1.05rem;
       color: var(--ink-soft);
       max-width: 42rem;
+    
     }
 
-    .record-article {
-      padding: 1.1rem 0;
+    .record-article {      padding: 1.1rem 0;
       border-bottom: 1px solid var(--rule);
       scroll-margin-top: 0.8rem;
+    
     }
 
-    .record-article:first-of-type { border-top: 1px solid var(--rule-strong); }
+    .record-article:first-of-type { border-top: 1px solid var(--rule-strong); 
+    }
 
-    .record-article h2 {
-      font-family: 'Playfair Display', Georgia, serif;
+    .record-article h2 {      font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.55rem;
       font-weight: 700;
       line-height: 1.22;
       margin: 0.15rem 0 0.5rem;
+    
     }
 
-    .record-article p { margin-bottom: 0.5rem; font-size: 1rem; }
+    .record-article p { margin-bottom: 0.5rem; font-size: 1rem; 
+    }
 
-    .dated-label {
-      font-size: 0.78rem;
+    .dated-label {      font-size: 0.78rem;
       font-variant: small-caps;
       letter-spacing: 0.1em;
       color: var(--muted);
       font-weight: 700;
       margin: 0.35rem 0 0.55rem;
+    
     }
 
-    .dated-label time { font-weight: 700; }
+    .dated-label time { font-weight: 700; 
+    }
 
-    .event-panel {
-      border: 1px solid var(--rule-strong);
+    .event-panel {      border: 1px solid var(--rule-strong);
       background: var(--paper-raised);
       padding: 0.85rem 1rem;
       margin: 0.5rem 0;
+    
     }
 
-    .event-panel p { margin-bottom: 0.35rem; }
-    .event-panel p:last-child { margin-bottom: 0; }
+    .event-panel p { margin-bottom: 0.35rem; 
+    }
 
-    .letter-blessing {
-      text-align: center;
+    .event-panel p:last-child { margin-bottom: 0; 
+    }
+
+    .letter-blessing {      text-align: center;
       font-style: italic;
       margin: 0.75rem 0;
+    
     }
 
-    blockquote.scripture {
-      font-style: italic;
+    blockquote.scripture {      font-style: italic;
       font-size: 1rem;
       border-left: 3px solid var(--gold);
       padding: 0.35rem 0 0.35rem 0.75rem;
       margin: 0.5rem 0;
       color: var(--ink-soft);
       background: transparent;
+    
     }
 
-    blockquote.scripture p { margin-bottom: 0.35rem; }
+    blockquote.scripture p { margin-bottom: 0.35rem; 
+    }
 
-    .scripture-attribution {
-      font-variant: small-caps;
+    .scripture-attribution {      font-variant: small-caps;
       letter-spacing: 0.06em;
       font-style: normal;
       font-weight: 700;
       font-size: 0.88rem;
       color: var(--gold);
       margin-bottom: 0.25rem;
+    
     }
 
-    .photo-mount {
-      max-width: 600px;
+    .photo-mount {      max-width: 600px;
       margin: 0.55rem auto 0.4rem;
+    
     }
 
-    .photo-mount img {
-      display: block;
+    .photo-mount img {      display: block;
       width: 100%;
       border: 1px solid var(--rule-strong);
       background: var(--paper-inset);
       padding: 4px;
+    
     }
 
-    figcaption {
-      font-style: italic;
+    figcaption {      font-style: italic;
       font-size: 0.92rem;
       color: var(--muted);
       margin-top: 0.25rem;
       line-height: 1.3;
       text-align: center;
+    
     }
 
-    .video-frame {
-      position: relative;
+    .video-frame {      position: relative;
       width: 60%;
       max-width: 560px;
       aspect-ratio: 16 / 9;
       border: 1px solid var(--rule);
       background: #000;
       margin: 0.6rem 0 0.35rem;
+    
     }
 
+    .video-frame iframe {      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    
+    }
+
+    details.more {      border-left: 3px solid var(--rule-strong);
+      background: var(--paper);
+      padding: 0.2rem 0.95rem;
+      margin: 0.65rem 0;
+    
+    }
+
+    details.more > summary {      cursor: pointer;
+      list-style: none;
+      font-variant: small-caps;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      color: var(--slate);
+      padding: 0.4rem 0;
+    
+    }
+
+    details.more > summary::-webkit-details-marker { display: none; 
+    }
+
+    details.more > summary::after { content: " \25BE"; color: var(--muted); 
+    }
+
+    details.more[open] > summary::after { content: " \25B4"; 
+    }
+
+    details.more[open] > summary {      border-bottom: 1px solid var(--rule);
+      margin-bottom: 0.5rem;
+    
+    }
+
+    .notes-section {      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--rule-strong);
+    
+    }
+
+    .notes-entry {      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+    
+    }
+
+    .notes-entry h2, .notes-entry h3 {      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0.15rem 0 0.5rem;
+    
+    }
+
+    .notes-entry h2 { font-size: 1.45rem; 
+    }
+
+    .notes-entry h3 { font-size: 1.15rem; color: var(--ink-soft); 
+    }
+
+    .notes-entry p { margin-bottom: 0.5rem; 
+    }
+
+    .closing-ack {      text-align: center;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin: 1.2rem 0 0.5rem;
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--rule-strong);
+    
+    }
+
+    .closing-nav {      text-align: center;
+      padding: 1.1rem 0 0.5rem;
+      font-size: 0.95rem;
+      border-top: 1px solid var(--rule-strong);
+      margin-top: 0.5rem;
+    
+    }
+
+    .closing-nav a {      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(154, 78, 60, 0.22);
+    
+    }
+
+    .closing-nav a:hover {      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    
+    }
+
+    .closing-nav .dot { color: var(--rule-strong); margin: 0 0.45rem; 
+    }
+
+    a { color: var(--terracotta); 
+    }
+
+    @media (max-width: 820px) {
+.page-intro h1 { font-size: 1.65rem; 
+    }
+
+    .video-frame { width: 100%; 
+    }
+    }
+
+.hero { background:linear-gradient(120deg,#004c39,#00805d); color:white; 
+    }
+
+    .britain { --accent:var(--sapphire); 
+    }
+
+    .britain .hero { background:linear-gradient(120deg,#08274d,#144b80); 
+    }
+
+    .hero .container { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; padding-block:1.5rem; 
+    }
+
+    .hero h1 { font:900 clamp(1.8rem,4.5vw,2.8rem)/1.12 'Playfair Display',Georgia,serif; color:#fffdf3; margin:.3rem 0 .75rem; 
+    }
+
+    .hero .eyebrow, .place { font:700 .68rem/1.45 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; 
+    }
+
+    .hero .eyebrow { color:#ffdb84; 
+    }
+
+    .hero p { line-height:1.38; 
+    }
+
+    .hero figure { margin:0; 
+    }
+
+    .hero figure img { width:100%; max-height:17rem; object-fit:contain; border:0; background:none; padding:0; filter:drop-shadow(0 5px 8px #0003); 
+    }
+
+    .hero figcaption { color:#fff2ce; text-align:center; 
+    }
+
+    .routes { display:flex; flex-wrap:wrap; justify-content:center; background:var(--saffron); 
+    }
+
+    .routes a { color:#103656; padding:.45rem 1rem; font-weight:bold; text-decoration:none; 
+    }
+
+    .routes a[aria-current], .routes a:hover { background:var(--accent); color:white; 
+    }
+
+    .contents { padding:1rem 0; text-align:center; 
+    }
+
+    .contents ol { display:flex; justify-content:center; flex-wrap:wrap; list-style:none; gap:.15rem 1.15rem; 
+    }
+
+    .contents a { font-size:.91rem; text-decoration:none; color:var(--sapphire); 
+    }
+
+    .malaysia-body a:hover, .contents a:hover { text-decoration:underline; 
+    }
+
+    .malaysia-body a { color:var(--sapphire); text-underline-offset:.13em; 
+    }
+
+    .malaysia-body section { background:#fffefa; padding:clamp(.8rem,3vw,1.6rem); margin-bottom:1.35rem; border-top:0; scroll-margin-top:.5rem; 
+    }
+
+    .malaysia-body section:nth-of-type(even) { --accent:var(--sapphire); background:#f1f6fa; 
+    }
+
+    .britain .malaysia-body section:nth-of-type(even) { --accent:var(--emerald); background:#edf6ef; 
+    }
+
+    .place { color:#815210; margin-bottom:.25rem; 
+    }
+
+    .malaysia-body h2 { font:700 clamp(1.32rem,3.2vw,1.75rem)/1.22 'Playfair Display',Georgia,serif; color:var(--accent); margin:0 0 .8rem; 
+    }
+
+    .malaysia-body h3 { color:var(--accent); margin:.85rem 0 .4rem; 
+    }
+
+    .malaysia-body p, .malaysia-body details { margin-bottom:.65rem; 
+    }
+
+    .malaysia-body p { max-width:43rem; 
+    }
+
+    .malaysia-body .highlight-panel, .malaysia-body blockquote { margin:1rem 0; background:#fff0ce; color:#613b13; padding:.7rem 1rem; border-left:4px solid #dc8e10; font-style:italic; 
+    }
+
+    .malaysia-body blockquote p:last-child { margin:0; 
+    }
+
+    .malaysia-body figure, .hero figure { text-align:center; 
+    }
+
+    .malaysia-body figure { margin:1rem auto; max-width:720px; 
+    }
+
+    .malaysia-body figure a:first-child, .hero figure a { display:block; 
+    }
+
+    .malaysia-body figure img, .malaysia-body .photo-mount img { width:auto; max-width:100%; height:auto; max-height:26rem; margin:auto; background:white; border:1px solid #c9b991; padding:5px; display:block; 
+    }
+
+    .malaysia-body figcaption, .hero figcaption { font-style:italic; line-height:1.35; margin-top:.35rem; font-size:.9rem; 
+    }
+
+    .malaysia-body figcaption { color:#594d3b; 
+    }
+
+    .pair, .spread { display:grid; gap:1rem; align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)); 
+    }
+
+    .spread { grid-template-columns:minmax(0,2fr) minmax(0,3fr); 
+    }
+
+    .pair figure, .spread figure { margin:.5rem auto; min-width:0; 
+    }
+
+    .malaysia-body summary, .expand-all { color:var(--accent); font:700 1rem/1.35 Georgia,serif; padding:.55rem 0; cursor:pointer; 
+    }
+
+    .malaysia-body summary { border-top:1px solid #c8c5b3; 
+    }
+
+    .malaysia-body summary::marker { color:#985407; 
+    }
+
+    .malaysia-body summary:hover, .expand-all:hover { text-decoration:underline; 
+    }
+
+    .expand-all { background:none; border:0; color:#854615; font-size:.86rem; 
+    }
+
+    .malaysia-body .video-frame { margin:.8rem auto .35rem; max-width:620px; width:100%; padding:0; aspect-ratio:16/9; height:auto; 
+    }
+
+    .malaysia-body .video-frame iframe { width:100%; height:100%; border:0; 
+    }
+
+    .malaysia-body .video-caption { text-align:center; 
+    }
+
+    .malaysia-body audio { width:100%; max-width:100%; 
+    }
+
+    .footer-counters img { max-width:100%; height:auto; 
+    }
+
+    @media(max-width:720px) {
+.hero .container, .pair, .spread { grid-template-columns:1fr; gap:.65rem; 
+    }
+
+    .hero .container { text-align:center; padding-block:1rem; 
+    }
+
+    .hero figure img { max-height:12rem; 
+    }
+
+    .routes a { flex:1; padding:.45rem; text-align:center; line-height:1.3; 
+    }
+
+    .contents ol { gap:.15rem .8rem; 
+    }
+    }
+
+    @media print {
+.contents, .routes, .malaysia-body summary { display:none; 
+    }
+    }
+
+    .tour { display:grid; grid-template-columns:auto 1fr; margin-block:.6rem; 
+    }
+
+    .tour dt, .tour dd { padding:.35rem .45rem; border-top:1px solid var(--rule); 
+    }
+
+    .tour dt { color:var(--accent); font-weight:bold; 
+    }
+
+    @media(max-width:540px) {
+.tour { grid-template-columns:1fr; 
+    }
+
+    .tour dd { border:0; padding-top:0; 
+    }
+    }
+
+    .malaysia-body section { --inset:clamp(.8rem,3vw,1.6rem); 
+    }
+
+    .malaysia-body section > .place, .malaysia-body section > h2 {  margin-inline:calc(-1 * var(--inset));
+  padding-inline:var(--inset);
+  background:var(--accent);
+    }
+
+    .malaysia-body section > .place {  margin-top:calc(-1 * var(--inset));
+  margin-bottom:0;
+  padding-top:.72rem;
+  color:#ffda86;
+    }
+
+    .malaysia-body section > h2 {  margin-top:0;
+  padding-block:.16rem .7rem;
+  border-bottom:5px solid var(--saffron);
+  color:#fffdf3;
+    }
+
+    body:not(.britain) .malaysia-body section:nth-of-type(even) { --accent:#005245; background:#eef8f2; 
+    }
+
+    .malaysia-body summary::marker { color:#a55b00; 
+    }
+
+    body.page-legacy {
+      --saffron: var(--gold);
+      --emerald: var(--accent);
+      --sapphire: var(--slate);
+    }
+    .hero { background: linear-gradient(120deg, var(--depth), var(--accent)); color: var(--paper); }
+    .britain .hero { background: linear-gradient(120deg, var(--night), var(--slate)); }
+    .hero h1, .hero p { color: var(--paper); }
+    .hero .eyebrow { color: var(--gilt); }
+    .hero figcaption { color: var(--paper); }
+    .routes { background: var(--paper-raised); border-block: 1px solid var(--rule); }
+    .routes a { color: var(--ink); }
+    .routes a[aria-current], .routes a:hover { background: var(--accent); color: var(--paper); }
+    .malaysia-body section { background: var(--paper-raised); }
+    .malaysia-body section:nth-of-type(even),
+    .britain .malaysia-body section:nth-of-type(even),
+    body:not(.britain) .malaysia-body section:nth-of-type(even) {
+      --accent: var(--accent);
+      background: var(--paper-inset);
+    }
+    .place { color: var(--gold); }
+    .malaysia-body h2, .malaysia-body h3 { color: var(--accent); }
+    .malaysia-body .highlight-panel, .malaysia-body blockquote {
+      background: var(--paper-inset);
+      color: var(--ink);
+      border-left-color: var(--gold);
+    }
+    .malaysia-body figcaption { color: var(--muted); }
+    .malaysia-body section > .place,
+    .malaysia-body section > h2 { background: var(--accent); }
+    .malaysia-body section > .place { color: var(--gilt); }
+    .malaysia-body section > h2 { color: var(--paper); border-bottom-color: var(--gold); }
+    .malaysia-body summary, .expand-all { color: var(--accent); }
+    .contents a, .malaysia-body a { color: var(--accent); }
+
+    .video-frame .video-facade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: #000;
+    }
+    .video-frame .video-facade img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .video-frame iframe {
       position: absolute;
       inset: 0;
@@ -260,241 +547,45 @@
       border: 0;
     }
 
-    details.more {
-      border-left: 3px solid var(--rule-strong);
-      background: var(--paper);
-      padding: 0.2rem 0.95rem;
-      margin: 0.65rem 0;
-    }
-
-    details.more > summary {
-      cursor: pointer;
-      list-style: none;
-      font-variant: small-caps;
-      letter-spacing: 0.07em;
-      font-weight: 700;
-      color: var(--slate);
-      padding: 0.4rem 0;
-    }
-
-    details.more > summary::-webkit-details-marker { display: none; }
-    details.more > summary::after { content: " \25BE"; color: var(--muted); }
-    details.more[open] > summary::after { content: " \25B4"; }
-    details.more[open] > summary {
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 0.5rem;
-    }
-
-    .notes-section {
-      margin-top: 0.5rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--rule-strong);
-    }
-
-    .notes-entry {
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .notes-entry h2, .notes-entry h3 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 700;
-      line-height: 1.22;
-      margin: 0.15rem 0 0.5rem;
-    }
-
-    .notes-entry h2 { font-size: 1.45rem; }
-    .notes-entry h3 { font-size: 1.15rem; color: var(--ink-soft); }
-    .notes-entry p { margin-bottom: 0.5rem; }
-
-    .closing-ack {
-      text-align: center;
-      font-style: italic;
-      color: var(--ink-soft);
-      margin: 1.2rem 0 0.5rem;
-      padding: 0.75rem 1rem;
-      border-top: 1px solid var(--rule-strong);
-    }
-
-    .closing-nav {
-      text-align: center;
-      padding: 1.1rem 0 0.5rem;
-      font-size: 0.95rem;
-      border-top: 1px solid var(--rule-strong);
-      margin-top: 0.5rem;
-    }
-
-    .closing-nav a {
-      color: var(--ink-soft);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(154, 78, 60, 0.22);
-    }
-
-    .closing-nav a:hover {
-      color: var(--terracotta);
-      border-bottom-color: var(--terracotta);
-    }
-
-    .closing-nav .dot { color: var(--rule-strong); margin: 0 0.45rem; }
-
-    a { color: var(--terracotta); }
-
-    footer {
-      border-top: 4px solid var(--terracotta);
-      margin-top: 1.6rem;
-      padding: 1rem 0 1.6rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-      text-align: center;
-      background: var(--paper);
-    }
-
-    footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(154, 78, 60, 0.22); }
-    footer a:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
-    .footer-links { margin-top: 0.3rem; }
-
-    @media (max-width: 820px) {
-      html { font-size: 19px; }
-      .nameplate { font-size: 2.5rem; }
-      .page-intro h1 { font-size: 1.65rem; }
-      .dateline { flex-direction: column; gap: 0.15rem; text-align: center; }
-      .video-frame { width: 100%; }
-    }
-  </style>
-  <style>
-/* Malaysia palette and reading layout */
-:root {
-  --emerald:#00674d; --sapphire:#103c70; --saffron:#efb336;
-  --paper:#fbf7ed; --ink:#252d30; --gold:#805211; --muted:#685c4a;
-  --terracotta:#954113; --rule:#d9cfb5; --accent:var(--emerald);
-}
-body { overflow-wrap:anywhere; }
-.nameplate { font-size:clamp(1.45rem,6vw,3.6rem); color:var(--accent); }
-.masthead { border-bottom:4px solid var(--saffron); }
-.hero { background:linear-gradient(120deg,#004c39,#00805d); color:white; }
-.britain { --accent:var(--sapphire); }
-.britain .hero { background:linear-gradient(120deg,#08274d,#144b80); }
-.hero .container { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; padding-block:1.5rem; }
-.hero h1 { font:900 clamp(1.8rem,4.5vw,2.8rem)/1.12 'Playfair Display',Georgia,serif; color:#fffdf3; margin:.3rem 0 .75rem; }
-.hero .eyebrow, .place { font:700 .68rem/1.45 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; }
-.hero .eyebrow { color:#ffdb84; }
-.hero p { line-height:1.38; }
-.hero figure { margin:0; }
-.hero figure img { width:100%; max-height:17rem; object-fit:contain; border:0; background:none; padding:0; filter:drop-shadow(0 5px 8px #0003); }
-.hero figcaption { color:#fff2ce; text-align:center; }
-.routes { display:flex; flex-wrap:wrap; justify-content:center; background:var(--saffron); }
-.routes a { color:#103656; padding:.45rem 1rem; font-weight:bold; text-decoration:none; }
-.routes a[aria-current], .routes a:hover { background:var(--accent); color:white; }
-.contents { padding:1rem 0; text-align:center; }
-.contents ol { display:flex; justify-content:center; flex-wrap:wrap; list-style:none; gap:.15rem 1.15rem; }
-.contents a { font-size:.91rem; text-decoration:none; color:var(--sapphire); }
-main a:hover,.contents a:hover { text-decoration:underline; }
-main a { color:var(--sapphire); text-underline-offset:.13em; }
-main section { background:#fffefa; padding:clamp(.8rem,3vw,1.6rem); margin-bottom:1.35rem; border-top:0; scroll-margin-top:.5rem; }
-main section:nth-of-type(even) { --accent:var(--sapphire); background:#f1f6fa; }
-.britain main section:nth-of-type(even) { --accent:var(--emerald); background:#edf6ef; }
-.place { color:#815210; margin-bottom:.25rem; }
-main h2 { font:700 clamp(1.32rem,3.2vw,1.75rem)/1.22 'Playfair Display',Georgia,serif; color:var(--accent); margin:0 0 .8rem; }
-main h3 { color:var(--accent); margin:.85rem 0 .4rem; }
-main p, main details { margin-bottom:.65rem; }
-main p { max-width:43rem; }
-main .highlight-panel, main blockquote { margin:1rem 0; background:#fff0ce; color:#613b13; padding:.7rem 1rem; border-left:4px solid #dc8e10; font-style:italic; }
-main blockquote p:last-child { margin:0; }
-main figure, .hero figure { text-align:center; }
-main figure { margin:1rem auto; max-width:720px; }
-main figure a:first-child,.hero figure a { display:block; }
-main figure img,main .photo-mount img { width:auto; max-width:100%; height:auto; max-height:26rem; margin:auto; background:white; border:1px solid #c9b991; padding:5px; display:block; }
-main figcaption, .hero figcaption { font-style:italic; line-height:1.35; margin-top:.35rem; font-size:.9rem; }
-main figcaption { color:#594d3b; }
-.pair,.spread { display:grid; gap:1rem; align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)); }
-.spread { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
-.pair figure,.spread figure { margin:.5rem auto; min-width:0; }
-main summary,.expand-all { color:var(--accent); font:700 1rem/1.35 Georgia,serif; padding:.55rem 0; cursor:pointer; }
-main summary { border-top:1px solid #c8c5b3; }
-main summary::marker { color:#985407; }
-main summary:hover,.expand-all:hover { text-decoration:underline; }
-.expand-all { background:none; border:0; color:#854615; font-size:.86rem; }
-main .video-frame { margin:.8rem auto .35rem; max-width:620px; width:100%; padding:0; aspect-ratio:16/9; height:auto; }
-main .video-frame iframe { width:100%; height:100%; border:0; }
-main .video-caption { text-align:center; }
-main audio { width:100%; max-width:100%; }
-.footer-counters img { max-width:100%; height:auto; }
-@media(max-width:720px) {
-  .dateline { flex-direction:column; font-size:.72rem; }
-  .hero .container,.pair,.spread { grid-template-columns:1fr; gap:.65rem; }
-  .hero .container { text-align:center; padding-block:1rem; }
-  .hero figure img { max-height:12rem; }
-  .routes a { flex:1; padding:.45rem; text-align:center; line-height:1.3; }
-  .contents ol { gap:.15rem .8rem; }
-}
-@media print { .contents,.routes,main summary { display:none; } }
-.tour { display:grid; grid-template-columns:auto 1fr; margin-block:.6rem; }
-.tour dt,.tour dd { padding:.35rem .45rem; border-top:1px solid var(--rule); }
-.tour dt { color:var(--accent); font-weight:bold; }
-@media(max-width:540px) {
-  .tour { grid-template-columns:1fr; }
-  .tour dd { border:0; padding-top:0; }
-}
-
-main section { --inset:clamp(.8rem,3vw,1.6rem); }
-main section > .place, main section > h2 {
-  margin-inline:calc(-1 * var(--inset));
-  padding-inline:var(--inset);
-  background:var(--accent);
-}
-main section > .place {
-  margin-top:calc(-1 * var(--inset));
-  margin-bottom:0;
-  padding-top:.72rem;
-  color:#ffda86;
-}
-main section > h2 {
-  margin-top:0;
-  padding-block:.16rem .7rem;
-  border-bottom:5px solid var(--saffron);
-  color:#fffdf3;
-}
-body:not(.britain) main section:nth-of-type(even) { --accent:#005245; background:#eef8f2; }
-main summary::marker { color:#a55b00; }
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
 </head>
-<body class="britain">
-
-  <!-- MASTHEAD -->
-  <div class="masthead">
-    <div class="container">
-      <div class="dateline">
-        <div>Est. 1 August 2002 · Malaya · London · Malaysia</div>
-        <div>1,893,704 hits by 31st December 2020</div>
-      </div>
-      <div class="nameplate-rules">
-        <a href="../home.htm" class="nameplate-link" aria-label="Return to home page">
-          <div class="nameplate">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</div>
-        </a>
-      </div>
-      <div class="motto">&ldquo;The Lord is My Shepherd; I shall not want.&rdquo; &mdash; Psalm 23:1</div>
+<body class="range-s6 page-legacy britain">
+  <!-- SITE-HEADER:START -->
+  <a class="skip" href="#reading">Skip to the reading</a>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="dateline">Est. 1 August 2002 · Kuala Lumpur · London · Malaysia</p>
+      <a class="nameplate" href="../home.htm">ANTON <span class="amp">&amp;</span> SAIDA NICHOLAS</a>
+      <p class="motto">“The Lord is My Shepherd; I shall not want.” — Psalm 23:1</p>
       <nav class="section-nav" aria-label="Sections">
-        <a href="../daily/index.htm">Daily Readings</a><span>&middot;</span>
-        <a href="../thefruitofprayer.htm">Prophecy</a><span>&middot;</span>
-        <a href="../profiles/oriental.htm">Family Legacy</a><span>&middot;</span>
-        <a href="../book/chapter1.htm">Saida&apos;s Journey</a><span>&middot;</span>
-        <a href="../malaysia.htm">Malaysia</a><span>&middot;</span>
-        <a href="../testimonies/index.htm">Testimonies</a><span>&middot;</span>
-        <a href="../prophecies/index.htm">Prophecies</a><span>&middot;</span>
-        <a href="../update.htm">Updates</a>
+        <a href="../home.htm">Home</a><span>·</span>
+        <a href="../about.htm">About Us</a><span>·</span>
+        <a href="../daily/index.htm">Daily Readings</a><span>·</span>
+        <a href="../faith.htm">Faith &amp; Prayer</a><span>·</span>
+        <a href="../family.htm">Family &amp; Heritage</a><span>·</span>
+        <a href="../tapes.htm">Watch &amp; Listen</a><span>·</span>
+        <a href="../update.htm">Letters &amp; Updates</a>
       </nav>
     </div>
-  </div>
-
-  <header class="hero">
+  </header>
+<!-- SITE-HEADER:END -->
+  <main class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../home.htm">Home</a> ›
+      <a href="../malaysia.htm">Malaysia</a> ›
+      <span aria-current="page">Merdeka in Britain</span>
+    </nav>
+    <article class="section-page" id="reading">
+      <p class="kicker">Malaysia</p>
+<header class="hero">
     <div class="container">
       <div><p class="eyebrow">31 August · Malaysia’s Independence Day</p><h1>Merdeka in Britain</h1><p>From the lawns of Brickendonbury to the food stalls of Trafalgar Square, our family’s memories and original announcements from 2004 to 2017.</p></div>
       <figure><a href="../images/events/fam_malday.jpg" title="Open full-size photograph"><img src="../images/events/fam_malday.jpg" width="1280" height="960" alt="Our family on the lawn at the Merdeka gathering"></a><figcaption>Hertfordshire, 2004 · Photograph by Paul Nicholas</figcaption></figure>
     </div>
   </header>
   <nav class="routes" aria-label="Malaysia pages"><a href="../malaysia.htm">Family in Malaysia</a><a href="../events/malaysia.htm" aria-current="page">Merdeka in Britain</a></nav>
-  <main class="container">
+  <div class="container malaysia-body">
     <nav class="contents" aria-label="On this page">
       <ol>
         <li><a href="#merdeka-2004">Our First Merdeka in Britain</a></li>
@@ -576,7 +667,7 @@ main summary::marker { color:#a55b00; }
     <p>A half page obituary in The Straits Times (Singapore).</p>
     <p>A full page colour obituary in The Sunday Observer (Sri Lanka), the highest English circulation newspaper in Sri Lanka.</p>
     <p>In Canada, the obituary was placed on the Karampon website.</p>
-    <div class="video-frame"><iframe src="https://www.youtube.com/embed/Owdsnk52YZ8" title="Anton Nicholas eulogy" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="video-frame"><a class="video-facade" href="https://www.youtube.com/watch?v=Owdsnk52YZ8" data-embed-src="https://www.youtube.com/embed/Owdsnk52YZ8" data-title="Anton Nicholas eulogy" aria-label="Play: Anton Nicholas eulogy"><img src="https://i.ytimg.com/vi/Owdsnk52YZ8/hqdefault.jpg" alt="" loading="lazy"><span class="video-play" aria-hidden="true"></span></a></div>
     </details>
     </div><div id="video-2015">
     <details><summary>Continue reading · A message for 2015</summary>
@@ -584,7 +675,7 @@ main summary::marker { color:#a55b00; }
     <p> It is not a battle between nations, people, religion or ethnicity. It is actually a vicious battle between Kingdoms. It is Kingdom against Kingdom.</p>
     <p> Our families need to be preserved and protected. Video pasted below.</p>
     <p>This particular 3 Minute video will encourage you on how to be ready. It is compelling viewing.</p>
-    <div class="video-frame"><iframe src="https://www.youtube.com/embed/kh5nvbzwX4g" title="Three minute video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="video-frame"><a class="video-facade" href="https://www.youtube.com/watch?v=kh5nvbzwX4g" data-embed-src="https://www.youtube.com/embed/kh5nvbzwX4g" data-title="Three minute video" aria-label="Play: Three minute video"><img src="https://i.ytimg.com/vi/kh5nvbzwX4g/hqdefault.jpg" alt="" loading="lazy"><span class="video-play" aria-hidden="true"></span></a></div>
     </details>
     </div><div id="hyde-park">
     <details><summary>Continue reading · Lead Kindly Light · Hyde Park prayer vigil</summary>
@@ -606,7 +697,7 @@ main summary::marker { color:#a55b00; }
     <p lang="ms">a) Ini himne Kristian, Lead Kindly Light juga kegemaran Mahatma (Mohandas Karamchand) Gandhi dan secara rutin dinyanyikan di pertemuan doa nya. Mr Gandhi mendesak dan menggalakkan ketidak kerasan dan pembangkangan awam sebagai sarana untuk mencapai kemerdekaan India.</p>
     <p lang="ms">b) ahli orkes, dekoratif memakai turban hitam, memainkan lagu ini di pemakaman Perdana Menteri pertama Bebas India, Jawaharlal Nehru, sebelum tubuh ditempatkan di kereta yang menempatkan meriam.*</p>
     </div>
-    <div class="video-frame"><iframe src="https://www.youtube.com/embed/3j2hBSgZMrw" title="Hyde Park Prayer Vigil" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="video-frame"><a class="video-facade" href="https://www.youtube.com/watch?v=3j2hBSgZMrw" data-embed-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-title="Hyde Park Prayer Vigil" aria-label="Play: Hyde Park Prayer Vigil"><img src="https://i.ytimg.com/vi/3j2hBSgZMrw/hqdefault.jpg" alt="" loading="lazy"><span class="video-play" aria-hidden="true"></span></a></div>
     <div class="scripture-attribution">James 5:16 (Amplified Bible)</div>
     <blockquote class="scripture"><p>The earnest (heartfelt, continued) prayer of a righteous man makes tremendous power available [dynamic in its working].</p></blockquote>
     <div class="scripture-attribution">James 5:16 (New Century Version)</div>
@@ -657,23 +748,43 @@ main summary::marker { color:#a55b00; }
 <span class="dot" aria-hidden="true">&middot;</span>
 <a href="../daily/index.htm">Begin the Daily Readings</a>
 </nav>
+  </div>
+    </article>
   </main>
+  <!-- SITE-FOOTER:START -->
   <footer>
-    <div class="container">
-      &copy; Anton Nicholas &middot; Blessed and inaugurated 1 August 2002
+    <div class="wrap">
+      © Anton Nicholas · Blessed and inaugurated 1 August 2002
       <div class="footer-links">
-        <a href="../daily/index.htm">Daily Readings</a> &middot;
-        <a href="../thefruitofprayer.htm">The Fruit of Prayer</a> &middot;
-        <a href="https://nicholaslondon.org">Paul Nicholas</a> &middot;
+        <a href="../home.htm">Home</a> ·
+        <a href="../thefruitofprayer.htm">The Fruit of Prayer</a> ·
+        <a href="https://nicholaslondon.org">Paul Nicholas</a> ·
         <a href="https://twitter.com/AntonNicholas1">@AntonNicholas1</a>
       </div>
     </div>
   </footer>
+<!-- SITE-FOOTER:END -->
+
+  <script>
+    document.querySelectorAll('a.video-facade').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var src = link.getAttribute('data-embed-src');
+        var sep = src.indexOf('?') >= 0 ? '&' : '?';
+        var iframe = document.createElement('iframe');
+        iframe.src = src + sep + 'autoplay=1';
+        iframe.title = link.getAttribute('data-title') || '';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen', '');
+        link.replaceWith(iframe);
+      });
+    });
+  </script>
 
   <script>
     (() => {
       const button = document.querySelector('.expand-all');
-      const sections = [...document.querySelectorAll('main details')];
+      const sections = [...document.querySelectorAll('.malaysia-body details')];
       const allOpen = () => sections.every(section => section.open);
       function update() {
         button.textContent = allOpen() ? 'Collapse all ↑' : 'Read the full page ↓';
