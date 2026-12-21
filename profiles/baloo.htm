@@ -603,10 +603,10 @@ Mr Sultan Baloo very kindly provided us with this above valuable information.</p
 <p>On this Marriage Prophetic video below, Saida&#x27;s husband Anton is speaking directly to his son. He speaks about how to pray effectively with fruitful results.</p>
 <p>Paul Anton Imbaraj Nicholas is the first great grandson of the Banking Visionary B P Nicholas. Paul Nicholas has emulated the mantle of his great grandfather. Both videos of the wedding have now been viewed by more than 12,000 individuals.</p>
 <div class="video-frame">
-<button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/qXFgl9FzJPs" data-video-title="YouTube video" aria-label="Play: YouTube video">
+<a class="video-facade" href="https://www.youtube.com/watch?v=qXFgl9FzJPs" data-embed-src="https://www.youtube.com/embed/qXFgl9FzJPs" data-title="YouTube video" aria-label="Play: YouTube video">
 <img src="https://i.ytimg.com/vi/qXFgl9FzJPs/hqdefault.jpg" alt="" loading="lazy">
 <span class="video-play" aria-hidden="true"></span>
-</button>
+        </a>
 </div>
 <p class="video-caption"><a href="https://www.youtube.com/watch?v=qXFgl9FzJPs">Watch on YouTube</a></p>
 </details>
@@ -661,26 +661,26 @@ Please click here to read her story from the depths of despair to restoration.  
 </section>
 <section class="body-section" id="amanda-johnson"><h2>Anton Praying for Amanda Johnson · 2024</h2>
 <div class="video-frame">
-<button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/vGxWuXUAMxk" data-video-title="YouTube video player" aria-label="Play: YouTube video player">
+<a class="video-facade" href="https://www.youtube.com/watch?v=vGxWuXUAMxk" data-embed-src="https://www.youtube.com/embed/vGxWuXUAMxk" data-title="YouTube video player" aria-label="Play: YouTube video player">
 <img src="https://i.ytimg.com/vi/vGxWuXUAMxk/hqdefault.jpg" alt="" loading="lazy">
 <span class="video-play" aria-hidden="true"></span>
-</button>
+        </a>
 </div>
 <p class="video-caption"><a href="https://www.youtube.com/watch?v=vGxWuXUAMxk">Watch on YouTube</a></p>
 <details class="reading"><summary><span class="expand">Continue reading ↓</span><span class="collapse">Show less ↑</span> <span class="subject">Two further recordings from 2024</span></summary>
 <div class="video-frame">
-<button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/Z7Ka4MCUAHg" data-video-title="YouTube video player" aria-label="Play: YouTube video player">
+<a class="video-facade" href="https://www.youtube.com/watch?v=Z7Ka4MCUAHg" data-embed-src="https://www.youtube.com/embed/Z7Ka4MCUAHg" data-title="YouTube video player" aria-label="Play: YouTube video player">
 <img src="https://i.ytimg.com/vi/Z7Ka4MCUAHg/hqdefault.jpg" alt="" loading="lazy">
 <span class="video-play" aria-hidden="true"></span>
-</button>
+        </a>
 </div>
 <p class="video-caption"><a href="https://www.youtube.com/watch?v=Z7Ka4MCUAHg">Watch on YouTube</a></p>
 <br> <br>
 <div class="video-frame">
-<button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/boMCzWctij0" data-video-title="YouTube video player" aria-label="Play: YouTube video player">
+<a class="video-facade" href="https://www.youtube.com/watch?v=boMCzWctij0" data-embed-src="https://www.youtube.com/embed/boMCzWctij0" data-title="YouTube video player" aria-label="Play: YouTube video player">
 <img src="https://i.ytimg.com/vi/boMCzWctij0/hqdefault.jpg" alt="" loading="lazy">
 <span class="video-play" aria-hidden="true"></span>
-</button>
+        </a>
 </div>
 <p class="video-caption"><a href="https://www.youtube.com/watch?v=boMCzWctij0">Watch on YouTube</a></p>
 </details>
@@ -725,20 +725,21 @@ inaugurated officially on 1 August 2002.</p>
   <!-- End of StatCounter Code -->
 
   <script>
-    document.querySelectorAll('.video-facade').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var src = btn.getAttribute('data-video-src');
-        var title = btn.getAttribute('data-video-title');
+    document.querySelectorAll('a.video-facade').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var src = link.getAttribute('data-embed-src');
         var sep = src.indexOf('?') >= 0 ? '&' : '?';
         var iframe = document.createElement('iframe');
         iframe.src = src + sep + 'autoplay=1';
-        iframe.title = title;
-        iframe.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.title = link.getAttribute('data-title') || '';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
         iframe.setAttribute('allowfullscreen', '');
-        btn.parentElement.replaceChildren(iframe);
+        link.replaceWith(iframe);
       });
     });
   </script>
+
   <script>
     (() => {
       const button = document.querySelector('.reading-all');

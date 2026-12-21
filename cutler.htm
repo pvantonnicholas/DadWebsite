@@ -376,11 +376,13 @@
       </p>
 
       <div class="video-frame">
-        <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/fK6RHeq4zpo" data-video-title="Anton speaking in Kuala Lumpur, Malaysia" aria-label="Play: Anton speaking in Kuala Lumpur, Malaysia">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=fK6RHeq4zpo" data-embed-src="https://www.youtube.com/embed/fK6RHeq4zpo" data-title="Anton speaking in Kuala Lumpur, Malaysia" aria-label="Play: Anton speaking in Kuala Lumpur, Malaysia">
           <img src="https://i.ytimg.com/vi/fK6RHeq4zpo/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
+          
+        
+        </a>
           <noscript><a href="https://www.youtube.com/watch?v=fK6RHeq4zpo">Watch on YouTube</a></noscript>
-        </button>
       </div>
       <p class="video-caption"><a href="https://www.youtube.com/watch?v=fK6RHeq4zpo">Watch on YouTube</a></p>
     </section>
@@ -402,11 +404,13 @@
       <p>b) ahli orkes, dekoratif memakai turban hitam, memainkan lagu ini di pemakaman Perdana Menteri pertama Bebas India, Jawaharlal Nehru, sebelum tubuh ditempatkan di kereta yang menempatkan meriam.*</p>
 
       <div class="video-frame">
-        <button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-video-title="Lead Kindly Light" aria-label="Play: Lead Kindly Light">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=3j2hBSgZMrw" data-embed-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-title="Lead Kindly Light" aria-label="Play: Lead Kindly Light">
           <img src="https://i.ytimg.com/vi/3j2hBSgZMrw/hqdefault.jpg" alt="" loading="lazy">
           <span class="video-play" aria-hidden="true"></span>
+          
+        
+        </a>
           <noscript><a href="https://www.youtube.com/watch?v=3j2hBSgZMrw">Watch on YouTube</a></noscript>
-        </button>
       </div>
       <p class="video-caption"><a href="https://www.youtube.com/watch?v=3j2hBSgZMrw">Watch on YouTube</a></p>
 
@@ -451,17 +455,17 @@
   <!-- End of StatCounter Code -->
 
   <script>
-    document.querySelectorAll('.video-facade').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var src = btn.getAttribute('data-video-src');
-        var title = btn.getAttribute('data-video-title');
+    document.querySelectorAll('a.video-facade').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var src = link.getAttribute('data-embed-src');
         var sep = src.indexOf('?') >= 0 ? '&' : '?';
         var iframe = document.createElement('iframe');
         iframe.src = src + sep + 'autoplay=1';
-        iframe.title = title;
-        iframe.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.title = link.getAttribute('data-title') || '';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
         iframe.setAttribute('allowfullscreen', '');
-        btn.parentElement.replaceChildren(iframe);
+        link.replaceWith(iframe);
       });
     });
   </script>

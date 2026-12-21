@@ -584,10 +584,10 @@
 <h3>Lead Kindly Light</h3>
 <p>On Saturday 18th September 2010, we attended the much needed Prayer Vigil at Hyde Park, London. Between 8 pm and 8-30 pm, darkness had fallen and most of the 80,000 congregants assembled were on their knees, heads bowed in solemn prayer on the grass in Hyde Park. In devotion and reverence this Hymn was sung, &quot;Lead Kindly Light&quot;.</p>
 <div class="video-frame">
-<button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-video-title="YouTube video" aria-label="Play: YouTube video">
+<a class="video-facade" href="https://www.youtube.com/watch?v=3j2hBSgZMrw" data-embed-src="https://www.youtube.com/embed/3j2hBSgZMrw" data-title="YouTube video" aria-label="Play: YouTube video">
 <img src="https://i.ytimg.com/vi/3j2hBSgZMrw/hqdefault.jpg" alt="" loading="lazy">
 <span class="video-play" aria-hidden="true"></span>
-</button>
+        </a>
 </div>
 <p class="video-caption"><a href="https://www.youtube.com/watch?v=3j2hBSgZMrw">Watch on YouTube</a></p>
 </section>
@@ -598,18 +598,18 @@
 <p>Our families need to be preserved and protected.</p>
 <p>It will help you on how to prepare for the year 2015: It will encourage you on how to be ready. It is compelling viewing.Only 3 Minutes.</p>
 <div class="video-frame">
-<button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/kh5nvbzwX4g" data-video-title="YouTube video" aria-label="Play: YouTube video">
+<a class="video-facade" href="https://www.youtube.com/watch?v=kh5nvbzwX4g" data-embed-src="https://www.youtube.com/embed/kh5nvbzwX4g" data-title="YouTube video" aria-label="Play: YouTube video">
 <img src="https://i.ytimg.com/vi/kh5nvbzwX4g/hqdefault.jpg" alt="" loading="lazy">
 <span class="video-play" aria-hidden="true"></span>
-</button>
+        </a>
 </div>
 <p class="video-caption"><a href="https://www.youtube.com/watch?v=kh5nvbzwX4g">Watch on YouTube</a></p>
 <p>Do also view the video posted below pertaining to the above, 2015 Word.</p>
 <div class="video-frame">
-<button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/muvi2o5RrI4" data-video-title="YouTube video" aria-label="Play: YouTube video">
+<a class="video-facade" href="https://www.youtube.com/watch?v=muvi2o5RrI4" data-embed-src="https://www.youtube.com/embed/muvi2o5RrI4" data-title="YouTube video" aria-label="Play: YouTube video">
 <img src="https://i.ytimg.com/vi/muvi2o5RrI4/hqdefault.jpg" alt="" loading="lazy">
 <span class="video-play" aria-hidden="true"></span>
-</button>
+        </a>
 </div>
 <p class="video-caption"><a href="https://www.youtube.com/watch?v=muvi2o5RrI4">Watch on YouTube</a></p>
 </details>
@@ -617,10 +617,10 @@
 <section class="body-section" id="cambridge"><h2>A Testimony in Malaysia</h2>
 <p>On the video below, filmed  in Malaysia, Anton proclaimed a moving testimony about his family, specifically about how Paul &amp; Jannine Nicholas secured a place at Cambridge University. Do check it out to see how the Malaysians received the contents of what he shared.</p>
 <div class="video-frame">
-<button type="button" class="video-facade" data-video-src="https://www.youtube.com/embed/Vij9m71RS6Q" data-video-title="YouTube video" aria-label="Play: YouTube video">
+<a class="video-facade" href="https://www.youtube.com/watch?v=Vij9m71RS6Q" data-embed-src="https://www.youtube.com/embed/Vij9m71RS6Q" data-title="YouTube video" aria-label="Play: YouTube video">
 <img src="https://i.ytimg.com/vi/Vij9m71RS6Q/hqdefault.jpg" alt="" loading="lazy">
 <span class="video-play" aria-hidden="true"></span>
-</button>
+        </a>
 </div>
 <p class="video-caption"><a href="https://www.youtube.com/watch?v=Vij9m71RS6Q">Watch on YouTube</a></p>
 </section>
@@ -688,20 +688,21 @@ Read why praying was mandatory. </a></p>
   <!-- End of StatCounter Code -->
 
   <script>
-    document.querySelectorAll('.video-facade').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var src = btn.getAttribute('data-video-src');
-        var title = btn.getAttribute('data-video-title');
+    document.querySelectorAll('a.video-facade').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var src = link.getAttribute('data-embed-src');
         var sep = src.indexOf('?') >= 0 ? '&' : '?';
         var iframe = document.createElement('iframe');
         iframe.src = src + sep + 'autoplay=1';
-        iframe.title = title;
-        iframe.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.title = link.getAttribute('data-title') || '';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
         iframe.setAttribute('allowfullscreen', '');
-        btn.parentElement.replaceChildren(iframe);
+        link.replaceWith(iframe);
       });
     });
   </script>
+
   <script>
     (() => {
       const button = document.querySelector('.reading-all');
