@@ -26,6 +26,7 @@ NAMED = [
     "index.html",
     "home.htm",
     "about.htm",
+    "around-world.htm",
     "family.htm",
     "faith.htm",
     "tapes.htm",
@@ -64,6 +65,7 @@ NAV = [
     ("family.htm", "Family &amp; Heritage"),
     ("tapes.htm", "Watch &amp; Listen"),
     ("update.htm", "Letters &amp; Updates"),
+    ("around-world.htm", "Around the World"),
 ]
 
 
@@ -111,6 +113,8 @@ def is_current(rel: str, href: str) -> bool:
 
 
 def nav_href(rel: str, href: str) -> str:
+    if rel == "404.html" and href == "around-world.htm":
+        return "/" + href
     if href == "/":
         return "/"
     return prefix_for(rel) + href
