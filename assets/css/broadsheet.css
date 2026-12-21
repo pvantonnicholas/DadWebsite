@@ -692,3 +692,69 @@ body.book-chapter .date {
   color: var(--ink-soft);
   font-size: 0.9rem;
 }
+
+/* Watch & Listen and Letters & Updates */
+body.page-listen article.reading h2,
+body.page-letters article.reading h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.22;
+  margin: 0.2rem 0 0.55rem;
+}
+body.page-listen article.reading a.video-facade,
+body.page-letters article.reading a.video-facade { border-bottom: 0; }
+body.page-listen .section-label,
+body.page-letters .section-label {
+  font-size: 0.88rem;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  margin: 1.1rem 0 0.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+body.page-listen .section-label::after,
+body.page-letters .section-label::after {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 2px;
+  margin-top: 0.25rem;
+  background: currentColor;
+  opacity: 0.45;
+}
+body.page-listen .welcome { font-style: italic; font-weight: 600; text-align: center; }
+body.page-listen .closing-line {
+  text-align: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 1.4rem 0 0.5rem;
+}
+body.page-listen .figure-centre { max-width: 180px; margin: 0.55rem auto 0.4rem; }
+body.page-listen .figure-centre img,
+body.page-listen .tape-spine img,
+body.page-listen .listen-block img {
+  display: block;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-inset);
+  padding: 4px;
+}
+body.page-listen .tape-spine { max-width: 100px; margin: 0.6rem 0 1rem; }
+body.page-listen .listen-block {
+  margin: 0.7rem 0 1rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+}
+body.page-listen .listen-block audio { display: block; width: 100%; margin-top: 0.4rem; }
+body.page-listen .listen-block img { width: 165px; margin-top: 0.5rem; }
+body.page-listen .reflection-box {
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  padding: 0.85rem 0.9rem;
+  margin: 0.85rem 0;
+  background: var(--paper-raised);
+}
+body.page-listen .reflection-box .highlight { background: var(--paper-inset); padding: 0.1rem 0.2rem; }
+body.page-listen .watch-list { display: grid; gap: 1.2rem; margin: 0.6rem 0 1rem; }

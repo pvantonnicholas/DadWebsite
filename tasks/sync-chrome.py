@@ -27,6 +27,7 @@ NAMED = [
     "about.htm",
     "family.htm",
     "faith.htm",
+    "tapes.htm",
     "thefruitofprayer.htm",
     "malaysia.htm",
     "update.htm",
@@ -54,6 +55,7 @@ NAV = [
     ("daily/index.htm", "Daily Readings"),
     ("faith.htm", "Faith &amp; Prayer"),
     ("family.htm", "Family &amp; Heritage"),
+    ("tapes.htm", "Watch &amp; Listen"),
 ]
 
 
