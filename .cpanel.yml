@@ -1,4 +1,0 @@
----
-deployment:
-  tasks:
-    - git -C $REPOSITORY_ROOT pull origin main
