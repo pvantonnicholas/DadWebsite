@@ -56,6 +56,7 @@ NAV = [
     ("faith.htm", "Faith &amp; Prayer"),
     ("family.htm", "Family &amp; Heritage"),
     ("tapes.htm", "Watch &amp; Listen"),
+    ("update.htm", "Letters &amp; Updates"),
 ]
 
 
