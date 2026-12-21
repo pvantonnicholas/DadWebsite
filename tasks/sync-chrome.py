@@ -54,10 +54,6 @@ NAV = [
     ("daily/index.htm", "Daily Readings"),
     ("faith.htm", "Faith &amp; Prayer"),
     ("family.htm", "Family &amp; Heritage"),
-    ("book/chapter1.htm", "The Book · Chapter 1"),
-    ("malaysia.htm", "Malaysia"),
-    ("testimonies/index.htm", "Testimonies"),
-    ("update.htm", "Updates"),
 ]
 
 
