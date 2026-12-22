@@ -285,6 +285,26 @@ article.reading iframe {
   margin-top: 0.35rem;
 }
 
+/* Editorial notes ("About this reading", "Further reading"): kept visibly
+   apart from Anton's own writing. Pattern in daily/master-modern-template.htm. */
+.editor-note {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  padding: 0.8rem 1rem 0.3rem;
+  margin: 0 0 1.4rem;
+  color: var(--ink-soft);
+}
+.editor-note .editor-label {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.editor-note ul { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.editor-note li { margin: 0 0 0.5rem; }
+.editor-note--links { margin: 1.6rem 0 1.4rem; }
+
 .reading-nav {
   display: flex;
   flex-wrap: wrap;
