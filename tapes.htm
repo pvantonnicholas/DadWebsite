@@ -17,6 +17,56 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
   <link rel="stylesheet" href="assets/css/broadsheet.css">
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
+  <style>
+    .page-listen { --deep: #1f3b45; --gilt: #c49a49; }
+    body.page-listen main.wrap { max-width: 48rem; }
+    .listen-intro { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1.4rem; align-items: center; margin: 1rem 0 1.2rem; padding: 1.2rem 1.4rem; background: var(--deep); color: #f4efdf; border-bottom: 5px solid var(--gilt); }
+    body.page-listen .listen-intro h1 { font: 700 clamp(1.45rem, 4vw, 2.1rem)/1.25 'Playfair Display', Georgia, serif; color: #fffaf0; margin: 0; }
+    .listen-intro h1::after { display: none !important; }
+    body.page-listen .listen-intro img { display: block; width: clamp(68px, 14vw, 104px); height: auto; border: 0; border-radius: 50%; padding: 0; }
+    .page-index { border: 1px solid var(--rule-strong); border-top: 4px solid var(--gilt); background: var(--paper-raised); padding: .9rem 1.1rem; margin-bottom: 1.4rem; }
+    .page-index .idx-kicker { font-variant: small-caps; letter-spacing: .1em; color: #6f5a32; font-weight: 700; }
+    .page-index ol { list-style: none; margin: .45rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+    .page-index a { display: block; padding: .2rem .7rem; color: var(--deep); background: var(--paper); border: 1px solid var(--rule-strong); text-decoration: none; }
+    .page-index a:hover, .page-index a:focus-visible { background: var(--deep); color: #fffaf0; }
+
+    .panel { --pad: clamp(.9rem, 3vw, 1.6rem); --accent: #2f5f6d; --tint: #eff5f7; margin: 0 0 1.6rem; padding: 0 var(--pad) .8rem; background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); scroll-margin-top: .8rem; overflow-wrap: anywhere; }
+    body.page-listen article.reading .panel > h2 { margin: 0 calc(-1 * var(--pad)) 1rem; padding: .6rem var(--pad) .7rem; background: var(--accent); color: #fffaf0; border: 0; border-bottom: 4px solid var(--gilt); font: 700 clamp(1.25rem, 3.4vw, 1.6rem)/1.25 'Playfair Display', Georgia, serif; }
+    .panel > h2::after { display: none !important; }
+    .panel a { color: var(--accent); }
+    #welcome { --accent: #7a4a1d; --tint: #fbf4e8; }
+    #teaching { --accent: #2f5f6d; --tint: #eff5f7; }
+    #family { --accent: #7d3a3f; --tint: #fbf1ee; }
+    #reading-prophecy { --accent: #47583f; --tint: #f2f5ec; }
+    #watch { --accent: #3d4678; --tint: #f0f1f9; }
+
+    .tarry { margin: 0 0 .9rem; padding: .7rem 1rem; border-left: 5px solid var(--gilt); background: #fffaf0; }
+    .tarry p { margin: 0; }
+    .tarry .words { font-size: 1.25rem; font-style: italic; font-weight: 600; }
+    .ribbon { container-type: inline-size; position: relative; width: min(100%, 600px); aspect-ratio: 692 / 100; margin: .4rem auto 1.1rem; overflow: hidden; }
+    .ribbon img { position: absolute; left: 0; top: 0; max-width: none; width: 14.45cqw; height: 100cqw; transform-origin: 0 0; transform: translateY(14.45cqw) rotate(-90deg); }
+    body.page-listen .reflection-box { background: #fffaf0; }
+
+    .track { padding: .9rem 0 1rem; border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+    .panel > h2 + .track, .lead-in + .track { border-top: 0; padding-top: 0; }
+    .track-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+    body.page-listen article.reading .track h3 { color: var(--accent); font: 700 1.12rem/1.35 'Playfair Display', Georgia, serif; margin: 0 0 .3rem; flex: 1 1 14rem; }
+    body.page-listen article.reading .track h3::before, body.page-listen article.reading .track h3::after { content: none; display: none; }
+    .length { font-style: italic; color: var(--ink-soft); white-space: nowrap; }
+    .track p { margin: 0 0 .45rem; }
+    .track audio { display: block; width: 100%; margin: .3rem 0 0; }
+    .with-photo { display: grid; grid-template-columns: 1fr auto; gap: 0 1.2rem; align-items: start; }
+    .with-photo img { display: block; width: 110px; height: auto; background: #fff; border: 1px solid var(--rule-strong); padding: 4px; }
+    .part { font-weight: 700; margin-top: .6rem !important; }
+    .unavailable { font-style: italic; color: var(--ink-soft); }
+
+    body.page-listen .watch-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1.2rem; margin: 0 0 .8rem; }
+    .watch-list .video-caption { font-size: 1rem; line-height: 1.4; margin: .45rem 0 0; }
+    body.page-listen .closing-line { margin: 0 0 1.2rem; }
+    .also { text-align: center; }
+    @media (max-width: 640px) { body.page-listen .watch-list { grid-template-columns: 1fr; } .with-photo img { width: 92px; } }
+    @media print { .page-index, .track audio { display: none; } .listen-intro, .panel, body.page-listen article.reading .panel > h2 { background: none; color: var(--ink); } body.page-listen .listen-intro h1 { color: var(--ink); } }
+  </style>
 </head>
 <body class="range-s2 page-listen">
   <!-- SITE-HEADER:START -->
@@ -46,32 +96,20 @@
     </nav>
     <article class="reading" id="reading">
       <p class="kicker">Watch &amp; Listen</p>
-      <h1>Consequently, faith comes from hearing the message - Romans 10:17a</h1>
+      <header class="listen-intro"><h1>Consequently, faith comes from hearing the message - Romans 10:17a</h1>
+        <img src="images/main/dove.gif" alt="" width="150" height="150"></header>
+      <nav class="page-index" aria-label="On this page"><div class="idx-kicker">On this page</div><ol><li><a href="#welcome">Welcome</a></li><li><a href="#teaching">Anton’s teaching</a></li><li><a href="#family">Family recordings</a></li><li><a href="#reading-prophecy">A reading and a prophecy</a></li><li><a href="#watch">Watch</a></li></ol></nav>
 
-      <figure class="figure-centre">
-        <img src="images/main/dove.gif" alt="" width="150" height="150" loading="lazy">
-      </figure>
-      <p class="section-label">MATTHEW 26:40</p>
-      <h2>&quot;Could you men not tarry with me for one hour?&quot;</h2>
-      <p class="scripture">Matthew 26:40</p>
-      <p>Our response is, &quot;Father, we will do so.&quot;</p>
-      <p class="welcome">Welcome to Anton Nicholas Prayer Ministry</p>
-
-      <p class="text-center">
-        <a href="/">Press here for the HOME PAGE</a> to visit other pages on this website.
-      </p>
-
-      <h2>The Abiding Presence of God:</h2>
-
-      <div class="tape-spine">
-        <img src="images/main/TAPE1.gif" alt="Prayer ministry tapes" width="100" height="692" loading="lazy">
-      </div>
-      <p class="section-label">PRAYER MINISTRY</p>
-      <p>The Lord's prayer bore fruit. The testimonies are inserted in the tapes. The covenant keeping God and His powerful names; El-Shaddai, God El-Elohim, Jehovah Jireh, Jehovah Shammah and the other precious names were faithful to their promises.</p>
+      <section class="panel" id="welcome">
+        <h2>The Abiding Presence of God:</h2>
+        <div class="tarry"><p class="words">&quot;Could you men not tarry with me for one hour?&quot;</p><p>Matthew 26:40</p></div>
+        <p>Our response is, &quot;Father, we will do so.&quot;</p>
+        <p class="welcome">Welcome to Anton Nicholas Prayer Ministry</p>
+        <div class="ribbon"><img src="images/main/TAPE1.gif" alt="Be Empowered! Anton Nicholas" width="100" height="692"></div>
+        <p>The Lord's prayer bore fruit. The testimonies are inserted in the tapes. The covenant keeping God and His powerful names; El-Shaddai, God El-Elohim, Jehovah Jireh, Jehovah Shammah and the other precious names were faithful to their promises.</p>
       <p>This is the message Anton takes to the nations of the world to pray and pray and pray!</p>
       <p>God is opening up prayer meetings in various parts of the world that host 24-hours a day meetings, interpersed with intense worship and prophetic prayer. Our prophetic prayer is that all of us will join in these 24-hour prayer meetings and for God the Holy Ghost to protect our family members from all forms of dangers, natural and spiritual.</p>
-
-      <div class="reflection-box">
+        <div class="reflection-box">
         <p class="text-center">Some points to ponder about: Scriptural thoughts for Reflection</p>
         <p>If we believe in the concept that God created us and that we are made in His Image than surely it follows that we take heed to what He says. For if we do than a Heavenly peace that the world cannot understand resides within us.</p>
         <p class="scripture">Isaiah 26:3. Thou dost keep him in perfect peace, whose mind is stayed on thee, because he trusts in thee.</p>
@@ -88,83 +126,38 @@
         <p><b>Please do read the testimony of what happened to Paul Anton Imbaraj Nicholas after praying, meditating and memorizing the above verses of Psalm 1, the great grandson of B.P. Nicholas. It is contained within this article written by a prominent Malaysian journalist, Wan Ahmad Hulaimi, the former Manager of The Straits Times of Malaysia, office in London, England. (wrote as a &quot;Bernama&quot;- news Agency, dispatch from London)</b></p>
         <p class="text-center"><a href="malaysianews.htm">Please click this link</a></p>
       </div>
+        <p class="text-center"><a href="/">Press here for the HOME PAGE</a> to visit other pages on this website.</p>
+      </section>
 
-      <p class="section-label">LISTEN</p>
-      <p><b>Please click below to listen to a portion of Anton's teaching:</b></p>
+      <section class="panel" id="teaching">
+        <h2>Listen: Anton’s teaching</h2>
+        <p class="lead-in"><b>Please click below to listen to a portion of Anton's teaching:</b></p>
+        <div class="track"><div class="track-head"><h3>How to make your prayer time exciting</h3><span class="length">48 minutes</span></div><audio controls preload="none" src="audio/prayer.mp3" aria-label="How to make your prayer time exciting"><a href="audio/prayer.mp3">How to make your prayer time exciting</a></audio></div>
+        <div class="track"><div class="track-head"><h3>Experience the anointing, taste the blessing! (1 of 2)</h3><span class="length">1 hour</span></div><audio controls preload="none" src="audio/anoint1.mp3" aria-label="Experience the anointing, taste the blessing! (1 of 2)"><a href="audio/anoint1.mp3">Experience the anointing, taste the blessing! (1 of 2)</a></audio></div>
+        <div class="track"><div class="track-head"><h3>Experience the anointing, taste the blessing! (2 of 2)</h3><span class="length">59 minutes</span></div><audio controls preload="none" src="audio/anoint2.mp3" aria-label="Experience the anointing, taste the blessing! (2 of 2)"><a href="audio/anoint2.mp3">Experience the anointing, taste the blessing! (2 of 2)</a></audio></div>
+        <div class="track"><div class="track-head"><h3>A Global Revival is coming: Get Prepared Warrior!</h3><span class="length">1 hour</span></div><audio controls preload="none" src="audio/global.mp3" aria-label="A Global Revival is coming: Get Prepared Warrior!"><a href="audio/global.mp3">A Global Revival is coming: Get Prepared Warrior!</a></audio></div>
+        <div class="track"><div class="track-head"><h3>Pray the Word, Brethren</h3><span class="length">46 minutes</span></div><audio controls preload="none" src="audio/word.mp3" aria-label="Pray the Word, Brethren"><a href="audio/word.mp3">Pray the Word, Brethren</a></audio></div>
+        <div class="track"><div class="track-head"><h3>An Early Morning Prayer Meeting</h3><span class="length">53 minutes</span></div><audio controls preload="none" src="audio/empm.mp3" aria-label="An Early Morning Prayer Meeting"><a href="audio/empm.mp3">An Early Morning Prayer Meeting</a></audio></div>
+      </section>
 
-      <div class="listen-block">
-        <p><a href="audio/prayer.mp3">How to make your prayer time exciting</a></p>
-        <audio controls preload="none" src="audio/prayer.mp3">
-          <a href="audio/prayer.mp3">How to make your prayer time exciting</a>
-        </audio>
-      </div>
+      <section class="panel" id="family">
+        <h2>Listen: family recordings</h2>
+        <div class="track"><div class="with-photo"><div><div class="track-head"><h3>In Memory of my dear Mother, Theresa Jeyamani Nicholas</h3><span class="length">20 minutes</span></div><p class="text-italic">excerpt from a sermon preached in Singapore</p><p class="text-italic">&quot;No man is poor who has had a godly mother&quot;. —Abraham Lincoln</p></div><img src="images/main/theresa.jpg" alt="Theresa Jeyamani Nicholas" width="165" height="364" loading="lazy"></div><audio controls preload="none" src="audio/mother.mp3" aria-label="In Memory of my dear Mother, Theresa Jeyamani Nicholas"><a href="audio/mother.mp3">In Memory of my dear Mother, Theresa Jeyamani Nicholas</a></audio></div>
+        <div class="track"><div class="track-head"><h3>Anton&amp;Saida's Wedding</h3></div><div class="track-head"><p class="part">Part 1</p><span class="length">1 hour 2 minutes</span></div><audio controls preload="none" src="audio/wedding1.mp3" aria-label="Anton&amp;Saida's Wedding, Part 1"><a href="audio/wedding1.mp3">Anton&amp;Saida's Wedding, Part 1</a></audio><div class="track-head"><p class="part">Part 2</p><span class="length">59 minutes</span></div><audio controls preload="none" src="audio/wedding2.mp3" aria-label="Anton&amp;Saida's Wedding, Part 2"><a href="audio/wedding2.mp3">Anton&amp;Saida's Wedding, Part 2</a></audio></div>
+        <div class="track"><h3>Dad's Birthday Celebration</h3><p class="unavailable">This film is not available at present.</p></div>
+        <div class="track"><div class="track-head"><h3>Paul's Birthday Celebration</h3><span class="length">4 minutes</span></div><audio controls preload="none" src="audio/birthday.mp3" aria-label="Paul's Birthday Celebration"><a href="audio/birthday.mp3">Paul's Birthday Celebration</a></audio></div>
+      </section>
 
-      <div class="listen-block">
-        <p><a href="audio/mother.mp3">In Memory of my dear Mother, Theresa Jeyamani Nicholas</a></p>
-        <p class="text-italic"><span>excerpt from a sermon preached in Singapore</span></p>
-        <p class="text-italic">&quot;No man is poor who has had a godly mother&quot;. —Abraham Lincoln</p>
-        <audio controls preload="none" src="audio/mother.mp3">
-          <a href="audio/mother.mp3">In Memory of my dear Mother, Theresa Jeyamani Nicholas</a>
-        </audio>
-        <a href="audio/mother.mp3"><img src="images/main/theresa.jpg" alt="Theresa Jeyamani Nicholas" width="165" height="364" loading="lazy"></a>
-      </div>
-
-      <div class="listen-block">
-        <p><a href="audio/anoint1.mp3">Experience the anointing, taste the blessing! (1 of 2)</a></p>
-        <audio controls preload="none" src="audio/anoint1.mp3">
-          <a href="audio/anoint1.mp3">Experience the anointing, taste the blessing! (1 of 2)</a>
-        </audio>
-      </div>
-
-      <div class="listen-block">
-        <p><a href="audio/anoint2.mp3">Experience the anointing, taste the blessing! (2 of 2)</a></p>
-        <audio controls preload="none" src="audio/anoint2.mp3">
-          <a href="audio/anoint2.mp3">Experience the anointing, taste the blessing! (2 of 2)</a>
-        </audio>
-      </div>
-
-      <div class="listen-block">
-        <p><a href="audio/global.mp3">A Global Revival is coming: Get Prepared Warrior!</a></p>
-        <audio controls preload="none" src="audio/global.mp3">
-          <a href="audio/global.mp3">A Global Revival is coming: Get Prepared Warrior!</a>
-        </audio>
-      </div>
-
-      <div class="listen-block">
-        <p><a href="audio/word.mp3">Pray the Word, Brethren</a></p>
-        <audio controls preload="none" src="audio/word.mp3">
-          <a href="audio/word.mp3">Pray the Word, Brethren</a>
-        </audio>
-      </div>
-
-      <div class="listen-block">
-        <p><a href="audio/wedding.mp3">Anton&amp;Saida's Wedding</a></p>
-        <audio controls preload="none" src="audio/wedding.mp3">
-          <a href="audio/wedding.mp3">Anton&amp;Saida's Wedding</a>
-        </audio>
-      </div>
-
-      <div class="listen-block">
-        <p><a href="audio/empm.mp3">An Early Morning Prayer Meeting</a></p>
-        <audio controls preload="none" src="audio/empm.mp3">
-          <a href="audio/empm.mp3">An Early Morning Prayer Meeting</a>
-        </audio>
-      </div>
-
-      <div class="listen-block">
-        <p><a href="video/birthday.mpg">Dad's Birthday Celebration</a></p>
-      </div>
-
-      <div class="listen-block">
-        <p><a href="audio/birthday.mp3">Paul's Birthday Celebration</a></p>
-        <audio controls preload="none" src="audio/birthday.mp3">
-          <a href="audio/birthday.mp3">Paul's Birthday Celebration</a>
-        </audio>
-      </div>
+      <section class="panel" id="reading-prophecy">
+        <h2>Listen: a reading and a prophecy</h2>
+        <div class="track"><div class="track-head"><h3>Philippians 2:19–24</h3><span class="length">1 minute</span></div><p>Read by Anton at All Saints Church, 2009</p><audio controls preload="none" src="audio/Anton_Reading_Web.mp3" aria-label="Philippians 2:19–24"><a href="audio/Anton_Reading_Web.mp3">Philippians 2:19–24</a></audio></div>
+        <div class="track"><div class="track-head"><h3>Pastor Roy Muttiah</h3><span class="length">4 minutes</span></div><p>The very apt prophecy given by Pastor Roy Muttiah to each member of the Nicholas family, 24th August 2008 in Cornerstone Glory Church, Petaling Jaya, Selangor, Malaysia.</p><audio controls preload="none" src="audio/PastorRoy_Prophecy.mp3" aria-label="Pastor Roy Muttiah"><a href="audio/PastorRoy_Prophecy.mp3">Pastor Roy Muttiah</a></audio></div>
+      </section>
 
       <p class="closing-line">Please let His presence saturate you!</p>
 
-      <h2>Watch</h2>
+      <section class="panel" id="watch">
+        <h2>Watch</h2>
       <div class="watch-list">
         <div>
           <div class="video">
@@ -203,8 +196,9 @@
           <p class="video-caption">Anton Nicholas mentions the late Charlie Kirk — prophetic word</p>
         </div>
       </div>
+        <p class="also"><a href="thelordismylight.htm">The Lord is my Light</a></p>
+      </section>
 
-      <p><a href="thelordismylight.htm">The Lord is my Light</a></p>
     </article>
   </main>
   <!-- WORLD-INVITE:START -->
@@ -246,6 +240,11 @@
         link.replaceWith(iframe);
       });
     });
+  </script>
+  <script>
+    document.addEventListener('play', function (event) {
+      document.querySelectorAll('audio').forEach(function (a) { if (a !== event.target) a.pause(); });
+    }, true);
   </script>
 </body>
 </html>
