@@ -17,9 +17,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
   <link rel="stylesheet" href="../../assets/css/broadsheet.css">
   <style>
-    .page-prophetic { --night: #1f2547; --gilt: #c49a49; }
+    .page-prophetic { --deep: #1f2547; --gilt: #c49a49; }
     body.page-prophetic main.wrap { max-width: 48rem; }
-    .page-intro { margin: 1rem 0 1.2rem; padding: 1.3rem 1.4rem 1.2rem; background: var(--night); color: #f7f0de; border-bottom: 5px solid var(--gilt); }
+    .page-intro { margin: 1rem 0 1.2rem; padding: 1.3rem 1.4rem 1.2rem; background: var(--deep); color: #f7f0de; border-bottom: 5px solid var(--gilt); }
     .page-intro .section-kicker { font-variant: small-caps; letter-spacing: .12em; font-weight: 700; color: #e2c07a; font-size: .95rem; }
     .page-intro h1 { font: 700 clamp(1.8rem, 5vw, 2.6rem)/1.15 'Playfair Display', Georgia, serif; color: #fffaf0; margin: .2rem 0 .5rem; }
     .page-intro h1::after { display: none; }
@@ -28,8 +28,8 @@
     .page-index { border: 1px solid var(--rule-strong); border-top: 4px solid var(--gilt); background: var(--paper-raised); padding: .9rem 1.1rem; }
     .page-index .idx-kicker { font-variant: small-caps; letter-spacing: .1em; color: #6f5a32; font-weight: 700; }
     .page-index ol { list-style: none; margin: .45rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
-    .page-index a { display: block; padding: .2rem .7rem; color: var(--night); background: var(--paper); border: 1px solid var(--rule-strong); text-decoration: none; }
-    .page-index a:hover, .page-index a:focus-visible { background: var(--night); color: #fffaf0; }
+    .page-index a { display: block; padding: .2rem .7rem; color: var(--deep); background: var(--paper); border: 1px solid var(--rule-strong); text-decoration: none; }
+    .page-index a:hover, .page-index a:focus-visible { background: var(--deep); color: #fffaf0; }
 
     .prophecy-article { --pad: clamp(.85rem, 3vw, 1.6rem); --accent: #7d3a3f; --tint: #fbf1ee; margin: 0 0 1.6rem; padding: 0 var(--pad) .7rem; background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); scroll-margin-top: .8rem; overflow-wrap: anywhere; }
     .prophecy-article > h2 { margin: 0 calc(-1 * var(--pad)) 1rem; padding: .65rem var(--pad) .7rem; background: var(--accent); color: #fffaf0; border-bottom: 4px solid var(--gilt); font: 700 clamp(1.25rem, 3.4vw, 1.7rem)/1.25 'Playfair Display', Georgia, serif; }
@@ -82,8 +82,8 @@
     .reading[open] > summary .expand, .reading:not([open]) > summary .collapse { display: none; }
     .reading > .fold { padding-top: .5rem; }
     .all { text-align: right; margin: .9rem 0; }
-    .reading-all { font: inherit; font-weight: 700; cursor: pointer; background: transparent; color: var(--night); border: 1px solid var(--night); padding: .25rem .8rem; }
-    .reading-all:hover { background: var(--night); color: #fffaf0; }
+    .reading-all { font: inherit; font-weight: 700; cursor: pointer; background: transparent; color: var(--deep); border: 1px solid var(--deep); padding: .25rem .8rem; }
+    .reading-all:hover { background: var(--deep); color: #fffaf0; }
 
     .closing-ack { text-align: center; font-style: italic; color: var(--ink-soft); margin: 1.2rem 0 .5rem; }
     .closing-nav { text-align: center; padding: .9rem 0 .5rem; border-top: 1px solid var(--rule-strong); }
