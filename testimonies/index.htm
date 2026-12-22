@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://www.antonnicholas.org.uk/testimonies/index.htm">
   <title>Testimonies — Anton &amp; Saida Nicholas</title>
-  <meta name="description" content="Letters received from readers around the world since the site&#x27;s inauguration in 2002, from Singapore, Wales, Gloucester, Malaysia, Surrey and London.">
+  <meta name="description" content="Letters to Anton from readers in Singapore, Wales, the Scottish Borders, Malaysia, Surrey and County Clare, with two testimonies of his own.">
   <meta property="og:title" content="Testimonies — Anton &amp; Saida Nicholas">
-  <meta property="og:description" content="Letters received from readers around the world since the site&#x27;s inauguration in 2002, from Singapore, Wales, Gloucester, Malaysia, Surrey and London.">
+  <meta property="og:description" content="Letters to Anton from readers in Singapore, Wales, the Scottish Borders, Malaysia, Surrey and County Clare, with two testimonies of his own.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.antonnicholas.org.uk/testimonies/index.htm">
   <meta property="og:image" content="https://www.antonnicholas.org.uk/images/events/antonsaida_pv.jpg">
@@ -17,167 +17,50 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/broadsheet.css">
   <style>
-.container { max-width: 1140px; margin: 0 auto; padding: 0 1rem; 
-    }
+    .page-testimonies { --night: #1f2547; --gilt: #c49a49; }
+    body.page-testimonies main.wrap { max-width: 48rem; }
+    .page-intro { margin: 1rem 0 1.2rem; padding: 1.3rem 1.4rem 1.2rem; background: #6d3236; color: #fbf1e2; border-bottom: 5px solid var(--gilt); }
+    .page-intro .section-kicker { font-variant: small-caps; letter-spacing: .12em; font-weight: 700; color: #ecc987; font-size: .95rem; }
+    .page-intro h1 { font: 700 clamp(1.45rem, 4vw, 2.1rem)/1.25 'Playfair Display', Georgia, serif; color: #fffaf0; margin: .3rem 0 .6rem; }
+    .page-intro h1::after { display: none; }
+    .page-intro .standfirst { margin: 0; font-style: italic; font-size: 1.08rem; color: inherit; }
 
-    .section-kicker {      font-size: 0.88rem;
-      font-variant: small-caps;
-      letter-spacing: 0.12em;
-      margin-bottom: 0.2rem;
-      font-weight: 700;
-    
-    }
+    .page-index { border: 1px solid var(--rule-strong); border-top: 4px solid var(--gilt); background: var(--paper-raised); padding: .9rem 1.1rem; margin-bottom: 1.5rem; }
+    .page-index .idx-kicker { font-variant: small-caps; letter-spacing: .1em; color: #6f5a32; font-weight: 700; }
+    .page-index ol { list-style: none; margin: .45rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+    .page-index a { display: block; padding: .2rem .7rem; color: var(--night); background: var(--paper); border: 1px solid var(--rule-strong); text-decoration: none; }
+    .page-index a:hover, .page-index a:focus-visible { background: var(--night); color: #fffaf0; }
 
-    .section-kicker::after {      content: "";
-      display: block;
-      width: 1.75rem;
-      height: 2px;
-      margin-top: 0.25rem;
-      background: currentColor;
-      opacity: 0.45;
-    
-    }
+    .letter { --pad: clamp(1rem, 4vw, 2.2rem); --accent: #7d3a3f; --tint: #fdf6f1; background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); border-left: 7px solid var(--accent); padding: 1.1rem var(--pad) 1.2rem; margin: 0 0 1.5rem; scroll-margin-top: .8rem; box-shadow: 3px 4px 0 color-mix(in srgb, var(--accent) 12%, transparent); overflow-wrap: anywhere; }
+    .c-slate { --accent: #3f5a6d; --tint: #f2f6f8; }
+    .c-plum { --accent: #5d4157; --tint: #f8f3f7; }
+    .c-gold { --accent: #6b5422; --tint: #fcf7e8; }
+    .c-sage { --accent: #47583f; --tint: #f4f7ee; }
+    .c-teal { --accent: #2f5f5d; --tint: #eff6f4; }
+    .c-indigo { --accent: #3d4678; --tint: #f3f4fb; }
+    .letter-head { border-bottom: 2px solid var(--gilt); padding-bottom: .55rem; margin-bottom: .9rem; }
+    .testimony-label { font-variant: small-caps; letter-spacing: .1em; font-weight: 700; color: var(--ink-soft); font-size: .92rem; }
+    .letter h2 { font: 700 clamp(1.3rem, 3.4vw, 1.65rem)/1.25 'Playfair Display', Georgia, serif; color: var(--accent); margin: .1rem 0 0; }
+    .letter h2 .place { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-style: italic; font-size: .82em; color: var(--ink-soft); }
+    .letter p { margin: 0 0 .75rem; }
+    .letter a { color: var(--accent); text-underline-offset: .15em; }
+    .letter-meta { margin: 0 0 .7rem; text-align: right; font-style: italic; color: var(--accent); }
+    .letter-meta time, .letter-meta .letter-date { display: block; }
+    .letter p + .letter-meta, .letter-signoff + .letter-meta { border-top: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); padding-top: .7rem; margin-top: 1.1rem; }
+    .letter-signoff { text-align: right; font-style: italic; margin-top: .9rem; }
+    .letter-signoff p { margin-bottom: .1rem; }
+    .letter-blessing { text-align: center; font-style: italic; color: var(--accent); font-size: 1.08em; }
+    .letter p.letter-blessing { margin: .3rem 0; }
+    .editor-response { background: #fffdf7; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-top: 4px solid var(--gilt); padding: .9rem clamp(.8rem, 3vw, 1.4rem) .4rem; margin-top: 1.1rem; }
+    .editor-response h3 { color: var(--accent); font-size: 1rem; letter-spacing: .08em; margin: 0 0 .6rem; }
 
-    .k-red { color: var(--terracotta); 
-    }
-
-    .k-gold { color: var(--gold); 
-    }
-
-    .k-sage { color: var(--sage); 
-    }
-
-    .k-slate { color: var(--slate); 
-    }
-
-    .k-plum { color: var(--plum); 
-    }
-
-    h1, h2, h3 { color: var(--ink); 
-    }
-
-    .page-intro {      margin: 1.2rem 0 0.6rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--rule-strong);
-    
-    }
-
-    .page-intro h1 {      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.1rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin: 0.25rem 0 0.5rem;
-    
-    }
-
-    .page-intro .standfirst {      font-size: 1.05rem;
-      color: var(--ink-soft);
-      max-width: 42rem;
-    
-    }
-
-    .letters-section {      margin-bottom: 1rem;
-    
-    }
-
-    .letter {      padding: 1.1rem 0;
-      border-bottom: 1px solid var(--rule);
-    
-    }
-
-    .letter:first-child {      border-top: 1px solid var(--rule-strong);
-    
-    }
-
-    .testimony-label {      font-size: 0.78rem;
-      font-variant: small-caps;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    
-    }
-
-    .letter-meta {      margin: 0.35rem 0 0.55rem;
-    
-    }
-
-    .letter-meta time, .letter-meta .letter-date {      display: block;
-      font-weight: 700;
-      margin-bottom: 0.15rem;
-    
-    }
-
-    .letter p {      margin-bottom: 0.5rem;
-      font-size: 1rem;
-    
-    }
-
-    .letter-signoff {      text-align: right;
-      font-style: italic;
-      margin-top: 0.65rem;
-    
-    }
-
-    .letter-signoff p {      margin-bottom: 0.15rem;
-    
-    }
-
-    .letter-blessing {      text-align: center;
-      font-style: italic;
-      margin: 0.5rem 0;
-    
-    }
-
-    .editor-response {      background: var(--paper-raised);
-      border: 1px solid var(--rule);
-      padding: 0.9rem 1rem;
-      margin-top: 0.75rem;
-    
-    }
-
-    .editor-response p { margin-bottom: 0.5rem; 
-    }
-
-    .editor-response .letter-signoff {      margin-top: 0.5rem;
-    
-    }
-
-    .closing-nav {      text-align: center;
-      padding: 1.1rem 0 0.5rem;
-      font-size: 0.95rem;
-      border-top: 1px solid var(--rule-strong);
-      margin-top: 0.5rem;
-    
-    }
-
-    .closing-nav a {      color: var(--ink-soft);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(154, 78, 60, 0.22);
-    
-    }
-
-    .closing-nav a:hover {      color: var(--terracotta);
-      border-bottom-color: var(--terracotta);
-    
-    }
-
-    .closing-nav .dot {      color: var(--rule-strong);
-      margin: 0 0.45rem;
-    
-    }
-
-    a { color: var(--terracotta); 
-    }
-
-    @media (max-width: 820px) {
-.page-intro h1 { font-size: 1.65rem; 
-    }
-    }
+    .closing-nav { text-align: center; padding: .9rem 0 .5rem; border-top: 1px solid var(--rule-strong); }
+    .closing-nav .dot { color: var(--rule-strong); margin: 0 .45rem; }
+    @media print { .page-index { display: none; } .page-intro { background: none; color: var(--ink); } .page-intro h1 { color: var(--ink); } .letter { box-shadow: none; } }
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="ML8ODMvNBqyCN+hkco7R8w" async></script>
 </head>
-<body class="range-s5 page-legacy">
+<body class="range-s5 page-legacy page-testimonies">
   <!-- SITE-HEADER:START -->
   <a class="skip" href="#reading">Skip to the reading</a>
   <header class="masthead">
@@ -202,21 +85,23 @@
     <nav class="crumb" aria-label="Breadcrumb">
       <a href="/">Home</a> ›
       <a href="../faith.htm">Faith &amp; Prayer</a> ›
-      <span aria-current="page">These Portions of below mentioned Testimonies always Bless me, Thank you Jesus.</span>
+      <span aria-current="page">Testimonies</span>
     </nav>
     <article class="section-page" id="reading">
       <p class="kicker">Faith &amp; Prayer</p>
 <header class="page-intro">
-      <div class="section-kicker k-red">LETTERS · 2002–2007</div>
+      <div class="section-kicker k-red">LETTERS AND TESTIMONIES</div>
       <h1>These Portions of below mentioned Testimonies always Bless me, Thank you Jesus.</h1>
-      <p class="standfirst">Letters received from readers around the world since the site's inauguration in 2002. Correspondence arrived from Singapore, Wales, Gloucester, the Scottish Borders, West Malaysia, Surrey, London and County Clare.</p>
+      <p class="standfirst">Letters from readers in Singapore, Wales, the Scottish Borders, West Malaysia, Surrey and County Clare, with two testimonies of Anton’s own.</p>
     </header>
+
+    <nav class="page-index" aria-label="On this page"><div class="idx-kicker">On this page</div><ol><li><a href="#testimony-1">Shirley</a></li><li><a href="#testimony-2">A Lady in Wales</a></li><li><a href="#testimony-3">Gloucester Hospital</a></li><li><a href="#testimony-4">Dr. James</a></li><li><a href="#testimony-5">Ruby</a></li><li><a href="#testimony-6">Christina</a></li><li><a href="#testimony-7">Gary</a></li><li><a href="#testimony-8">Byron</a></li><li><a href="#testimony-9">Niall</a></li><li><a href="#testimony-10">July 1979</a></li></ol></nav>
 
     <section class="letters-section" aria-label="Reader testimonies">
 
-      <article class="letter" id="testimony-1">
-        <div class="testimony-label">Testimony (1)</div>
-        <div class="section-kicker k-red">Shirley · Singapore</div>
+      <article class="letter c-red" id="testimony-1">
+        <header class="letter-head"><span class="testimony-label">Testimony (1)</span>
+        <h2>Shirley <span class="place"><span class="dot">·</span> Singapore</span></h2></header>
         <div class="letter-meta">
           <time datetime="2004-11-15">15th of Nov 2004</time>
         </div>
@@ -238,9 +123,9 @@
         </div>
       </article>
 
-      <article class="letter" id="testimony-2">
-        <div class="testimony-label">Testimony (2)</div>
-        <div class="section-kicker k-gold">A Lady in Wales</div>
+      <article class="letter c-slate" id="testimony-2">
+        <header class="letter-head"><span class="testimony-label">Testimony (2)</span>
+        <h2>A Lady in Wales</h2></header>
         <div class="letter-meta">
           <time datetime="2004-11-28">28th November 2004</time>
           <span class="letter-date">E-Mail from a lady in Wales</span>
@@ -260,9 +145,9 @@
         <p><strong>PS)</strong> I have had many friends from university asking about the recent disaster in Asia so I have printed out many of your daily readings and your news on this. I hope this is ok.</p>
       </article>
 
-      <article class="letter" id="testimony-3">
-        <div class="testimony-label">Testimony (3)</div>
-        <div class="section-kicker k-sage">Gloucester General Hospital · 2002</div>
+      <article class="letter c-plum" id="testimony-3">
+        <header class="letter-head"><span class="testimony-label">Testimony (3)</span>
+        <h2>Gloucester General Hospital <span class="place"><span class="dot">·</span> 2002</span></h2></header>
         <div class="letter-meta">
           <time datetime="2002-07-07">7th July 2002</time>
         </div>
@@ -270,9 +155,9 @@
         <p>For the full story, please press this link, <a href="../update.htm">www.antonnicholas.org.uk/update.htm</a></p>
       </article>
 
-      <article class="letter" id="testimony-4">
-        <div class="testimony-label">Testimony (4)</div>
-        <div class="section-kicker k-slate">Dr. James · United Kingdom</div>
+      <article class="letter c-gold" id="testimony-4">
+        <header class="letter-head"><span class="testimony-label">Testimony (4)</span>
+        <h2>Dr. James <span class="place"><span class="dot">·</span> United Kingdom</span></h2></header>
         <div class="letter-meta">
           <time datetime="2004-12-23">23rd December 2004</time>
         </div>
@@ -283,9 +168,9 @@
         </div>
       </article>
 
-      <article class="letter" id="testimony-5">
-        <div class="testimony-label">Testimony (5)</div>
-        <div class="section-kicker k-plum">Ruby · Scottish Borders</div>
+      <article class="letter c-sage" id="testimony-5">
+        <header class="letter-head"><span class="testimony-label">Testimony (5)</span>
+        <h2>Ruby <span class="place"><span class="dot">·</span> Scottish Borders</span></h2></header>
         <div class="letter-meta">
           <time datetime="2006-01-17">17th January 2006</time>
         </div>
@@ -302,9 +187,9 @@
         </div>
       </article>
 
-      <article class="letter" id="testimony-6">
-        <div class="testimony-label">Testimony (6)</div>
-        <div class="section-kicker k-red">Christina · West Malaysia</div>
+      <article class="letter c-teal" id="testimony-6">
+        <header class="letter-head"><span class="testimony-label">Testimony (6)</span>
+        <h2>Christina <span class="place"><span class="dot">·</span> West Malaysia</span></h2></header>
         <div class="letter-meta">
           <time datetime="2006-07-11T02:28">11 July 2006 02:28</time>
         </div>
@@ -316,14 +201,14 @@
         </div>
       </article>
 
-      <article class="letter" id="testimony-7">
-        <div class="testimony-label">Testimony (7)</div>
-        <div class="section-kicker k-gold">Gary · Surrey</div>
+      <article class="letter c-indigo" id="testimony-7">
+        <header class="letter-head"><span class="testimony-label">Testimony (7)</span>
+        <h2>Gary <span class="place"><span class="dot">·</span> Surrey</span></h2></header>
         <p>Hi Anton</p>
         <p>Do you do free marriage counselling?</p>
         <p>Gary ( Surrey, UK)</p>
         <div class="editor-response">
-          <div class="section-kicker k-gold">ANTON'S RESPONSE</div>
+          <h3>ANTON'S RESPONSE</h3>
           <p>Dear Gary,</p>
           <p>Thank you so much for your e-mail. I just hope our website was a blessing to you.</p>
           <p>I am very, very sorry to say Gary that we are not involved in any form of marriage counselling. We leave this precious and much needed service within the safe precincts of the church organization which is more appropriate for us.</p>
@@ -340,9 +225,9 @@
         </div>
       </article>
 
-      <article class="letter" id="testimony-8">
-        <div class="testimony-label">Testimony (8)</div>
-        <div class="section-kicker k-sage">Byron</div>
+      <article class="letter c-red" id="testimony-8">
+        <header class="letter-head"><span class="testimony-label">Testimony (8)</span>
+        <h2>Byron</h2></header>
         <div class="letter-meta">
           <time datetime="2007-01-09T19:52">09 January 2007 19:52</time>
         </div>
@@ -359,9 +244,9 @@
         </div>
       </article>
 
-      <article class="letter" id="testimony-9">
-        <div class="testimony-label">Testimony (9)</div>
-        <div class="section-kicker k-slate">Niall · Co Clare, Ireland</div>
+      <article class="letter c-sage" id="testimony-9">
+        <header class="letter-head"><span class="testimony-label">Testimony (9)</span>
+        <h2>Niall <span class="place"><span class="dot">·</span> Co Clare, Ireland</span></h2></header>
         <div class="letter-meta">
           <time datetime="2007-06-21T00:19">21 June 2007 00:19</time>
         </div>
@@ -377,9 +262,9 @@
         </div>
       </article>
 
-      <article class="letter" id="testimony-10">
-        <div class="testimony-label">Testimony (10)</div>
-        <div class="section-kicker k-plum">A Personal Visitation · July 1979</div>
+      <article class="letter c-plum" id="testimony-10">
+        <header class="letter-head"><span class="testimony-label">Testimony (10)</span>
+        <h2>A Personal Visitation <span class="place"><span class="dot">·</span> July 1979</span></h2></header>
         <p>Read further a latest update of what happened to Anton after receiving a personal visitation from our Lord,( July 1979) by pressing this link:</p>
         <p><a href="../book/chapter1.htm">The spiritual warfare and strategic fiery darts were formidable and fierce</a></p>
       </article>
