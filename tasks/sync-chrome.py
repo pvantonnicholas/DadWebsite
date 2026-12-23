@@ -35,6 +35,7 @@ NAMED = [
     "around-world.htm",
     "family.htm",
     "faith.htm",
+    "prayer.htm",
     "tapes.htm",
     "thefruitofprayer.htm",
     "malaysia.htm",
